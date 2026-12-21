@@ -1,0 +1,12 @@
+notes	### Features\n* Added MSU-1 support (#21, #98, #97)\n  * Audio tracks and full-motion video.\n  * Packs start directly from their folder. See [MSU-1 games][0].\n  * Adjust pack loudness with `MSU-1 Volume` in the game's settings.\n* Second screen backlight turns off when its background is set to Off (not on Old 2DS) (#95)\n\n### Performance\n* Optimized S-DD1 decompression; Street Fighter Alpha 2 now runs at full speed on Old 3DS\n\n### Rendering & Compatibility\n* Fixed truncated sound effects, e.g. Street Fighter Alpha 2\n* Fixed flickering graphics when many tiles change at once, e.g. MSU-1 videos\n* Fixed missing or blurred edge pixels at 1:1 scaling\n\n### Menu & UI\n* Added optional Hotkey Enable button; hotkeys only work while it is held\n* Added per-item reset with X on the Controls tab\n\nFor more information, see [Changelog][1].\n\nInstall snes9x_3ds.cia via FBI -> Remote Install -> Scan QR Code\n\n<img width="180" height="180" alt="qr-v2 1" src="https://github.com/user-attachments/assets/8f351ca0-387d-4668-9c41-7a100182e898" />\n\n[0]: https://github.com/matbo87/snes9x_3ds/blob/v2.1/README.md#msu-1-games\n[1]: https://github.com/matbo87/snes9x_3ds/blob/v2.1/CHANGELOG.md
+shot	https://db.universal-team.net/assets/images/screenshots/snes9x-updated-fork/loading-a-game.png	Loading a game
+shot	https://db.universal-team.net/assets/images/screenshots/snes9x-updated-fork/menu.png	Menu
+shot	https://db.universal-team.net/assets/images/screenshots/snes9x-updated-fork/playing-a-game.png	Playing a game
+script	app-release.txt	size	144 Bytes
+step	downloadFile	file	https://github.com/matbo87/snes9x_3ds/releases/download/v2.1/app-release.txt	output	/app-release.txt
+script	snes9x_3ds.3dsx	size	9 MiB
+step	downloadFile	file	https://github.com/matbo87/snes9x_3ds/releases/download/v2.1/snes9x_3ds.3dsx	output	%3DSX%/snes9x_3ds.3dsx
+script	snes9x_3ds.cia	size	3 MiB
+step	downloadFile	file	https://github.com/matbo87/snes9x_3ds/releases/download/v2.1/snes9x_3ds.cia	output	/snes9x_3ds.cia
+step	installCia	file	/snes9x_3ds.cia
+step	deleteFile	file	/snes9x_3ds.cia

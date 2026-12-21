@@ -1,0 +1,12 @@
+notes	# Collab Doodle 1.6.2 — Feather, New Brushes & Canvas Changes\n\nVersion 1.6.2 makes drawing feel smoother, expands the tool palette, and\npolishes touch navigation throughout the 3DS client.\n\n## What's new\n\n- Added a persistent Feather toggle for soft brush edges, including Dither and\n  Spray.\n- Added Diamond, Cross, and Spray tools alongside Circle, Square, Dither, and\n  Eraser.\n- Tuned low fractional brush sizes for more continuous strokes and opened up\n  Dither and Spray spacing.\n- Added a shared `1.0`–`12.0` size slider with `0.1` precision for every tool.\n- Improved color-picker edge accuracy so pure white, black, and saturated\n  colors are easier to select.\n- Added support for per-channel canvas sizes up to `1920x1080`, with dimensions\n  shown before switching.\n- Added touch Back controls across menus. Refreshing a canvas now preserves its\n  pan and zoom.\n- Improved Support and staff workflows with dated timestamps, responsive\n  loading notices, and Send/Edit/Cancel actions when reporting a user.\n- Kept the drawing palette fully touch controlled; your configured Tools button\n  opens and closes it.\n\n## Upgrade notes\n\n- Existing identity, controls, favorite colors, brush settings, and other\n  device settings are preserved.\n- Older released clients enter the updater before normal canvas use.\n- Choose `CollabDoodle-update.3dsx` for the Homebrew Launcher or\n  `CollabDoodle-update.cia` for an installed-title update.\n\n7b1e729186022f7fe139e08c4479f0b  CollabDoodle-update.3dsx\na69751370ca7c66d3d7c241705a78d9  CollabDoodle-update.cia
+shot	https://db.universal-team.net/assets/images/screenshots/collab-doodle/canvas.png	Canvas
+shot	https://db.universal-team.net/assets/images/screenshots/collab-doodle/color-selection.png	Color selection
+shot	https://db.universal-team.net/assets/images/screenshots/collab-doodle/menu.png	Menu
+shot	https://db.universal-team.net/assets/images/screenshots/collab-doodle/options.png	Options
+save	any	sdmc:/3ds/CollabDoodle/	settings.ini	identity.txt	controls, brush and palette settings	yes	source
+script	CollabDoodle-update.3dsx	size	810 KiB
+step	downloadFile	file	https://github.com/ArmstrongThomas/Doodle/releases/download/v1.6.2/CollabDoodle-update.3dsx	output	%3DSX%/CollabDoodle-update.3dsx
+script	CollabDoodle-update.cia	size	654 KiB
+step	downloadFile	file	https://github.com/ArmstrongThomas/Doodle/releases/download/v1.6.2/CollabDoodle-update.cia	output	/CollabDoodle-update.cia
+step	installCia	file	/CollabDoodle-update.cia
+step	deleteFile	file	/CollabDoodle-update.cia

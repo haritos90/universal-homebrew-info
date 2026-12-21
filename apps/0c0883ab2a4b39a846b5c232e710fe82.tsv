@@ -1,0 +1,21 @@
+wiki	https://github.com/Nanquitas/BootNTR/wiki
+notes	# Make sure to use Luma3DS v13.0 or newer. Older Luma3DS versions will not work.\n\n# Changelog\n- Added 11.16.0 firmware compatibility.\n\n# Filename meaning\nYou will find different files below depending on your needs. Here is a little explanation on each term:\n## 3dsx/cia\nThe **3dsx** file can be launched from the homebrew launcher while the cia files can be installed to the home menu. (There is only a single 3dsx file variation.)\n## Mode3\nFiles which have the the **Mode3** label are made specifically for extended memory games on Old 3DS/2DS models. (To detect if you are using an extended memory game, check if the console reboots after you close it from the home menu.) **You don't need to install the Mode3 version if you don't want to use any extended memory game or you have a New 3DS/2DS.**\n## Home Menu Banner\nThe banner is the 3D model that shows in the top screen when you select the app in the home menu. The difference is only visual and is up to your own choice. The default banner files can be directly found below, while the alternate banner files are inside a `.zip` file.\n\n### Default Banner (PabloMK7)\n![image][0]\n\n### Alternate Banner (FONZD)\n![image][1]\n\n\n\n[0]: https://user-images.githubusercontent.com/10946643/56131741-96b2c500-5f88-11e9-9af7-a81825505f5b.png\n[1]: https://user-images.githubusercontent.com/10946643/56131768-afbb7600-5f88-11e9-8585-6ceb930424cc.png
+shot	https://db.universal-team.net/assets/images/screenshots/bootntr/auto-updater.png	Auto updater
+shot	https://db.universal-team.net/assets/images/screenshots/bootntr/banner-fonzd.png	Banner fonzd
+shot	https://db.universal-team.net/assets/images/screenshots/bootntr/banner-pablomk7.png	Banner pablomk7
+shot	https://db.universal-team.net/assets/images/screenshots/bootntr/failed-to-load.png	Failed to load
+shot	https://db.universal-team.net/assets/images/screenshots/bootntr/main-menu.png	Main menu
+script	BootNTRSelector.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Nanquitas/BootNTR/releases/download/v2.13.7/BootNTRSelector.3dsx	output	%3DSX%/BootNTRSelector.3dsx
+script	BootNTRSelector.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Nanquitas/BootNTR/releases/download/v2.13.7/Home.Menu.Alternate.Banner.zip	output	/Home.Menu.Alternate.Banner.zip
+step	extractFile	file	/Home.Menu.Alternate.Banner.zip	input	^BootNTRSelector.cia	output	/BootNTRSelector.cia
+step	installCia	file	/BootNTRSelector.cia
+step	deleteFile	file	/BootNTRSelector.cia
+step	deleteFile	file	/Home.Menu.Alternate.Banner.zip
+script	BootNTRSelector_Mode3.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Nanquitas/BootNTR/releases/download/v2.13.7/Home.Menu.Alternate.Banner.zip	output	/Home.Menu.Alternate.Banner.zip
+step	extractFile	file	/Home.Menu.Alternate.Banner.zip	input	^BootNTRSelector_Mode3.cia	output	/BootNTRSelector_Mode3.cia
+step	installCia	file	/BootNTRSelector_Mode3.cia
+step	deleteFile	file	/BootNTRSelector_Mode3.cia
+step	deleteFile	file	/Home.Menu.Alternate.Banner.zip

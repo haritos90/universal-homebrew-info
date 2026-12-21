@@ -1,0 +1,36 @@
+before	You will need to put the original game files in\n"sd:/3ds/OpenTitus/moktar" for the game to work.
+notes	ONLY for old3DS users, these builds use low frequency audio.\nWorse audio quality, but near full speed.\n\n.3dsx / .cia are included
+script	[moktar] OpenTitus.3dsx
+step	promptMessage	count	2	message	Are you on a New 3DS/2DS?	name	n3ds
+step	downloadFile	file	https://github.com/MrHuu/opentitus-3ds/releases/download/23-12-2018/OpenTitus_MOKTAR_3DSX_23-12-2018.7z	output	/OpenTitus.7z
+step	skip	count	1
+step	downloadRelease	file	OpenTitus_MOKTAR.*\\.7z	output	/OpenTitus.7z	repo	MrHuu/opentitus-3ds
+step	extractFile	file	/OpenTitus.7z	input	^OpenTitus	output	/3ds/OpenTitus
+step	move	new	%3DSX%/OpenTitus.3dsx	old	/3ds/OpenTitus/OpenTitus.3dsx
+step	deleteFile	file	/OpenTitus.7z
+script	[moktar] OpenTitus.cia
+step	promptMessage	count	2	message	Are you on a New 3DS/2DS?	name	n3ds
+step	downloadFile	file	https://github.com/MrHuu/opentitus-3ds/releases/download/25-12-2028/OpenTitus_MOKTAR_CIA_25-12-2018.7z	output	/OpenTitus.7z
+step	skip	count	1
+step	downloadRelease	file	OpenTitus_MOKTAR.*\\.7z	output	/OpenTitus.7z	repo	MrHuu/opentitus-3ds
+step	extractFile	file	/OpenTitus.7z	input	^OpenTitus	output	/3ds/OpenTitus
+step	installCia	file	/3ds/OpenTitus/OpenTitus.cia
+step	deleteFile	file	/3ds/OpenTitus/OpenTitus.cia
+step	deleteFile	file	/OpenTitus.7z
+script	[titus] OpenTitus.3dsx
+step	promptMessage	count	2	message	Are you on a New 3DS/2DS?	name	n3ds
+step	downloadFile	file	https://github.com/MrHuu/opentitus-3ds/releases/download/23-12-2018/OpenTitus_TITUS_3DSX_23-12-2018.7z	output	/OpenTitus.7z
+step	skip	count	1
+step	downloadRelease	file	OpenTitus_TITUS.*\\.7z	output	/OpenTitus.7z	repo	MrHuu/opentitus-3ds
+step	extractFile	file	/OpenTitus.7z	input	^OpenTitus	output	/3ds/OpenTitus
+step	move	new	%3DSX%/OpenTitus.3dsx	old	/3ds/OpenTitus/OpenTitus.3dsx
+step	deleteFile	file	/OpenTitus.7z
+script	[titus] OpenTitus.cia
+step	promptMessage	count	2	message	Are you on a New 3DS/2DS?	name	n3ds
+step	downloadFile	file	https://github.com/MrHuu/opentitus-3ds/releases/download/25-12-2028/OpenTitus_TITUS_CIA_25-12-2018.7z	output	/OpenTitus.7z
+step	skip	count	1
+step	downloadRelease	file	OpenTitus_TITUS.*\\.7z	output	/OpenTitus.7z	repo	MrHuu/opentitus-3ds
+step	extractFile	file	/OpenTitus.7z	input	^OpenTitus	output	/3ds/OpenTitus
+step	installCia	file	/3ds/OpenTitus/OpenTitus.cia
+step	deleteFile	file	/3ds/OpenTitus/OpenTitus.cia
+step	deleteFile	file	/OpenTitus.7z

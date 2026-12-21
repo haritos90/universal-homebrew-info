@@ -1,0 +1,7 @@
+notes	## What's Changed\n* actions: compile on pull request and merge by @deltabeard in https://github.com/deltabeard/ctrmus/pull/81\n* Check whether upcoming autoplay entry is a file by @narayanx in https://github.com/deltabeard/ctrmus/pull/83\n\n\n**Full Changelog**: https://github.com/deltabeard/ctrmus/compare/v0.5.2...v0.5.3
+script	ctrmus.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/deltabeard/ctrmus/releases/download/v0.5.3/ctrmus.3dsx	output	%3DSX%/ctrmus.3dsx
+script	ctrmus.cia	size	1 MiB
+step	downloadFile	file	https://github.com/deltabeard/ctrmus/releases/download/v0.5.3/ctrmus.cia	output	/ctrmus.cia
+step	installCia	file	/ctrmus.cia
+step	deleteFile	file	/ctrmus.cia

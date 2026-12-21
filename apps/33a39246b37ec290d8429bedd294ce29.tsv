@@ -1,0 +1,10 @@
+wiki	https://github.com/astronautlevel2/Anemone3DS/wiki
+notes	A minor hotfix for v3.0.0 of Anemone3DS\n\n## Bugfixes\n\n- Dumping badges with illegal characters now works as expected\n- Installing badges with more than a couple subfolders now works as expected\n- Automatically make a backup of badge extdata on first time installing badges\n\nFor the v3.0.0 release notes, see: https://github.com/astronautlevel2/Anemone3DS/releases/tag/v3.0.0\n\n## QR Code\n![frame(1)][0]\n\n\n\n[0]: https://github.com/astronautlevel2/Anemone3DS/assets/7305572/78c1bdc4-357f-45d4-9c30-cacf15eb0e3d
+shot	https://db.universal-team.net/assets/images/screenshots/anemone3ds/get-themes-mode.png	Get themes mode
+shot	https://db.universal-team.net/assets/images/screenshots/anemone3ds/theme-list.png	Theme list
+script	Anemone3DS.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/astronautlevel2/Anemone3DS/releases/download/v3.0.1/Anemone3DS.3dsx	output	%3DSX%/Anemone3DS.3dsx
+script	Anemone3DS.cia	size	1 MiB
+step	downloadFile	file	https://github.com/astronautlevel2/Anemone3DS/releases/download/v3.0.1/Anemone3DS.cia	output	/Anemone3DS.cia
+step	installCia	file	/Anemone3DS.cia
+step	deleteFile	file	/Anemone3DS.cia

@@ -1,0 +1,9 @@
+notes	New release!\n\n- Added sorting\n- Added touch controls in select menus\n- Allowed scrolling with the joystick\n- Fixed double press logic
+shot	https://db.universal-team.net/assets/images/screenshots/notebook3ds/example-top.png	Example top
+shot	https://db.universal-team.net/assets/images/screenshots/notebook3ds/guide.png	Guide
+script	Notebook3DS.3dsx	size	262 KiB
+step	downloadFile	file	https://github.com/Milk-Cool/Notebook3DS/releases/download/release-1.1.0/Notebook3DS.3dsx	output	%3DSX%/Notebook3DS.3dsx
+script	Notebook3DS.cia	size	232 KiB
+step	downloadFile	file	https://github.com/Milk-Cool/Notebook3DS/releases/download/release-1.1.0/Notebook3DS.cia	output	/Notebook3DS.cia
+step	installCia	file	/Notebook3DS.cia
+step	deleteFile	file	/Notebook3DS.cia

@@ -1,0 +1,10 @@
+notes	It's been a while since this homebrew application released. Unfortunately, I have not worked on this very often due to working on TWLMenu++ and nds-bootstrap.\nSince I've implemented plenty of changes over the years in my spare time, I've decided to release a new version as maybe a way to show what's coming in the future. Expect a few bugs to occur.\n\nWith this release, it might be the largest DS(i) and/or 3DS homebrew app in existence.\n\n### What's new?\n- Renamed to *Super All-Star Photo Studio* to reflect the all-star cast of characters!\n- **3DS:** *Hori-HD* has been renamed to *Horizon HD* (named after Nintendo Switch's Horizon OS)!\n- Now runs on DS and DS Lite consoles!\n    - When running from flashcards, a page file is used in order to fit 5 characters on screen like on DSi and 3DS consoles. It is recommended to use a Memory Expansion Pak to avoid having to use up write cycles on the microSD card.\n- More music has been added! (Not much though.)\n    - Last-selected music will play each time you start this application.\n- Grace (from *Style Savvy*) now has 30 poses!\n- Updated outfits for Robz & Rabz.\n- NightScript has been added as a new character!\n- Added support for custom characters! See [this section][0] for how to add them.\n\n[0]: https://github.com/RocketRobz/SuperAllStarPhotoStudio?tab=readme-ov-file#adding-custom-characters
+save	cia	sdmc:/3ds/SuperPhotoStudio/	settings.ini	photos/Screenshot_*.bmp|characters/	music and display settings	yes	source
+script	HPHA.png	size	30 KiB
+step	downloadFile	file	https://github.com/RocketRobz/SuperAllStarPhotoStudio/releases/download/v1.1.0/HPHA.png	output	/HPHA.png
+script	SuperPhotoStudio.cia	size	672 MiB
+step	downloadFile	file	https://github.com/RocketRobz/SuperAllStarPhotoStudio/releases/download/v1.1.0/SuperPhotoStudio.cia	output	/SuperPhotoStudio.cia
+step	installCia	file	/SuperPhotoStudio.cia
+step	deleteFile	file	/SuperPhotoStudio.cia
+script	SuperPhotoStudio.nds	size	266 MiB
+step	downloadFile	file	https://github.com/RocketRobz/SuperAllStarPhotoStudio/releases/download/v1.1.0/SuperPhotoStudio.nds	output	%NDS%/SuperPhotoStudio.nds

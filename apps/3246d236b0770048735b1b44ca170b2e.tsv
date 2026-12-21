@@ -1,0 +1,5 @@
+notes	Initial alpha release of 3DS Alarming Clock\n\n**Features:**\n- 6 configurable alarms with individual time, volume and LED settings\n- Audio playback even with the console closed or muted\n- Challenge mode to prevent you from falling back asleep again\n- 12/24 hour format\n- English and Spanish language support\n\n`Note: This app is in early development and may contain bugs.`
+script	[prerelease] 3DS_AlarmingClock.cia	size	860 KiB	type	prerelease
+step	downloadFile	file	https://github.com/Jocc3D/3DS-Alarming-Clock/releases/download/v0.1.0-alpha/3DS_AlarmingClock.cia	output	/3DS_AlarmingClock.cia
+step	installCia	file	/3DS_AlarmingClock.cia
+step	deleteFile	file	/3DS_AlarmingClock.cia

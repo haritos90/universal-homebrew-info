@@ -1,0 +1,12 @@
+notes	- Disabled name input screen for highscores
+save	any	sdmc:/3ds/Opentyrian/	tyrian.sav	tyrian.cfg|tyrian.hdt|tyrian*.lvl	saved games and high scores	yes	source
+script	Opentyrian.3dsx	size	8 MiB
+step	downloadFile	file	https://github.com/nop90/Opentyrian-3ds/releases/download/v1.1/Opentyrian_v1.1.zip	output	/Opentyrian_v1.1.zip
+step	extractFile	file	/Opentyrian_v1.1.zip	input	^Opentyrian/Opentyrian.3dsx	output	%3DSX%/Opentyrian.3dsx
+step	deleteFile	file	/Opentyrian_v1.1.zip
+script	Opentyrian.cia	size	8 MiB
+step	downloadFile	file	https://github.com/nop90/Opentyrian-3ds/releases/download/v1.1/Opentyrian_v1.1.zip	output	/Opentyrian_v1.1.zip
+step	extractFile	file	/Opentyrian_v1.1.zip	input	^Opentyrian.cia	output	/Opentyrian.cia
+step	installCia	file	/Opentyrian.cia
+step	deleteFile	file	/Opentyrian.cia
+step	deleteFile	file	/Opentyrian_v1.1.zip

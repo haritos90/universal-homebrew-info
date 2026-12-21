@@ -1,0 +1,7 @@
+notes	- Added Artic Controller support, which allows using the console as the input device if the feature is enabled on the emulator.\n    - The following inputs are supported:\n        - Buttons & circle pad\n        - Touch screen\n        -  Gyroscope and accelerometer\n        - New 3DS extra buttons\n    - The following inputs are not supported:\n        - Circle pad pro (on New 3DS, this is emulated with the extra buttons)
+script	ArticBase.3dsx	size	449 KiB
+step	downloadFile	file	https://github.com/azahar-emu/ArticBaseServer/releases/download/v1.2.0/ArticBase.3dsx	output	%3DSX%/ArticBase.3dsx
+script	ArticBase.cia	size	363 KiB
+step	downloadFile	file	https://github.com/azahar-emu/ArticBaseServer/releases/download/v1.2.0/ArticBase.cia	output	/ArticBase.cia
+step	installCia	file	/ArticBase.cia
+step	deleteFile	file	/ArticBase.cia

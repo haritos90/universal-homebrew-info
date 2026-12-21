@@ -1,0 +1,5 @@
+notes	**What's new?**\n* (DrStraightface) Updated to allow custom naming of folders, and having currently active folder selected on startup!\n   * See the README for instructions.\n* Year has been added to the bottom of the top screen, along with the developer's name.\n* Robz8 has been to changed to RocketRobz in the banner text.\n   * To see the change, delete 3DSBank in DSiWare Data Management, then install the CIA again.\n\n**Improvement**\n* Dithering effect on the top screen has been removed!
+script	3DSBank.cia	size	636 KiB
+step	downloadFile	file	https://github.com/RocketRobz/3DSBank/releases/download/v1.1/3DSBank.cia	output	/3DSBank.cia
+step	installCia	file	/3DSBank.cia
+step	deleteFile	file	/3DSBank.cia

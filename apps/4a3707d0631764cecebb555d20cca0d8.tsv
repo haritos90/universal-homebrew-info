@@ -1,0 +1,8 @@
+notes	## Modifications\n* Hungarian translation was added\n* [sf2dlib][0] was modified to compile with new (1.4.0+) citro3d. \n\n## Known bug:\n* when loading a level map, a graphical glitch occurs.\n\n## Install\na. Nintendo 3DS CFW - Start FBI, Select Remote install > Scan QR Code\n![QR Code][1]\nb. Download and install [Citra emulator][2] File -> Install CIA\n\n## Controls\nSee in [Repository readme][3]\n\n[0]: https://github.com/vargaviktor/sf2dlib\n[1]: https://github.com/vargaviktor/ZeldaROTH/releases/download/1.0.3-beta/qrcode.png\n[2]: https://citra-emu.org/download/\n[3]: https://github.com/vargaviktor/ZeldaROTH/
+save	cia	sdmc:/3ds/ZeldaROTH/	roth*.dat|system.dat		saved games, and settings and records in system.dat	yes	source
+script	ZeldaROTH.cia	size	51 MiB
+step	downloadFile	file	https://github.com/vargaviktor/ZeldaROTH/releases/download/1.0.3-beta/ZeldaROTH.cia	output	/ZeldaROTH.cia
+step	installCia	file	/ZeldaROTH.cia
+step	deleteFile	file	/ZeldaROTH.cia
+script	qrcode.png	size	633 Bytes
+step	downloadFile	file	https://github.com/vargaviktor/ZeldaROTH/releases/download/1.0.3-beta/qrcode.png	output	/qrcode.png

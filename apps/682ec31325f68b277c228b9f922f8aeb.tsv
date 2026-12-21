@@ -1,0 +1,9 @@
+notes	Pour la v0.7, j’ai ajouté un système de téléchargement : les fichiers sont directement téléchargés dans la console. J’ai aussi ajouté un système permettant de lire des PDF. Il n’est pas encore parfait, mais on peut déjà lire la plupart des PDF.\nJ’ai également amélioré l’affichage du CSS. Ce ne sera toujours pas parfait, mais je commence à avoir une base solide. J’ai aussi corrigé quelques bugs potentiels.\nEnfin, j’ai grandement amélioré le HTML et le HTML5, car je n’y avais pas touché depuis la v0.4.
+script	LICENSE	size	1 KiB
+step	downloadFile	file	https://github.com/dodosiiii/Pixelnaute/releases/download/v0.7/LICENSE	output	/LICENSE
+script	N3DSWeb.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/dodosiiii/Pixelnaute/releases/download/v0.7/N3DSWeb.3dsx	output	%3DSX%/N3DSWeb.3dsx
+script	N3DSWeb.cia	size	3 MiB
+step	downloadFile	file	https://github.com/dodosiiii/Pixelnaute/releases/download/v0.7/N3DSWeb.cia	output	/N3DSWeb.cia
+step	installCia	file	/N3DSWeb.cia
+step	deleteFile	file	/N3DSWeb.cia

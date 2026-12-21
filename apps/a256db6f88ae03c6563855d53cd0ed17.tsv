@@ -1,0 +1,13 @@
+notes	Same as release [v3.1.0][0] but repacked\n\nInstallation instructions:\n1. Pick either the CIA, 3DSX, or combined (both) version. Download one of the zips, then extract the contents to your SD card (and merge when asked)\n2. If using the CIA build, install it via FBI.\n3. You then can launch the app either from the Homebrew Launcher if you are using the 3DSX version, and from the home menu if you are using the CIA version.\n4. Select Samtendo in the Cirrus menu\nYou are now on **Samtendo Network** on your Nintendo 3DS!\n\n# NOTES:\n- You may see **d8a0c4ef** the first time you try switching to Samtendo. This is a bug that also exists in Nimbus, and we are looking into trying to fix it.\n- You do ***NOT***, and I repeat ***NOT***, need to unlink your PNID or NNID. If you go to the NNID settings menu and still see your PNID or NNID there \n# OR 002-5432 then follow these steps:\nOpen Cirrus and switch to Nintendo servers, then open the Nintendo eShop. After it loads or returns and error code, come back to Samtendo servers and try again.\n\n[0]: https://github.com/SamtendoNetwork/cirrus/releases/tag/v3.1.0
+script	cirrus.3dsx	size	738 KiB
+step	downloadFile	file	https://github.com/SamtendoNetwork/cirrus/releases/download/v3.1.1/3dsx.zip	output	/3dsx.zip
+step	extractFile	file	/3dsx.zip	input	^3ds/cirrus.3dsx	output	%3DSX%/cirrus.3dsx
+step	extractFile	file	/3dsx.zip	input	^3ds/cirrus	output	/3ds/cirrus
+step	deleteFile	file	/3dsx.zip
+script	cirrus.cia	size	1004 KiB
+step	downloadFile	file	https://github.com/SamtendoNetwork/cirrus/releases/download/v3.1.1/cia.zip	output	/cia.zip
+step	extractFile	file	/cia.zip	input	^cias/cirrus.cia	output	/cirrus.cia
+step	installCia	file	/cirrus.cia
+step	deleteFile	file	/cirrus.cia
+step	extractFile	file	/cia.zip	input	^3ds/cirrus	output	/3ds/cirrus
+step	deleteFile	file	/cia.zip

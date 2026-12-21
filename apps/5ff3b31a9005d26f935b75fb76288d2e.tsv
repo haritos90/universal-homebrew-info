@@ -1,0 +1,7 @@
+notes	New Features\n\nyou can move the  clock on screen with L1 + Analog (L1 + A will center the position)\nadded Notes and Calendar (in Calendar section you can take a diary)\nadded a new launch sound (replaced the default sound with a nightish one)\nadded battery percentage on main screen (also a + symbol if 3ds is on charge)\nimprovements in Alarm and Timer menus (added + and - buttons, alarm and timer if setted up can be seen and tapped also on lower screen)
+script	NightClock.3dsx	size	248 KiB
+step	downloadFile	file	https://github.com/Michele-3ds/NightClock/releases/download/NightClock1.04/NightClock.3dsx	output	%3DSX%/NightClock.3dsx
+script	NightClock.cia	size	685 KiB
+step	downloadFile	file	https://github.com/Michele-3ds/NightClock/releases/download/NightClock1.04/NightClock.cia	output	/NightClock.cia
+step	installCia	file	/NightClock.cia
+step	deleteFile	file	/NightClock.cia

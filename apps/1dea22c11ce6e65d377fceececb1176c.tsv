@@ -1,0 +1,6 @@
+wiki	https://github.com/DisLoPik/Tor3ds
+before	INFO: I do not own the rights to Tor browser. This is only a CLIENT, it requires a PC side server to run. See: https://github.com/DisLoPik/Tor3ds
+script	Tor3DS.cia	size	400 KiB
+step	downloadFile	file	https://github.com/DisLoPik/Tor3ds/releases/download/cia/Tor3DS.cia	output	/Tor3DS.cia
+step	installCia	file	/Tor3DS.cia
+step	deleteFile	file	/Tor3DS.cia

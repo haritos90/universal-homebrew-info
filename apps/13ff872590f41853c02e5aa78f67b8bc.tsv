@@ -1,0 +1,3 @@
+notes	### Usage:\n1. copy `TWLFix-CFW.3dsx`  to `SD:/3ds/`\n1. open homebrew launcher\n1. run TWLFix-CFW\n1. follow the on screen prompts.\n    - once complete, the app should reboot the 3ds. \n1. go to `settings -> other settings -> system update`
+script	TWLFix-CFW.3dsx	size	558 KiB
+step	downloadFile	file	https://github.com/MechanicalDragon0687/TWLFix-CFW/releases/download/1.3.1/TWLFix-CFW.3dsx	output	%3DSX%/TWLFix-CFW.3dsx

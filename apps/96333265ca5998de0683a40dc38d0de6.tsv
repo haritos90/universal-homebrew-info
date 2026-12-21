@@ -1,0 +1,7 @@
+notes	Changes title ID to reduce possibility of conflicts.
+script	lynx3ds.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/PeterWarrington/lynx3ds/releases/download/2.0.1/lynx3ds.3dsx	output	%3DSX%/lynx3ds.3dsx
+script	lynx3ds.cia	size	2 MiB
+step	downloadFile	file	https://github.com/PeterWarrington/lynx3ds/releases/download/2.0.1/lynx3ds.cia	output	/lynx3ds.cia
+step	installCia	file	/lynx3ds.cia
+step	deleteFile	file	/lynx3ds.cia

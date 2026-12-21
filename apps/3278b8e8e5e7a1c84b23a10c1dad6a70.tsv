@@ -1,0 +1,8 @@
+before	Don't forget to read the "Help" section upon launching the program
+notes	The 3ds-fbge program (short for 3ds-FrameBufferGraphicalEnvironnement) is a custom desktop/GUI meant to be used with the 3DS running Linux. This app will install and setup everything needed for the program to work and will give details about the usage in the "help" menu.\n(btw the program will shows errors after booting everything about a missing `img.ext4` file, it's totally normal and doesn't affect how the DE works)\n\nFirst version of the app, but has 3ds-fbge version 0.6.0 embed inside.\n\nGo read https://github.com/AtexBg/3ds-fbge for more details
+script	fbge-installer.3dsx	size	6 MiB
+step	downloadFile	file	https://github.com/AtexBg/fbge-installer/releases/download/0.6.0/fbge-installer.3dsx	output	%3DSX%/fbge-installer.3dsx
+script	fbge-installer.cia	size	6 MiB
+step	downloadFile	file	https://github.com/AtexBg/fbge-installer/releases/download/0.6.0/fbge-installer.cia	output	/fbge-installer.cia
+step	installCia	file	/fbge-installer.cia
+step	deleteFile	file	/fbge-installer.cia

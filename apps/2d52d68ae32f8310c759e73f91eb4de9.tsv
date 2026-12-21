@@ -1,0 +1,7 @@
+notes	# Booru3DS now has a CIA!\n\nAccess Booru3DS from the home menu with the new CIA + miscellaneous stability fixes for the entire codebase. Issues like 3DS camera not detecting dates properly and wrong images loading have been addressed, so this release should feel like a smoother experience.\n\nAs always, enjoy browsing and downloading art! - MisakiP\n\n![QR Code][0]\n\n[0]: https://api.qrserver.com/v1/create-qr-code/?qzone=4&data=https%3A//github.com/Misakii-P/Booru3DS/releases/download/v1.3/booru3ds.cia
+script	booru3ds.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/Misakii-P/Booru3DS/releases/download/v1.3/booru3ds.3dsx	output	%3DSX%/booru3ds.3dsx
+script	booru3ds.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Misakii-P/Booru3DS/releases/download/v1.3/booru3ds.cia	output	/booru3ds.cia
+step	installCia	file	/booru3ds.cia
+step	deleteFile	file	/booru3ds.cia

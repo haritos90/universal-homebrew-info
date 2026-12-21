@@ -1,0 +1,3 @@
+notes	Fixed name of app in homebrew launcher\n\nthanks to TheMaskedMan on discord for notifying me
+script	ParentalUnlock.3dsx	size	530 KiB
+step	downloadFile	file	https://github.com/MechanicalDragon0687/3DS-ParentalUnlock/releases/download/1.0.1/ParentalUnlock.3dsx	output	%3DSX%/ParentalUnlock.3dsx

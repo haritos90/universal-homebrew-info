@@ -1,0 +1,7 @@
+notes	working
+script	3DS_CodEdit.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/dcuevasa/3DS_CodEdit/releases/download/v.1.0.0/3DS_CodEdit.3dsx	output	%3DSX%/3DS_CodEdit.3dsx
+script	3DS_CodEdit.cia	size	1 MiB
+step	downloadFile	file	https://github.com/dcuevasa/3DS_CodEdit/releases/download/v.1.0.0/3DS_CodEdit.cia	output	/3DS_CodEdit.cia
+step	installCia	file	/3DS_CodEdit.cia
+step	deleteFile	file	/3DS_CodEdit.cia

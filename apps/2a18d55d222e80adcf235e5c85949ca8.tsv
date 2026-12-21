@@ -1,0 +1,13 @@
+notes	* Add R4SDHC Stage 2 Launcher (DSTT based clone) to included stage2 launchers. I forgot to push this commit so I've\nforgotten who provided this.
+script	NTR_Launcher.cia
+step	downloadRelease	file	NTR_Launcher.zip	output	/NTR_Launcher.zip	repo	ApacheThunder/NTR_Launcher
+step	extractFile	file	/NTR_Launcher.zip	input	^NTR_Launcher.cia	output	/NTR_Launcher.cia
+step	extractFile	file	/NTR_Launcher.zip	input	^NTR_Launcher	output	/NTR_Launcher
+step	installCia	file	/NTR_Launcher.cia
+step	deleteFile	file	/NTR_Launcher.cia
+step	deleteFile	file	/NTR_Launcher.zip
+script	NTR_Launcher.nds
+step	downloadRelease	file	NTR_Launcher.zip	output	/NTR_Launcher.zip	repo	ApacheThunder/NTR_Launcher
+step	extractFile	file	/NTR_Launcher.zip	input	^title/00030004/4b535450/content/00000000.app	output	%NDS%/NTR_Launcher.nds
+step	extractFile	file	/NTR_Launcher.zip	input	^NTR_Launcher	output	/NTR_Launcher
+step	deleteFile	file	/NTR_Launcher.zip

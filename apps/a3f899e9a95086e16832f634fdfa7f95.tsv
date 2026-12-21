@@ -1,0 +1,8 @@
+notes	Skipped 4 versions bc i forgot to upload them\n\n**Full Changelog**: https://github.com/icicle1133/3ds-Controller/compare/v0.0.1...v0.0.5\n\n- the .CIA is used for installing onto your 3ds home screen, quicker then loading homebrew launcher\n- the .3dsx is for people who are too lazy ig idk
+shot	https://db.universal-team.net/assets/images/screenshots/3ds-controller/main.png	Main
+script	3ds_controller.3dsx	size	193 KiB
+step	downloadFile	file	https://github.com/icicle1133/3ds-Controller/releases/download/v0.0.5/3ds_controller.3dsx	output	%3DSX%/3ds_controller.3dsx
+script	3ds_controller.cia	size	257 KiB
+step	downloadFile	file	https://github.com/icicle1133/3ds-Controller/releases/download/v0.0.5/3ds_controller.cia	output	/3ds_controller.cia
+step	installCia	file	/3ds_controller.cia
+step	deleteFile	file	/3ds_controller.cia

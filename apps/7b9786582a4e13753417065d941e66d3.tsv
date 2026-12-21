@@ -1,0 +1,9 @@
+shot	https://db.universal-team.net/assets/images/screenshots/hive-strike/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/hive-strike/queen-boss.png	Queen boss
+shot	https://db.universal-team.net/assets/images/screenshots/hive-strike/title-screen.png	Title screen
+script	hive_strike.3dsx	size	1 MiB
+step	downloadFile	file	https://zadenz.com/downloads/hive_strike.3dsx	output	%3DSX%/hive_strike.3dsx
+script	hive_strike.cia	size	768 KiB
+step	downloadFile	file	https://zadenz.com/downloads/hive_strike.cia	output	/hive_strike.cia
+step	installCia	file	/hive_strike.cia
+step	deleteFile	file	/hive_strike.cia

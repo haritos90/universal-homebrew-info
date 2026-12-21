@@ -1,0 +1,6 @@
+script	Roseverse3DSPatcher.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Project-Rose/Roseverse3DSPatcher/releases/download/1.0.0/Roseverse3DSPatcher.3dsx	output	%3DSX%/Roseverse3DSPatcher.3dsx
+script	Roseverse3DSPatcher.cia	size	1008 KiB
+step	downloadFile	file	https://github.com/Project-Rose/Roseverse3DSPatcher/releases/download/1.0.0/Roseverse3DSPatcher.cia	output	/Roseverse3DSPatcher.cia
+step	installCia	file	/Roseverse3DSPatcher.cia
+step	deleteFile	file	/Roseverse3DSPatcher.cia

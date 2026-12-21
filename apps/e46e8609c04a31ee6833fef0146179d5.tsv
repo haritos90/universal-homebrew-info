@@ -1,0 +1,7 @@
+notes	Fix polish text if your mii is male
+script	netpass.3dsx	size	7 MiB
+step	downloadFile	file	https://gitlab.com/3ds-netpass/netpass/-/raw/79cc4033b16a4c9772f9541fa4031159ebff9241/netpass.3dsx?inline=false	output	%3DSX%/netpass.3dsx
+script	netpass.cia	size	7 MiB
+step	downloadFile	file	https://gitlab.com/3ds-netpass/netpass/-/raw/79cc4033b16a4c9772f9541fa4031159ebff9241/netpass.cia?inline=false	output	/netpass.cia
+step	installCia	file	/netpass.cia
+step	deleteFile	file	/netpass.cia

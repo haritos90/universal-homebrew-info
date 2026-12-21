@@ -1,0 +1,9 @@
+notes	**Install instructions**\n\n**3DS (Homebrew only):**\nEither install the .cia file directly or copy the Snake2DS Folder that's inside the .zip into your /3ds/ folder and it should appear inside your launcher's home menu.\n\n**PC (Windows):**\nJust unzip the File and run the .exe inside it.
+script	Snake2DS.3dsx
+step	downloadRelease	file	Snake2DS-3DSFiles.*\\.zip	output	/Snake2DS.zip	repo	Jacudibu/Snake2DS
+step	extractFile	file	/Snake2DS.zip	input	^Snake2DS	output	%3DSX%/Snake2DS
+step	deleteFile	file	/Snake2DS.zip
+script	Snake2DS.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Jacudibu/Snake2DS/releases/download/v1.0/Snake2DS.cia	output	/Snake2DS.cia
+step	installCia	file	/Snake2DS.cia
+step	deleteFile	file	/Snake2DS.cia

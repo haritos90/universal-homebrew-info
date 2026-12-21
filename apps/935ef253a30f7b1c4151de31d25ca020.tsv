@@ -1,0 +1,9 @@
+notes	Initial release of 3DSoundboard
+shot	https://db.universal-team.net/assets/images/screenshots/3dsoundboard/menu-1.png	Menu 1
+shot	https://db.universal-team.net/assets/images/screenshots/3dsoundboard/menu-2.png	Menu 2
+script	3DSoundboard.3dsx	size	702 KiB
+step	downloadFile	file	https://github.com/Sunrase/3DSoundboard/releases/download/1.0/3DSoundboard.3dsx	output	%3DSX%/3DSoundboard.3dsx
+script	3DSoundboard.cia	size	1008 KiB
+step	downloadFile	file	https://github.com/Sunrase/3DSoundboard/releases/download/1.0/3DSoundboard.cia	output	/3DSoundboard.cia
+step	installCia	file	/3DSoundboard.cia
+step	deleteFile	file	/3DSoundboard.cia

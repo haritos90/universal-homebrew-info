@@ -1,0 +1,7 @@
+wiki	https://www.gamebrew.org/wiki/ForestClock
+script	ForestClock.3dsx	size	6 MiB
+step	downloadFile	file	https://github.com/Michele-3ds/ForestClock/releases/download/ForestClock1.00/ForestClock.3dsx	output	%3DSX%/ForestClock.3dsx
+script	ForestClock.cia	size	6 MiB
+step	downloadFile	file	https://github.com/Michele-3ds/ForestClock/releases/download/ForestClock1.00/ForestClock.cia	output	/ForestClock.cia
+step	installCia	file	/ForestClock.cia
+step	deleteFile	file	/ForestClock.cia

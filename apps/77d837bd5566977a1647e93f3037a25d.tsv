@@ -1,0 +1,8 @@
+notes	v1.3 adds stereoscopic 3D
+save	any	sdmc:/3ds/BlockBlast/	save.dat		best score, game in progress	yes	source
+script	blockblast.3dsx	size	213 KiB
+step	downloadFile	file	https://github.com/TheFilipcom4607/BlockBlast-3DS/releases/download/V1.3/blockblast.3dsx	output	%3DSX%/blockblast.3dsx
+script	blockblast.cia	size	593 KiB
+step	downloadFile	file	https://github.com/TheFilipcom4607/BlockBlast-3DS/releases/download/V1.3/blockblast.cia	output	/blockblast.cia
+step	installCia	file	/blockblast.cia
+step	deleteFile	file	/blockblast.cia

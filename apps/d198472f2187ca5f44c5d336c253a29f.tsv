@@ -1,0 +1,3 @@
+notes	What's new in v1.02-dp2\n\n- Added Local Play ROM caching for faster repeat startup\n- Added the ability to view and delete cached multiplayer games\n- Updated artwork and icons for Universal Updater\n- Updated the README to explain Local Play caching behavior\n\nNotes\n\n- Based on VirtuaNES v1.02
+script	virtuanes_3ds.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/b00t3r/emus3ds-download-play/releases/download/v1.02-dp2/virtuanes_3ds.3dsx	output	%3DSX%/virtuanes_3ds.3dsx

@@ -1,0 +1,15 @@
+notes	## 3dslibris 4.1.2\n\nOld 3DS owners get faster page turns and screen dimming that works.\n\n### Fixes and improvements\n\n- Old 3DS: page turns in EPUB, MOBI, FB2 and other text books take less than half the time. PDF and CBZ are as slow as before.\n- Old 3DS: `dim screens` now dims the screens. It had done nothing since it was added in 4.1.0.\n- [#196][0]: if your brightness is already at its lowest, dimming darkens the picture.\n- [#200][1]: removed the memory check where the reported crash happened. We couldn't reproduce the crash, so tell us if you still get it.\n- EPUB: lines starting with a subscript or superscript no longer overlap the line above, and small subscripts and superscripts are easier to read in some books. Books you've already opened may need a font size change to show this.\n\n### Downloads\n\n- `3dslibris.cia` or `3dslibris.3dsx` for normal use.\n- `3dslibris-sdmc.zip`: runtime files for Homebrew Launcher installs; use with the `.3dsx` download.\n- Debug builds (`3dslibris-debug.cia` / `3dslibris-debug.3dsx`) and `3dslibris-source.tar.gz` are also included.\n\nThanks to everyone trying the builds and reporting issues. You can support the project with a ⭐ on GitHub or [a coffee][2].\n\n\n[0]: https://github.com/RigleGit/3dslibris/issues/196\n[1]: https://github.com/RigleGit/3dslibris/issues/200\n[2]: https://ko-fi.com/rigle
+shot	https://db.universal-team.net/assets/images/screenshots/3dslibris/menu.png	Menu
+shot	https://db.universal-team.net/assets/images/screenshots/3dslibris/reading.png	Reading
+script	3dslibris.3dsx
+step	downloadRelease	file	3dslibris.3dsx	output	%3DSX%/3dslibris.3dsx	repo	RigleGit/3dslibris
+step	downloadRelease	file	3dslibris-sdmc.zip	output	/3dslibris-sdmc.zip	repo	RigleGit/3dslibris
+step	extractFile	file	/3dslibris-sdmc.zip	input	^3ds	output	/3ds
+step	deleteFile	file	/3dslibris-sdmc.zip
+script	3dslibris.cia
+step	downloadRelease	file	3dslibris.cia	output	/3dslibris.cia	repo	RigleGit/3dslibris
+step	installCia	file	/3dslibris.cia
+step	deleteFile	file	/3dslibris.cia
+step	downloadRelease	file	3dslibris-sdmc.zip	output	/3dslibris-sdmc.zip	repo	RigleGit/3dslibris
+step	extractFile	file	/3dslibris-sdmc.zip	input	^3ds	output	/3ds
+step	deleteFile	file	/3dslibris-sdmc.zip

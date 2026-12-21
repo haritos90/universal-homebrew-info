@@ -1,0 +1,13 @@
+notes	- Improved sound synchronization.\n- Added BlargSNES DSP Core (experimental) for performance. The original Snes9X DSP core (default) suffers from sound skipping in some games like Aladdin and Gradius 3. You can choose which DSP core to use from the Options menu. The BlargSNES DSP Core sounds similar to the Snes9x Core for most games. Sounds like Final Fantasy 3's the howling wind sound different.\n- Added support for Tengai Makyou Zero English Patch (for hopefully all future versions)
+script	snes9x_3ds.3dsx
+step	downloadRelease	file	snes9x_3ds.*\\.zip	output	/snes9x_3ds.zip	repo	bubble2k16/snes9x_3ds
+step	extractFile	file	/snes9x_3ds.zip	input	snes9x_3ds.3dsx	output	%3DSX%/snes9x_3ds.3dsx
+step	extractFile	file	/snes9x_3ds.zip	input	snes9x_3ds_top.png	output	/3ds/snes9x_3ds/snes9x_3ds_top.png
+step	deleteFile	file	/snes9x_3ds.zip
+script	snes9x_3ds.cia
+step	downloadRelease	file	snes9x_3ds.*\\.zip	output	/snes9x_3ds.zip	repo	bubble2k16/snes9x_3ds
+step	extractFile	file	/snes9x_3ds.zip	input	snes9x_3ds.cia	output	/snes9x_3ds.cia
+step	extractFile	file	/snes9x_3ds.zip	input	snes9x_3ds_top.png	output	/3ds/snes9x_3ds/snes9x_3ds_top.png
+step	installCia	file	/snes9x_3ds.cia
+step	deleteFile	file	/snes9x_3ds.cia
+step	deleteFile	file	/snes9x_3ds.zip

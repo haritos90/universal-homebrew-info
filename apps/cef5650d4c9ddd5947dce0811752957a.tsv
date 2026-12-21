@@ -1,0 +1,7 @@
+notes	Just a quick fix release that adds L & R camera control support to make old 3ds feel more comfortable to play with.\n<img width="270" height="270" alt="image" src="https://github.com/user-attachments/assets/5d9a04b1-c273-4a6f-b802-8225b3629413" />
+script	[prerelease] Doors_3DS.3dsx	size	10 MiB	type	prerelease
+step	downloadFile	file	https://github.com/Doors-3ds-Development-Team/Doors-3DS/releases/download/Beta-v0.8.1/Doors_3DS.3dsx	output	%3DSX%/Doors_3DS.3dsx
+script	[prerelease] Doors_3DS.cia	size	11 MiB	type	prerelease
+step	downloadFile	file	https://github.com/Doors-3ds-Development-Team/Doors-3DS/releases/download/Beta-v0.8.1/Doors_3DS.cia	output	/Doors_3DS.cia
+step	installCia	file	/Doors_3DS.cia
+step	deleteFile	file	/Doors_3DS.cia

@@ -1,0 +1,11 @@
+before	You will need to generate the actual forwarders on your computer.\n\nSee the README for more information:\nhttps://github.com/YANBForwarder/YANBF
+notes	# IMPORTANT WHEN UPDATING:\n- After downloading the updated generator, copy the id.txt file from the old release to the new one! **YOU RISK REPLACING YOUR OLD FORWARDERS WITHOUT THIS!** \n\n### Bug fixes\n- Dependency on the YANBF API has been removed entirely, and now directly accesses GitHub for the assets.\n    - The API broke and doesn't want to fix itself. There's no point keeping it up anymore.\n    - Fixes #42
+script	YANBF forwarder pack
+step	downloadRelease	file	bootstrap.cia	output	/bootstrap.cia	repo	YANBForwarder/YANBF
+step	downloadFile	file	https://github.com/RocketRobz/NTR_Forwarder/releases/latest/download/DS.Game.Forwarder.pack.nds-bootstrap.7z	output	/DS.Game.Forwarder.pack.nds-bootstrap.7z
+step	extractFile	file	/DS.Game.Forwarder.pack.nds-bootstrap.7z	input	^for SD Card root/	output	/
+step	installCia	file	/bootstrap.cia
+step	deleteFile	file	/bootstrap.cia
+step	deleteFile	file	/DS.Game.Forwarder.pack.nds-bootstrap.7z
+step	downloadFile	file	https://github.com/taserbolt/APFix-and-Widescreen-TWL/raw/main/apfix.pck	output	/_nds/ntr-forwarder/apfix.pck
+step	downloadFile	file	https://github.com/taserbolt/APFix-and-Widescreen-TWL/raw/main/widescreen.pck	output	/_nds/ntr-forwarder/widescreen.pck

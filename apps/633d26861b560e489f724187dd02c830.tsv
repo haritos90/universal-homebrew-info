@@ -1,0 +1,3 @@
+notes	## Initial release\nPlease make sure you have the .3dsx file AND the .smdh file on your sd card at the same directory.\nAlso you can ignore the .elf file
+script	pie3ds.3dsx	size	117 KiB
+step	downloadFile	file	https://github.com/amedeo463/pie3ds/releases/download/release/pie3ds.3dsx	output	%3DSX%/pie3ds.3dsx

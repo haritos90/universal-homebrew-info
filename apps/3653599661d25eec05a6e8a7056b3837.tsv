@@ -1,0 +1,7 @@
+notes	A small release adding a fix I've been asked about a few times; holding a pad direction on the title list now repeats the input, allowing for easier navigating around the list. Also, better checking whether a title has been newly installed (or reinstalled), and numerous code quality improvements.\n\n## What's Changed\n* Cleanup of date types in use, new db migration and persistence code by @dwalker109 in https://github.com/dwalker109/cloudpoint/pull/184\n* Expand install history checks to any suitable tmd file in the sdmc title content dir by @dwalker109 in https://github.com/dwalker109/cloudpoint/pull/188\n* Add keys held support with delay/repeat to title list scrolling by @dwalker109 in https://github.com/dwalker109/cloudpoint/pull/190\n\n\n**Full Changelog**: https://github.com/dwalker109/cloudpoint/compare/0.9.1...0.9.2
+script	cloudpoint.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/dwalker109/cloudpoint/releases/download/0.9.2/cloudpoint.3dsx	output	%3DSX%/cloudpoint.3dsx
+script	cloudpoint.cia	size	2 MiB
+step	downloadFile	file	https://github.com/dwalker109/cloudpoint/releases/download/0.9.2/cloudpoint.cia	output	/cloudpoint.cia
+step	installCia	file	/cloudpoint.cia
+step	deleteFile	file	/cloudpoint.cia

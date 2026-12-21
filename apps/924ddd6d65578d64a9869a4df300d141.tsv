@@ -1,0 +1,7 @@
+notes	- Fix bug preventing German language Pearl from being recognized\n- Support .cia for home menu installation
+script	mpr-connect.cia	size	113 KiB
+step	downloadFile	file	https://github.com/taxicat1/mpr-connect/releases/download/1.1/mpr-connect.cia	output	/mpr-connect.cia
+step	installCia	file	/mpr-connect.cia
+step	deleteFile	file	/mpr-connect.cia
+script	mpr-connect.nds	size	99 KiB
+step	downloadFile	file	https://github.com/taxicat1/mpr-connect/releases/download/1.1/mpr-connect.nds	output	%NDS%/mpr-connect.nds

@@ -1,0 +1,12 @@
+save	any	sdmc:/	highscore		saved games and the high score	yes	source
+save	any	sdmc:/3ds/Supertux/	save/slot*.stsg	config|levels/	saved games and the high score	yes	source
+script	[prerelease] Supertux.3dsx	size	15 MiB	type	prerelease
+step	downloadFile	file	https://github.com/nop90/Supertux-Milestone1-3ds/releases/download/v0.1/Supertux_M1_v0.1a.zip	output	/Supertux_M1_v0.1a.zip
+step	extractFile	file	/Supertux_M1_v0.1a.zip	input	^Supertux/Supertux.3dsx	output	%3DSX%/Supertux.3dsx
+step	deleteFile	file	/Supertux_M1_v0.1a.zip
+script	[prerelease] Supertux.cia	size	15 MiB	type	prerelease
+step	downloadFile	file	https://github.com/nop90/Supertux-Milestone1-3ds/releases/download/v0.1/Supertux_M1_v0.1a.zip	output	/Supertux_M1_v0.1a.zip
+step	extractFile	file	/Supertux_M1_v0.1a.zip	input	^Supertux.cia	output	/Supertux.cia
+step	installCia	file	/Supertux.cia
+step	deleteFile	file	/Supertux.cia
+step	deleteFile	file	/Supertux_M1_v0.1a.zip

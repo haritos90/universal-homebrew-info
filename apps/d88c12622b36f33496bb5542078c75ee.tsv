@@ -1,0 +1,8 @@
+notes	A homebrew Nintendo 3DS port of [Slider][0]: slide chunks of the world to solve puzzles and help others.\n\nv0.1 includes just the first world as a working concept. I'll see if I can port the whole game! :)\n\nSee the [README][1] for installation instructions.\n\n\n[0]: https://store.steampowered.com/app/1916890/Slider/\n[1]: https://github.com/randomerz/Slider3DS#install
+save	any	sdmc:/3ds/slider3ds/	profile1.txt|profile2.txt|profile3.txt	settings.txt	game progress in three profiles	yes	source
+script	slider3ds.3dsx	size	17 MiB
+step	downloadFile	file	https://github.com/randomerz/Slider3DS/releases/download/v0.1/slider3ds.3dsx	output	%3DSX%/slider3ds.3dsx
+script	slider3ds.cia	size	17 MiB
+step	downloadFile	file	https://github.com/randomerz/Slider3DS/releases/download/v0.1/slider3ds.cia	output	/slider3ds.cia
+step	installCia	file	/slider3ds.cia
+step	deleteFile	file	/slider3ds.cia

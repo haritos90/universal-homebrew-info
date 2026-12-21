@@ -1,0 +1,13 @@
+notes	What's New:\n\n- Changed the Banner & Icon for 3DWEB\n- Minor updates to code.
+script	3DWEB.3dsx	size	170 KiB
+step	downloadFile	file	https://github.com/WLHQ/3DWEB/releases/download/v1.0.1/3DWEB.3dsx	output	%3DSX%/3DWEB.3dsx
+script	3DWEB.cia	size	661 KiB
+step	downloadFile	file	https://github.com/WLHQ/3DWEB/releases/download/v1.0.1/3DWEB.cia	output	/3DWEB.cia
+step	installCia	file	/3DWEB.cia
+step	deleteFile	file	/3DWEB.cia
+script	[prerelease] 3DWEB-1.0.2.1b.3dsx	size	217 KiB	type	prerelease
+step	downloadFile	file	https://github.com/WLHQ/3DWEB/releases/download/v1.0.2.1b/3DWEB-1.0.2.1b.3dsx	output	%3DSX%/3DWEB-1.0.2.1b.3dsx
+script	[prerelease] 3DWEB-1.0.2.1b.cia	size	689 KiB	type	prerelease
+step	downloadFile	file	https://github.com/WLHQ/3DWEB/releases/download/v1.0.2.1b/3DWEB-1.0.2.1b.cia	output	/3DWEB-1.0.2.1b.cia
+step	installCia	file	/3DWEB-1.0.2.1b.cia
+step	deleteFile	file	/3DWEB-1.0.2.1b.cia

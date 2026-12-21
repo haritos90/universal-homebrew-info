@@ -1,0 +1,13 @@
+notes	- Fixed bug in MMC5 mapper that was causing Castlevania 3's graphics to corrupt.\n- Optimized rendering to 16-bit buffer to reduce cache misses, and minor optimizations for MMC5 rendering.\n- Fixed occassional crashing bug when loading a ROM.
+script	virtuanes_3ds.3dsx
+step	downloadRelease	file	virtuanes_3ds.*\\.zip	output	/virtuanes_3ds.zip	repo	bubble2k16/emus3ds
+step	extractFile	file	/virtuanes_3ds.zip	input	^virtuanes_3ds.3dsx	output	%3DSX%/virtuanes_3ds.3dsx
+step	extractFile	file	/virtuanes_3ds.zip	input	^virtuanes_3ds_top.png	output	/3ds/virtuanes_3ds/virtuanes_3ds_top.png
+step	deleteFile	file	/virtuanes_3ds.zip
+script	virtuanes_3ds.cia
+step	downloadRelease	file	virtuanes_3ds.*\\.zip	output	/virtuanes_3ds.zip	repo	bubble2k16/emus3ds
+step	extractFile	file	/virtuanes_3ds.zip	input	^virtuanes_3ds.cia	output	/virtuanes_3ds.cia
+step	extractFile	file	/virtuanes_3ds.zip	input	^virtuanes_3ds_top.png	output	/3ds/virtuanes_3ds/virtuanes_3ds_top.png
+step	installCia	file	/virtuanes_3ds.cia
+step	deleteFile	file	/virtuanes_3ds.cia
+step	deleteFile	file	/virtuanes_3ds.zip

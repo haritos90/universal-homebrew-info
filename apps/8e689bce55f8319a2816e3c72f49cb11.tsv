@@ -1,0 +1,7 @@
+notes	## Meteo3DS v1.1.0 — UI Overhaul & Hourly Precipitation\n\n### What's New\n\n**Hourly Graph**\n- Shows actual precipitation amount in **mm** alongside the probability percentage\n- Full 24-hour temperature line-graph with precipitation bars\n\n**Dynamic Sun & Moon**\n- The sun travels along a realistic arc across the sky based on real sunrise/sunset times\n- The moon tracks the complementary nighttime arc — both independent from other weather elements\n\n**Smoother Animations**\n- Cleaner tab transitions with a directional crossfade\n- Settings & Credits overlays slide in smoothly\n\n**Dawn & Dusk Sky**\n- The sky gradient shifts to warm dawn/dusk colors around sunrise and sunset\n\n### Downloads\n- `Meteo3DS.3dsx` — for use with the Homebrew Launcher\n- `Meteo3DS.cia` — installable via FBI (requires Custom Firmware)
+script	Meteo3DS.3dsx	size	215 KiB
+step	downloadFile	file	https://github.com/xPsycho999/Meteo3DS/releases/download/v1.1.0/Meteo3DS.3dsx	output	%3DSX%/Meteo3DS.3dsx
+script	Meteo3DS.cia	size	456 KiB
+step	downloadFile	file	https://github.com/xPsycho999/Meteo3DS/releases/download/v1.1.0/Meteo3DS.cia	output	/Meteo3DS.cia
+step	installCia	file	/Meteo3DS.cia
+step	deleteFile	file	/Meteo3DS.cia

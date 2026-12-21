@@ -1,0 +1,3 @@
+notes	Not much is to be seen yet. Potentially expect an update soon.\n\nCopy the `.3dsx` and the `.smdh` to `/3ds/` on your SD Card, and launch this via the Homebrew Launcher
+script	3DSDI.3dsx	size	138 KiB
+step	downloadFile	file	https://github.com/Aeplet/3DSDI/releases/download/v1.0.0/3DSDI.3dsx	output	%3DSX%/3DSDI.3dsx

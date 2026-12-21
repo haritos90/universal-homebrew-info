@@ -1,0 +1,14 @@
+notes	This is the first release of the PrBoom+ 3DS port.\nRefer to the [README][0] for instructions on how to get the game up and running, as well as what is and isn't supported.\n\n### FBI QR code (for remote install)\n![PrBoom-Plus-3DS-QR][1]\n\n\n[0]: https://github.com/Voxel9/PrBoom-Plus-3DS#readme\n[1]: https://github.com/Voxel9/PrBoom-Plus-3DS/assets/16278868/96e09b2a-7111-4051-a3f5-9d616bf088f6
+shot	https://db.universal-team.net/assets/images/screenshots/prboom/gameplay-1.png	Gameplay 1
+shot	https://db.universal-team.net/assets/images/screenshots/prboom/gameplay-2.png	Gameplay 2
+shot	https://db.universal-team.net/assets/images/screenshots/prboom/gameplay-3.png	Gameplay 3
+shot	https://db.universal-team.net/assets/images/screenshots/prboom/gameplay-4.png	Gameplay 4
+shot	https://db.universal-team.net/assets/images/screenshots/prboom/gameplay-5.png	Gameplay 5
+shot	https://db.universal-team.net/assets/images/screenshots/prboom/title.png	Title
+save	any	sdmc:/3ds/PrBoom-Plus/	prboom-plus-savegame*.dsg	prboom-plus.cfg|*.lmp	Doom saved games	no	source
+script	PrBoom-Plus.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/Voxel9/PrBoom-Plus-3DS/releases/download/v1.0.0/PrBoom-Plus.3dsx	output	%3DSX%/PrBoom-Plus.3dsx
+script	PrBoom-Plus.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Voxel9/PrBoom-Plus-3DS/releases/download/v1.0.0/PrBoom-Plus.cia	output	/PrBoom-Plus.cia
+step	installCia	file	/PrBoom-Plus.cia
+step	deleteFile	file	/PrBoom-Plus.cia

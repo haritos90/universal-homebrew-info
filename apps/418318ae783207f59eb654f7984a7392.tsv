@@ -1,0 +1,7 @@
+notes	Lots of stuff added! First and foremost:\n* Added a pretty animation to simulate typing a shell command\n* Cycling left text colors now additionally cycles the CFW logo color\n* Exact battery percentage is shown\n* Luma CFW now displays the version number with it\n* Added detection for Cakes CFW\n* Added detection for Corbenik CFW\n* Added detection for RX Tools CFW\n* Added detection for Rei CFW\n* 1.11: Fixed white background not being properly available\n\nWe've also now got a configuration menu! Press select to bring it up. All changes to the configuration are saved in a config file.\n\nAs always, you can update 3dfetch via the TitleDB option in FBI, or, use the QR code below and utilize remote install.\n\n![QR code][0]\n\nSend ❤️ to [daedreth][1] and [Alex][2] for their immense work on this while I was in exams week.\n\n[0]: http://i.imgur.com/Zws5gCI.png\n[1]: https://github.com/daedreth\n[2]: https://github.com/astronautlevel2
+shot	https://db.universal-team.net/assets/images/screenshots/3dfetch/main-screen.png	Main screen
+shot	https://db.universal-team.net/assets/images/screenshots/3dfetch/settings.png	Settings
+script	3dfetch.cia	size	2 MiB
+step	downloadFile	file	https://github.com/aliceinpalth/3dfetch/releases/download/1.10/3dfetch.cia	output	/3dfetch.cia
+step	installCia	file	/3dfetch.cia
+step	deleteFile	file	/3dfetch.cia

@@ -1,0 +1,5 @@
+notes	This release fixes the app's tendency to crash when no payloads are detected, as well as manually creating all necessary directories if it finds they aren't all there.\n\nQR:\n![qr][0]\n\n\n[0]: https://user-images.githubusercontent.com/18273084/32138523-00699f18-bc02-11e7-993b-7165c17ff9f5.png
+script	PayloadSpinner3DS.cia	size	377 KiB
+step	downloadFile	file	https://github.com/SaturnSH2x2/PayloadSpinner3DS/releases/download/v1.2/PayloadSpinner3DS.cia	output	/PayloadSpinner3DS.cia
+step	installCia	file	/PayloadSpinner3DS.cia
+step	deleteFile	file	/PayloadSpinner3DS.cia

@@ -1,0 +1,9 @@
+wiki	https://github.com/ClassiCube/ClassiCube/wiki
+notes	There is a vulnerability in earlier versions of ClassiCube. Please update to 1.4.0.\n\nAll:\n* Fixed: Vulnerabilities in PNG decoding (thanks deusrex.ai / Deus Rex research team from Cyrex for responsibly disclosing)\n* Fixed: Long server addresses being truncated to 64 characters\n* Improved: Slightly optimised rendering\n\nmacOS:\n* Fixed: Release .tar.gz not a universal build\n* Improved: More work on unfinished Metal renderer\n\nConsoles:\n* Improved: Virtual keyboard selected key more clearly highlighted, and starts with top left key selected\n* Improved: In splitscreen mode, players are now spawned offset from each other\n* Fixed: Block step sounds tracked better in splitscreen mode\n\nPS2:\n* Fixed: right stick pressed state mistakenly coming from left stick rather than right stick\n\nDreamcast:\n* Fixed: Splitscreen region/rectangle boundaries being slightly incorrect
+save	any	sdmc:/3ds/ClassiCube/	maps/*.cw	options.txt|screenshots/|texpacks/|audio/|plugins/	saved worlds	yes	source
+script	ClassiCube-3ds.3dsx	size	765 KiB
+step	downloadFile	file	https://cdn.classicube.net/client/latest/ClassiCube-3ds.3dsx	output	%3DSX%/ClassiCube-3ds.3dsx
+script	ClassiCube-3ds.cia	size	617 KiB
+step	downloadFile	file	https://cdn.classicube.net/client/latest/ClassiCube-3ds.cia	output	/ClassiCube-3ds.cia
+step	installCia	file	/ClassiCube-3ds.cia
+step	deleteFile	file	/ClassiCube-3ds.cia

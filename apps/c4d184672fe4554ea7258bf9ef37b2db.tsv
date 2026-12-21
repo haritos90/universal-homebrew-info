@@ -1,0 +1,15 @@
+notes	Bugfixes (mostly memory management) and first CIA release.\nView README on the project page for instructions.\nCIA bugs:\nGame must be closed from quit option on the menu, and not from the 3ds home menu\nHome button only works when in a level
+save	3dsx	./	dukesav*.esv	eduke32.cfg|DUKE3D.GRP	Duke Nukem 3D saved games	no	source
+save	cia	sdmc:/3ds/eduke3d/	dukesav*.esv	eduke32.cfg|DUKE3D.GRP	Duke Nukem 3D saved games	no	source
+script	[prerelease] EDuke3D.cia	type	prerelease
+step	downloadRelease	file	EDuke3D.*\\.zip	includePrereleases	true	output	/EDuke3D.zip	repo	masterfeizz/EDuke3D
+step	extractFile	file	/EDuke3D.zip	input		output	/
+step	downloadRelease	file	EDuke3D.cia	includePrereleases	true	output	/EDuke3D.cia	repo	masterfeizz/EDuke3D
+step	installCia	file	/EDuke3D.cia
+step	deleteFile	file	/EDuke3D.cia
+step	deleteFile	file	/EDuke3D.zip
+script	[prerelease] eduke3d.3dsx	type	prerelease
+step	downloadRelease	file	EDuke3D.*\\.zip	includePrereleases	true	output	/EDuke3D.zip	repo	masterfeizz/EDuke3D
+step	extractFile	file	/EDuke3D.zip	input		output	/
+step	move	new	%3DSX%/eduke3d.3dsx	old	/3ds/eduke3d/eduke3d.3dsx
+step	deleteFile	file	/EDuke3D.zip

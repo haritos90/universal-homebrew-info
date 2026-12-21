@@ -1,0 +1,8 @@
+before	If your screenshots don't appear in the camera app, check the README from the GitHub (github.com/Adrix12team/SCR2JPG). If you already had installed SCR2JPG, delete SCR2JPG.txt from sd:/DCIM/ !
+notes	### If you've previously installed SCR2JPG and used it, make sure to DELETE SCR2JPG.txt from sd:\\DCIM\\ to prevent bugs from the old system!\n\n- 3D screenshot (top screen) support\n- SCR2JPG.txt now stores more information about converted screenshots, so that screenshots will be automatically skipped if previously converted\n- Minor changes
+script	SCR2JPG.3dsx	size	432 KiB
+step	downloadFile	file	https://github.com/Adrix12team/SCR2JPG/releases/download/v1.2.0/SCR2JPG.3dsx	output	%3DSX%/SCR2JPG.3dsx
+script	SCR2JPG.cia	size	399 KiB
+step	downloadFile	file	https://github.com/Adrix12team/SCR2JPG/releases/download/v1.2.0/SCR2JPG.cia	output	/SCR2JPG.cia
+step	installCia	file	/SCR2JPG.cia
+step	deleteFile	file	/SCR2JPG.cia

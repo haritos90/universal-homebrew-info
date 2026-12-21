@@ -1,0 +1,4 @@
+script	easyrpg-updater-re-v2.1.1.cia	size	1 MiB
+step	downloadFile	file	https://github.com/gnmmarechal/easyrpgdlre/releases/download/v2.1.1/easyrpg-updater-re-v2.1.1.cia	output	/easyrpg-updater-re-v2.1.1.cia
+step	installCia	file	/easyrpg-updater-re-v2.1.1.cia
+step	deleteFile	file	/easyrpg-updater-re-v2.1.1.cia

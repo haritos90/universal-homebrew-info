@@ -1,0 +1,3 @@
+notes	Real stereoscopic 3D for Minecraft: New Nintendo 3DS Edition (USA, update v9.12.0). New 3DS only.\n\n- Comfort 3D: both eyes rendered from the same frame, locked 30 fps\n- Full 3D always (auto-flatten is an opt-in experimental option)\n- Auto render distance in 3D, adjustable\n- Optional smaller HUD\n- New: Swap A/B buttons toggle (off by default)\n\nInstall: put Minecraft3D.3gx in sd:/luma/plugins/00040000001B8700/ and enable the Luma plugin loader. See INSTALL.md.\n\nPatch-only plugin: no game files included. You need your own copy of the game.
+script	New 3DS
+step	downloadRelease	file	Minecraft3D.3gx	output	/luma/plugins/00040000001B8700/Minecraft3D.3gx	repo	mattvideoproductions/Minecraft3D

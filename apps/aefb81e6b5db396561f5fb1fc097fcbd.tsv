@@ -1,0 +1,11 @@
+notes	# **Release. v1.1**\n\nYet Another Flappy Bird Clone For Nintendo 3DS! _(with vertical orientation)_\n\n## Updates in v1.1:\n* **Audio**! All sound effects from original game. _Thanks @BlyZeDev for audio working logic that I used_.\n* Added **Night Mode**. It depends on real time on your device. It will be turned on between 21:00 and 06:00.\n* **SuperBird**! Unlocked when best score is 99.\n* Score digits animation after Game Over.\n* Minor Bugfixes.\n\n<details>\n<summary><h2>Screenshots</h2></summary>\n\n![Screenshot of Night mode][0]\n\n</details>\n\nFBI Remote Download:\n![QR][1]\n\n[0]: /assets/4.png\n[1]: https://github.com/user-attachments/assets/d3a07df4-a19f-4fa2-be96-e3608e5f3e09
+shot	https://db.universal-team.net/assets/images/screenshots/yet-another-flappy-bird/game-over.png	Game over
+shot	https://db.universal-team.net/assets/images/screenshots/yet-another-flappy-bird/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/yet-another-flappy-bird/title.png	Title
+save	any	sdmc:/config/millkeny/	flappy.dat		best score, medals unlocked by score	unknown	source
+script	flappy.3dsx	size	480 KiB
+step	downloadFile	file	https://github.com/MillKeny/flappy/releases/download/v1.1/flappy.3dsx	output	%3DSX%/flappy.3dsx
+script	flappy.cia	size	652 KiB
+step	downloadFile	file	https://github.com/MillKeny/flappy/releases/download/v1.1/flappy.cia	output	/flappy.cia
+step	installCia	file	/flappy.cia
+step	deleteFile	file	/flappy.cia

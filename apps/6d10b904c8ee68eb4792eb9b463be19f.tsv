@@ -1,0 +1,11 @@
+notes	* Dropped support for *hax\n* Cleaned up FS code\n* Favorites ported from switch\n* Fixed bug that caused extdata to not be backed up when dump all was used\n* Probably other stuff. It's been forever.
+shot	https://db.universal-team.net/assets/images/screenshots/jksm/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/jksm/title-list.png	Title list
+shot	https://db.universal-team.net/assets/images/screenshots/jksm/title-menu.png	Title menu
+shot	https://db.universal-team.net/assets/images/screenshots/jksm/title-save-file-mode.png	Title save file mode
+script	JKSM.3dsx	size	308 KiB
+step	downloadFile	file	https://github.com/J-D-K/JKSM/releases/download/05.08.2020/JKSM.3dsx	output	%3DSX%/JKSM.3dsx
+script	JKSM.cia	size	612 KiB
+step	downloadFile	file	https://github.com/J-D-K/JKSM/releases/download/05.08.2020/JKSM.cia	output	/JKSM.cia
+step	installCia	file	/JKSM.cia
+step	deleteFile	file	/JKSM.cia

@@ -1,0 +1,7 @@
+notes	release! polished gameplay assets, including new enemy types. vs mode and co op are implemented, but not tested. everythings coming together!\n\nai asset was accidentally used for the floor texture- nuked off the face of the earth and replaced
+script	cart-ridge.3dsx	size	20 MiB
+step	downloadFile	file	https://github.com/bigtuna824/cart-ridge/releases/download/v1.0.1/cart-ridge.3dsx	output	%3DSX%/cart-ridge.3dsx
+script	cart-ridge.cia	size	20 MiB
+step	downloadFile	file	https://github.com/bigtuna824/cart-ridge/releases/download/v1.0.1/cart-ridge.cia	output	/cart-ridge.cia
+step	installCia	file	/cart-ridge.cia
+step	deleteFile	file	/cart-ridge.cia

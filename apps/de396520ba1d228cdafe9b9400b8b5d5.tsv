@@ -1,0 +1,8 @@
+notes	Sometimes the little things are the most important when making donuts.\n\nBolted Donutlog:\n- added support to reset the anim (doesnt effect the music)\n- added support to modify the anim\n- fixed banner (this was also included in the previous release but the actual commit was in this one)\n- changed banner font\n- speed closer to the original\n\nYou know those Krispy Kreme donut bites that have been going around lately? They really convey these changes.\n\n\n**Full Changelog**: https://github.com/Buggem/3ds-donut/compare/v1.4...v1.5\n\n<sub>This content is not endorsed by, affiliated with, or related to Krispy Kreme, Inc. in any way. Any and all references to Krispy Kreme, Inc. and/or their products is purely for informational purposes. Krispy Kreme® is a registered trademark of Krispy Kreme, Inc.<br><br>(why did I put this in)</sub>
+shot	https://db.universal-team.net/assets/images/screenshots/3ds-donut/donut.png	Donut
+script	3ds-donut.3dsx	size	561 KiB
+step	downloadFile	file	https://github.com/Buggem/3ds-donut/releases/download/v1.5/3ds-donut.3dsx	output	%3DSX%/3ds-donut.3dsx
+script	3ds-donut.cia	size	816 KiB
+step	downloadFile	file	https://github.com/Buggem/3ds-donut/releases/download/v1.5/3ds-donut.cia	output	/3ds-donut.cia
+step	installCia	file	/3ds-donut.cia
+step	deleteFile	file	/3ds-donut.cia

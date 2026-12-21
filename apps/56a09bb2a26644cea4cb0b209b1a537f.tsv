@@ -1,0 +1,6 @@
+notes	- New .sav mode in /3ds/data/WITB. If .sav doesn't exists, the game checks if the file "witbdata.txt" exists in the root of the sd card to read the taps. (Just for debugging) It creates the .sav for taps.\n\n- You can now save taps pressing START whenever you want.\n\n- Removed 3D Stereoscopic (cz for this is not needed) and tap sound (Seems it was the reason for the freezing)
+save	cia	sdmc:/3ds/data/WITB/	witbdata.sav		tap counter	yes	source
+script	WITB_3D.cia	size	4 MiB
+step	downloadFile	file	https://github.com/Manurocker95/WITB_3D/releases/download/1.1/WITB_3D.cia	output	/WITB_3D.cia
+step	installCia	file	/WITB_3D.cia
+step	deleteFile	file	/WITB_3D.cia

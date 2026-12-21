@@ -1,0 +1,17 @@
+before	Note: You will need "FILE0002.GLB", "FILE0003.GLB",\nand "FILE0004.GLB" from the v1.2 DOS version the in\nthe sdmc:/3ds/Raptor folder to play the game.
+notes	All have had a bug fixed relating to loading SETUP.INI under certain conditions.
+save	any	sdmc:/3ds/Raptor/	CHAR*.FIL	SETUP.INI	pilot profile and campaign progress	unknown	source
+script	RAPTOR-3DS-SDL2-V0.9.2.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/RetroGamer02/raptor-consoles/releases/download/MultiSys-V1.0.4/RAPTOR-3DS-SDL2-V0.9.2.zip	output	/RAPTOR-3DS-SDL2-V0.9.2.zip
+step	extractFile	file	/RAPTOR-3DS-SDL2-V0.9.2.zip	input	^RAPTOR-3DS-SDL2-V0.9.2.3dsx	output	%3DSX%/RAPTOR-3DS-SDL2-V0.9.2.3dsx
+step	deleteFile	file	/RAPTOR-3DS-SDL2-V0.9.2.zip
+script	RAPTOR-3DS-SDL2-V0.9.2.cia	size	4 MiB
+step	downloadFile	file	https://github.com/RetroGamer02/raptor-consoles/releases/download/MultiSys-V1.0.4/RAPTOR-3DS-SDL2-V0.9.2.zip	output	/RAPTOR-3DS-SDL2-V0.9.2.zip
+step	extractFile	file	/RAPTOR-3DS-SDL2-V0.9.2.zip	input	^RAPTOR-3DS-SDL2-V0.9.2.cia	output	/RAPTOR-3DS-SDL2-V0.9.2.cia
+step	installCia	file	/RAPTOR-3DS-SDL2-V0.9.2.cia
+step	deleteFile	file	/RAPTOR-3DS-SDL2-V0.9.2.cia
+step	deleteFile	file	/RAPTOR-3DS-SDL2-V0.9.2.zip
+script	RAPTOR-NDS-V1.1.0.nds	size	1 MiB
+step	downloadFile	file	https://github.com/RetroGamer02/raptor-consoles/releases/download/MultiSys-V1.0.4/RAPTOR-NDS-V1.1.0.zip	output	/RAPTOR-NDS-V1.1.0.zip
+step	extractFile	file	/RAPTOR-NDS-V1.1.0.zip	input	^RAPTOR-NDS-V1.1.0.nds	output	%NDS%/RAPTOR-NDS-V1.1.0.nds
+step	deleteFile	file	/RAPTOR-NDS-V1.1.0.zip

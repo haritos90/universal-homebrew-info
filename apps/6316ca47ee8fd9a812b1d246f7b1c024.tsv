@@ -1,0 +1,8 @@
+notes	A new release to fix updater compatibility on boot9strap v1.1 / v1.2 and to also provide proper compatibility on those repartitioned NANDs some of you guys have now.\n\nThis is new:\n* Fixed compatibility with boot9strap v1.1 / v1.2 (you wouldn't have guessed)\n* Compatibility with custom NCSD partitioning\n* Fixed "FIRM crypto fail" false positive
+script	SafeB9SInstaller.firm
+step	downloadRelease	file	SafeB9SInstaller-.*\\.zip	output	/SafeB9SInstaller.zip	repo	d0k3/SafeB9SInstaller
+step	extractFile	file	/SafeB9SInstaller.zip	input	^SafeB9SInstaller.firm	output	%FIRM%/SafeB9SInstaller.firm
+step	deleteFile	file	/SafeB9SInstaller.zip
+step	downloadRelease	file	boot9strap-[\\d.]*\\.zip	output	/boot9strap.zip	repo	SciresM/boot9strap
+step	extractFile	file	/boot9strap.zip	input		output	/boot9strap/
+step	deleteFile	file	/boot9strap.zip

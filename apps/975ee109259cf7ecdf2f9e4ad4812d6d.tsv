@@ -1,0 +1,13 @@
+notes	Whats new\n-----\nGoal Marker in Score mode type lines.\nUpdated replay file format and made replays better.\nSupport for more skill chain techniques.\n\nThe engine is now more timed like the original games.  \nIn endless mode you level up now with the number of panels removed.  \nTimeout values are now more based on the original.\n\nKnown Issues\n-----\nIssue #10. Somehow chains can be continued out of nowhere.\nIssue #13. Don't complete the final puzzle, or the game will crash.\nIssue #14. Hints for things aren't intuitive.\n\n![QR Code][0]\n\n[0]: https://i.imgur.com/WeKKRn5.png
+shot	https://db.universal-team.net/assets/images/screenshots/bottomless-block-barrage/config.png	Config
+shot	https://db.universal-team.net/assets/images/screenshots/bottomless-block-barrage/endless.png	Endless
+shot	https://db.universal-team.net/assets/images/screenshots/bottomless-block-barrage/score.png	Score
+shot	https://db.universal-team.net/assets/images/screenshots/bottomless-block-barrage/title.png	Title
+script	bottomless-block-barrage.3dsx	size	694 KiB
+step	downloadFile	file	https://github.com/TricksterGuy/bottomless-block-barrage/releases/download/v0.2.0/bottomless-block-barrage.zip	output	/bottomless-block-barrage.zip
+step	extractFile	file	/bottomless-block-barrage.zip	input	^3ds/bottomless-block-barrage/bottomless-block-barrage.3dsx	output	%3DSX%/bottomless-block-barrage.3dsx
+step	deleteFile	file	/bottomless-block-barrage.zip
+script	bottomless-block-barrage.cia	size	1 MiB
+step	downloadFile	file	https://github.com/TricksterGuy/bottomless-block-barrage/releases/download/v0.2.0/bottomless-block-barrage.cia	output	/bottomless-block-barrage.cia
+step	installCia	file	/bottomless-block-barrage.cia
+step	deleteFile	file	/bottomless-block-barrage.cia

@@ -1,0 +1,11 @@
+wiki	https://github.com/LuMariGames/Touch-Keys/wiki
+notes	## チェンジログ\n - マイナススクロールの対応\n - 新命令「#JUDGECHANGE」の追加\n\n## Changelog\n - Support for negative scroll\n - Added new command "#JUDGECHANGE"
+shot	https://db.universal-team.net/assets/images/screenshots/touch-keys/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/touch-keys/song-select.png	Song select
+save	any	sdmc:/	TouchKeys_config.json	tkjfiles/	note speed and auto-play setting	unknown	source
+script	Touch-Keys.3dsx	size	359 KiB
+step	downloadFile	file	https://github.com/LuMariGames/Touch-Keys/releases/download/v2.1.1/Touch-Keys.3dsx	output	%3DSX%/Touch-Keys.3dsx
+script	Touch-Keys.cia	size	524 KiB
+step	downloadFile	file	https://github.com/LuMariGames/Touch-Keys/releases/download/v2.1.1/Touch-Keys.cia	output	/Touch-Keys.cia
+step	installCia	file	/Touch-Keys.cia
+step	deleteFile	file	/Touch-Keys.cia

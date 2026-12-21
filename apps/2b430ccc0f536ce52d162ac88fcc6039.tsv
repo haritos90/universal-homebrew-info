@@ -1,0 +1,4 @@
+script	3DSLink.cia	size	1 MiB
+step	downloadFile	file	https://github.com/s4ammy/3DSLink/releases/download/1.0.0/3DSLink.cia	output	/3DSLink.cia
+step	installCia	file	/3DSLink.cia
+step	deleteFile	file	/3DSLink.cia

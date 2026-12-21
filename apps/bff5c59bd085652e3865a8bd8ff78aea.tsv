@@ -1,0 +1,14 @@
+notes	What's new?\n- A NDS Version has been developed! (Yeah, you can use it on DS(i) now as well!)\n- [3DS] Add Music Playback (put a `music.wav` to `sdmc:/3ds/PKCount/`)\n\nJust try it out! :P  ~ StackZ.
+shot	https://db.universal-team.net/assets/images/screenshots/pkcount/encounter-screen.png	Encounter screen
+shot	https://db.universal-team.net/assets/images/screenshots/pkcount/help-box.png	Help box
+shot	https://db.universal-team.net/assets/images/screenshots/pkcount/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/pkcount/settings.png	Settings
+shot	https://db.universal-team.net/assets/images/screenshots/pkcount/the-credits.png	The credits
+script	PKCount.3dsx	size	749 KiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/PKCount/releases/download/v0.0.2/PKCount.3dsx	output	%3DSX%/PKCount.3dsx
+script	PKCount.cia	size	568 KiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/PKCount/releases/download/v0.0.2/PKCount.cia	output	/PKCount.cia
+step	installCia	file	/PKCount.cia
+step	deleteFile	file	/PKCount.cia
+script	PKCount.nds	size	703 KiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/PKCount/releases/download/v0.0.2/PKCount.nds	output	%NDS%/PKCount.nds

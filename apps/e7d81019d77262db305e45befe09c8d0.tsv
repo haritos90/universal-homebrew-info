@@ -1,0 +1,9 @@
+wiki	https://github.com/Epicpkmn11/dsidl/wiki
+notes	Updates dsiwifi to commit [4692156][0]. This should reduce issues with failing to connect on many routers. Credit to @Yackerw.\n\nSee [Universal-DB][1] for QR codes.\n\n[0]: https://github.com/shinyquagsire23/dsiwifi/commit/4692156a3126cfb598a88f72a4669d38642e4d1f\n[1]: https://db.universal-team.net/ds/dsidl
+shot	https://db.universal-team.net/assets/images/screenshots/dsidl/main-menu.png	Main menu
+script	[prerelease] dsidl.cia	size	1 MiB	type	prerelease
+step	downloadFile	file	https://github.com/Epicpkmn11/dsidl/releases/download/v0.1.1/dsidl.cia	output	/dsidl.cia
+step	installCia	file	/dsidl.cia
+step	deleteFile	file	/dsidl.cia
+script	[prerelease] dsidl.dsi	size	1 MiB	type	prerelease
+step	downloadFile	file	https://github.com/Epicpkmn11/dsidl/releases/download/v0.1.1/dsidl.dsi	output	%NDS%/dsidl.dsi

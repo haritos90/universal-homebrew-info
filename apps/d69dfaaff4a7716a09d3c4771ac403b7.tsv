@@ -1,0 +1,7 @@
+notes	Rolling 3 times would make the combinations button disappear and prevent the game from continuing, thanks CecilFF4 for noticing
+script	Yahtzee3DS.3dsx	size	288 KiB
+step	downloadFile	file	https://github.com/LiquidFenrir/Yahtzee3DS/releases/download/v1.0.1/Yahtzee3DS.3dsx	output	%3DSX%/Yahtzee3DS.3dsx
+script	Yahtzee3DS.cia	size	616 KiB
+step	downloadFile	file	https://github.com/LiquidFenrir/Yahtzee3DS/releases/download/v1.0.1/Yahtzee3DS.cia	output	/Yahtzee3DS.cia
+step	installCia	file	/Yahtzee3DS.cia
+step	deleteFile	file	/Yahtzee3DS.cia

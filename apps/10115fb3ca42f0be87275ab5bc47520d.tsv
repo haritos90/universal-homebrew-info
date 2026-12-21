@@ -1,0 +1,19 @@
+wiki	https://github.com/libretro/RetroArch/wiki
+script	Core info files
+step	downloadFile	file	https://buildbot.libretro.com/assets/frontend/info.zip	output	/info.zip
+step	extractFile	file	/info.zip	input		output	/retroarch/media/
+step	deleteFile	file	/info.zip
+script	[optional] Assets
+step	downloadFile	file	https://buildbot.libretro.com/assets/frontend/assets.zip	output	/assets.zip
+step	extractFile	file	/assets.zip	input		output	/retroarch/assets/
+step	deleteFile	file	/assets.zip
+script	[optional] Database files
+step	downloadFile	file	https://buildbot.libretro.com/assets/frontend/database-rdb.zip	output	/database-rdb.zip
+step	extractFile	file	/database-rdb.zip	input		output	/retroarch/database/rdb/
+step	deleteFile	file	/database-rdb.zip
+script	[optional] Overlays
+step	downloadFile	file	https://buildbot.libretro.com/assets/frontend/overlays.zip	output	/overlays.zip
+step	extractFile	file	/overlays.zip	input		output	/retroarch/overlays/
+step	deleteFile	file	/overlays.zip
+script	bottom_menu.png
+step	downloadFile	file	https://raw.githubusercontent.com/libretro/retroarch-assets/master/ctr/bottom_menu.png	output	/retroarch/assets/ctr/bottom_menu.png

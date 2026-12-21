@@ -1,0 +1,8 @@
+notes	First release of the game to github lmao\n\nInstall instructions\n\n3DS : place the folder somewhere in the "/3ds" directory and run "Lovebrew" from the homebrew menu\n\nNOTE : YOU HAVE TO KEEP EVERYTHING IN THE SAME FOLDER, DO NOT MOVE THE LOVEBREW FILE OR EBOOT FILE OUTSIDE OF ITS DIRECTORY\n\nenjoy the game :D
+shot	https://db.universal-team.net/assets/images/screenshots/breakup-simulator-portable/screenshot.png	Screenshot
+script	Install game (3dsx)
+step	mkdir	directory	/3ds/BreakupSimulator/
+step	downloadFile	file	https://github.com/Dangerbites/BreakupSimulator3DS/releases/download/Major/BreakupSimulator3DS.zip	output	/3ds/BreakupSimulator3DS.zip
+step	extractFile	file	/3ds/BreakupSimulator3DS.zip	input		output	/3ds/BreakupSimulator/
+step	move	new	%3DSX%/BreakupSimulator.3dsx	old	/3ds/BreakupSimulator/lovepotion.3dsx
+step	deleteFile	file	/3ds/BreakupSimulator3DS.zip

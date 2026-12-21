@@ -1,0 +1,4 @@
+script	Level256Installer.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Tekito-256/level256-installer/releases/download/v2.0.0/Level256Installer.cia	output	/Level256Installer.cia
+step	installCia	file	/Level256Installer.cia
+step	deleteFile	file	/Level256Installer.cia

@@ -1,0 +1,9 @@
+before	Note: You will need the "baseq2" folder\nfrom the full release of the game in\n"sdmc:/3ds/quake2" to play the game.
+notes	# Changelog:\n* Hardware rendering\n* 800px (Wide) mode support\n* Soudtrack playback support\n* Various engine updates\n\n# Playing the full game\nCopy the baseq2 folder from the full release of the game and place it in sdmc:/3ds/quake2/
+shot	https://db.universal-team.net/assets/images/screenshots/quake2ctr/gameplay-1.png	Gameplay 1
+shot	https://db.universal-team.net/assets/images/screenshots/quake2ctr/gameplay-2.png	Gameplay 2
+save	cia	sdmc:/3ds/quake2/baseq2/save/	dossv*/|doscursv/		Quake II saved games	yes	source
+script	Quake2CTR.cia	size	52 MiB
+step	downloadFile	file	https://github.com/masterfeizz/Quake2CTR/releases/download/v1.0/Quake2CTR.cia	output	/Quake2CTR.cia
+step	installCia	file	/Quake2CTR.cia
+step	deleteFile	file	/Quake2CTR.cia

@@ -1,0 +1,7 @@
+notes	* Rebuild with latest tools:\n  * Fixes build issues with latest tools and greatly reduces binary size\n  * Fixes 3DSX compatibility with Luma3DS v8.0+ (from 2017!) and homebrew autoboot\n* Rewrite README. 3DSX build is now the recommended way to run this program, and is now shipped as a single file
+script	TWLSaveTool.3dsx	size	172 KiB
+step	downloadFile	file	https://github.com/TuxSH/TWLSaveTool/releases/download/v1.2.1/TWLSaveTool.3dsx	output	%3DSX%/TWLSaveTool.3dsx
+script	TWLSaveTool.cia	size	553 KiB
+step	downloadFile	file	https://github.com/TuxSH/TWLSaveTool/releases/download/v1.2.1/TWLSaveTool.cia	output	/TWLSaveTool.cia
+step	installCia	file	/TWLSaveTool.cia
+step	deleteFile	file	/TWLSaveTool.cia

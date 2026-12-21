@@ -1,0 +1,14 @@
+wiki	https://github.com/Universal-Team/Universal-Edit/wiki
+notes	This is Universal-Edit, a universally good text editor for the 3DS console.
+script	Universal-Edit.3dsx	size	981 KiB
+step	downloadFile	file	https://github.com/Universal-Team/Universal-Edit/releases/download/v0.1.0/Universal-Edit.3dsx	output	%3DSX%/Universal-Edit.3dsx
+script	Universal-Edit.cia	size	1016 KiB
+step	downloadFile	file	https://github.com/Universal-Team/Universal-Edit/releases/download/v0.1.0/Universal-Edit.cia	output	/Universal-Edit.cia
+step	installCia	file	/Universal-Edit.cia
+step	deleteFile	file	/Universal-Edit.cia
+script	[git] Universal-Edit.3dsx	size	1015 KiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/Universal-Edit/releases/download/git/Universal-Edit.3dsx	output	%3DSX%/Universal-Edit.3dsx
+script	[git] Universal-Edit.cia	size	1 MiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/Universal-Edit/releases/download/git/Universal-Edit.cia	output	/Universal-Edit.cia
+step	installCia	file	/Universal-Edit.cia
+step	deleteFile	file	/Universal-Edit.cia

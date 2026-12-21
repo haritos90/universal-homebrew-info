@@ -1,0 +1,13 @@
+notes	Extract to the root of your SD card and install CaptureAssistant with FBI\n\nChangelog-\nFixed duplicate Title ID\n\nBugs-\ncalibrationalt's are slightly too large\n\nIf you would like to add anything too this or would like to request anything then please request it in the tool's GBAtemp thread http://gbatemp.net/threads/capture-assistant-a-capture-alignment-tool-for-capture-cards-ntr.439356/#post-6631437
+script	CaptureAssistant.cia
+step	downloadRelease	file	CaptureAssistant.*\\.zip	output	/CaptureAssistant.zip	repo	ItsDeidara/CaptureAssistant
+step	extractFile	file	/CaptureAssistant.zip	input	^CaptureAssistant.cia	output	/CaptureAssistant.cia
+step	promptMessage	count	3	message	Use alternate calibration images?	name	alternate-images
+step	extractFile	file	/CaptureAssistant.zip	input	^calibrationalt.png	output	/calibration.png
+step	extractFile	file	/CaptureAssistant.zip	input	^calibrationalt2.png	output	/calibration2.png
+step	skip	count	2
+step	extractFile	file	/CaptureAssistant.zip	input	^calibration.png	output	/calibration.png
+step	extractFile	file	/CaptureAssistant.zip	input	^calibration2.png	output	/calibration2.png
+step	installCia	file	/CaptureAssistant.cia
+step	deleteFile	file	/CaptureAssistant.cia
+step	deleteFile	file	/CaptureAssistant.zip

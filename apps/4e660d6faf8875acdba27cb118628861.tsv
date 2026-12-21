@@ -1,0 +1,7 @@
+notes	Added a manifest file\nAdded a scoped service wrapper\nAdded a CondVar wrapper\nAdded game card loading and watching\nRemoved C++ flags from C to remove extra warnings
+script	SaveSync.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/coolguy1842/SaveSync/releases/download/v1.1.0/SaveSync.3dsx	output	%3DSX%/SaveSync.3dsx
+script	SaveSync.cia	size	1 MiB
+step	downloadFile	file	https://github.com/coolguy1842/SaveSync/releases/download/v1.1.0/SaveSync.cia	output	/SaveSync.cia
+step	installCia	file	/SaveSync.cia
+step	deleteFile	file	/SaveSync.cia

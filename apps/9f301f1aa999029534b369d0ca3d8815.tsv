@@ -1,0 +1,5 @@
+notes	VPK File
+script	ParkourLabs.cia	size	24 MiB
+step	downloadFile	file	https://github.com/soykhaler/ParkourLabs_godot/releases/download/release/ParkourLabs.cia	output	/ParkourLabs.cia
+step	installCia	file	/ParkourLabs.cia
+step	deleteFile	file	/ParkourLabs.cia

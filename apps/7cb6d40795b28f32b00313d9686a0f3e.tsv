@@ -1,0 +1,4 @@
+wiki	https://github.com/PlanetDogeCodes/Pocket-Compiler/blob/main/README.md
+notes	**New Stuff:**\n- Brand new UI that I made myself (no more vibecoded UI)\n- `text-transform` is available in the renderer\n- `Element.remove()` function added\n- You can now scroll through the output\n- `element.dataset` as a live Proxy\n-  CSS content property for `::before`/`::after`\n- `performance.now()` polyfill\n- CSS `@keyframes` + `animation` property\n- `<select>` / `<option>` with expandable list\n- `object-fit` rendering for `<img>`\n- Layout caching \n\n**Bugs Fixed**\n- Too many to list here\n\nP.S. I lied about the CIA coming for release 1.0.0 - 3dsx is working so well for now that I don't want to inadvertently mess anything up by giving people a CIA.
+script	PocketCompiler.v1-0-0.3dsx	size	697 KiB
+step	downloadFile	file	https://github.com/PlanetDogeCodes/Pocket-Compiler/releases/download/v1.0.0/PocketCompiler.v1-0-0.3dsx	output	%3DSX%/PocketCompiler.v1-0-0.3dsx

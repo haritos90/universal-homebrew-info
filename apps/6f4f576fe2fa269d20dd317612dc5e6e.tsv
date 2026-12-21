@@ -1,0 +1,11 @@
+notes	Initial release.\nStealth Dec 9, 2020: add .3dsx, thx @Oreo639 \n\nNOTE: The DSP2.cia is identical to DSP1.cia.\nDSP2.cia was added because of technical issues downloading DSP1.cia.
+script	DSP1.3dsx	size	436 KiB
+step	downloadFile	file	https://github.com/zoogie/DSP1/releases/download/v1.0/DSP1.3dsx	output	%3DSX%/DSP1.3dsx
+script	DSP1.cia	size	234 KiB
+step	downloadFile	file	https://github.com/zoogie/DSP1/releases/download/v1.0/DSP1.cia	output	/DSP1.cia
+step	installCia	file	/DSP1.cia
+step	deleteFile	file	/DSP1.cia
+script	DSP2.cia	size	234 KiB
+step	downloadFile	file	https://github.com/zoogie/DSP1/releases/download/v1.0/DSP2.cia	output	/DSP2.cia
+step	installCia	file	/DSP2.cia
+step	deleteFile	file	/DSP2.cia

@@ -1,0 +1,16 @@
+notes	# Documentation Update\n\nThis version is almost exactly the same as 3.9.0, except the downloads include two new files, outlined below. If you already have v3.9.0 and have installed it properly, there isn't much need to update. (And if you don't know what version you have, you should probably update!)\n\n## Changelog\n\n * nspire: There are now at least two buttons to perform all basic actions, in case one of your keys is sticky.\n * sdl2 and sfml: Drivers and downloads have been renamed to better show what back-end the driver is using.\n * all: Downloads now have a `README.md` that gives offline instructions on how to set up your platform, as well as a link back to this repo.\n * all: Downloads now have a `vX.X.X.txt` file that includes some metadata for the release, like which commit hash the download came from, version information, how it was built, and the time it was built. \n\n## Install\n\nPlease see the [README.md][0] to install SuperHaxagon for your platform, or the *new* `README.md` within the .zip file itself!\n\n## Stores\n\nPortMaster: https://portmaster.games/detail.html?name=superhaxagon\nUniversal DB (3DS): https://db.universal-team.net/3ds/super-haxagon\nfortheusers (Switch): https://hb-app.store/switch/Super-Haxagon\n\n\n[0]: https://github.com/RedTopper/Super-Haxagon/blob/master/README.md
+shot	https://db.universal-team.net/assets/images/screenshots/super-haxagon/gameplay-1.png	Gameplay 1
+shot	https://db.universal-team.net/assets/images/screenshots/super-haxagon/gameplay-2.png	Gameplay 2
+shot	https://db.universal-team.net/assets/images/screenshots/super-haxagon/gameplay-3.png	Gameplay 3
+shot	https://db.universal-team.net/assets/images/screenshots/super-haxagon/gameplay-4.png	Gameplay 4
+save	any	sdmc:/3ds/data/haxagon/	scores.db	*.txt	best times per level	yes	source
+script	SuperHaxagon.3dsx	size	19 MiB
+step	downloadFile	file	https://github.com/RedTopper/Super-Haxagon/releases/download/3.9.1/SuperHaxagon-3DS-armhf.3dsx.zip	output	/SuperHaxagon-3DS-armhf.3dsx.zip
+step	extractFile	file	/SuperHaxagon-3DS-armhf.3dsx.zip	input	^SuperHaxagon.3dsx	output	%3DSX%/SuperHaxagon.3dsx
+step	deleteFile	file	/SuperHaxagon-3DS-armhf.3dsx.zip
+script	SuperHaxagon.cia	size	20 MiB
+step	downloadFile	file	https://github.com/RedTopper/Super-Haxagon/releases/download/3.9.1/SuperHaxagon-3DS-armhf.cia.zip	output	/SuperHaxagon-3DS-armhf.cia.zip
+step	extractFile	file	/SuperHaxagon-3DS-armhf.cia.zip	input	^SuperHaxagon.cia	output	/SuperHaxagon.cia
+step	installCia	file	/SuperHaxagon.cia
+step	deleteFile	file	/SuperHaxagon.cia
+step	deleteFile	file	/SuperHaxagon-3DS-armhf.cia.zip

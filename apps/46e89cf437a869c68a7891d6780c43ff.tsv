@@ -1,0 +1,13 @@
+wiki	https://github.com/AleFunky/gd3ds/wiki
+notes	This release contains the following:\n### Additions\n- Added 240hz Input (Click on Steps).\n- Added Auto Checkpoints.\n- Added Practice Music Sync.\n- Added Settings Hub.\n- Added stereoscopic 3D support.\n### Changes\n- Settings UI has been remade to improve navigation between categories.\n- Bottom Screen during gameplay now displays Level Background and Ground.\n- The Icon Kit color select menu has been improved to be more usable on the 3DS's small touch screen.\n### Fixes\n- Patched memory leaks.\n- Fixed some saws not being centered.\n- Levels with a song start offset now load significantly faster.\n### Technical\n- The UI system has been revamped, drastically decreasing RAM usage.\n\nAs the previous release, this release comes with a level pack featuring popular 1.9 levels. To install it, decompress the zip file in "/3ds/gd3ds/" of the SDCard.
+save	any	sdmc:/3ds/gd3ds/data/	*.d		per-level progress, attempts, stars, coins	yes	source
+script	GeometryDash3DS.3dsx	size	25 MiB
+step	downloadFile	file	https://github.com/AleFunky/gd3ds/releases/download/v1.1/GeometryDash3DS.3dsx	output	%3DSX%/GeometryDash3DS.3dsx
+script	GeometryDash3DS.cia	size	25 MiB
+step	downloadFile	file	https://github.com/AleFunky/gd3ds/releases/download/v1.1/GeometryDash3DS.cia	output	/GeometryDash3DS.cia
+step	installCia	file	/GeometryDash3DS.cia
+step	deleteFile	file	/GeometryDash3DS.cia
+script	[extra] Level Pack
+step	downloadRelease	file	Geometry_Dash_3DS_Level_Pack.zip	output	/Geometry_Dash_3DS_Level_Pack.zip	repo	AleFunky/gd3ds
+step	extractFile	file	/Geometry_Dash_3DS_Level_Pack.zip	input		output	/3ds/gd3ds/
+step	deleteFile	file	/Geometry_Dash_3DS_Level_Pack.zip

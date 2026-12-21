@@ -1,0 +1,9 @@
+notes	New 3DS:\n- Add experimental CSND capture\n- Add optional dither to lossless reduced color bias encode\n- Less QTM patch crash\n- Skip dup frames is now off by default\n- Misc performance adjustment\n\nOld 3DS:\n- Ignore Bandwidth Limit update (which does not affect Old 3DS)\n\nGeneral:\n- Option to save settings to be auto-applied on start\n- Incorporate stability fixes from @Xenon-Hacks fork: https://github.com/Xenon-Hacks/NTR-HR-VC\n- Uncompressed no-chroma subsampling fix
+script	BootNTRSelector-Mode3-PabloMK7-Banner.cia	size	1 MiB
+step	downloadFile	file	https://github.com/xzn/ntr-hr/releases/download/v0.3.9.0/BootNTRSelector-Mode3-PabloMK7-Banner.cia	output	/BootNTRSelector-Mode3-PabloMK7-Banner.cia
+step	installCia	file	/BootNTRSelector-Mode3-PabloMK7-Banner.cia
+step	deleteFile	file	/BootNTRSelector-Mode3-PabloMK7-Banner.cia
+script	BootNTRSelector-PabloMK7-Banner.cia	size	1 MiB
+step	downloadFile	file	https://github.com/xzn/ntr-hr/releases/download/v0.3.9.0/BootNTRSelector-PabloMK7-Banner.cia	output	/BootNTRSelector-PabloMK7-Banner.cia
+step	installCia	file	/BootNTRSelector-PabloMK7-Banner.cia
+step	deleteFile	file	/BootNTRSelector-PabloMK7-Banner.cia

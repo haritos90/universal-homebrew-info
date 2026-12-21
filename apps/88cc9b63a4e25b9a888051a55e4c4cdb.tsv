@@ -1,0 +1,10 @@
+wiki	https://github.com/isledecomp/isle-portable/wiki
+before	An existing copy of LEGO Island is required to use this project.\nSee the instructions on the isle-portable wiki.
+notes	GitHub Actions build log: https://github.com/isledecomp/isle-portable/actions/runs/50698385839
+save	any	sdmc:/3ds/isle/	G*.GS|Players.gsi|History.gsi	LEGO/	game progress per player, scores	unknown	source
+script	isle.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/isledecomp/isle-portable/releases/download/continuous/isle.3dsx	output	%3DSX%/isle.3dsx
+script	isle.cia	size	2 MiB
+step	downloadFile	file	https://github.com/isledecomp/isle-portable/releases/download/continuous/isle.cia	output	/isle.cia
+step	installCia	file	/isle.cia
+step	deleteFile	file	/isle.cia

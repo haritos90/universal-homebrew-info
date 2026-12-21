@@ -1,0 +1,7 @@
+notes	# NOWY UPDATE!!! \n\n## Changelog:\n- Zmiana sposobu logowania ze względu na nową autoryzację InPostu.\n- Możliwość nadawania i opłacenia paczki \n\n# WARNING!\nMusicie usunąć folder InPost3DS z folderu /3ds by zalogować się na nowo.\n(TUTORIAL JAK SIE ZALOGOWAĆ: https://www.youtube.com/watch?v=5FhRw0S_n98)
+script	InPost3DS.3dsx	size	20 MiB
+step	downloadFile	file	https://github.com/TehFridge/InPost3DS/releases/download/v1.1.0/InPost3DS.3dsx	output	%3DSX%/InPost3DS.3dsx
+script	InPost3DS.cia	size	20 MiB
+step	downloadFile	file	https://github.com/TehFridge/InPost3DS/releases/download/v1.1.0/InPost3DS.cia	output	/InPost3DS.cia
+step	installCia	file	/InPost3DS.cia
+step	deleteFile	file	/InPost3DS.cia

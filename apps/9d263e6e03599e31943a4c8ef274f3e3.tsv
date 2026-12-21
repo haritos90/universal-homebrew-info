@@ -1,0 +1,6 @@
+notes	This is a simple Flappy Bird clone made for the 3DS family of systems using LÖVE Potion. Tap the bottom screen to navigate Ballcopter through the walls and aim for a high score!\n---------------------------------\nTIPS:\n\n- Only Ballcopter's body has collision.\n- O3DS and N3DS users can use the 3D Slider to add depth.
+shot	https://db.universal-team.net/assets/images/screenshots/ballcopter/screenshot1.png	Screenshot1
+shot	https://db.universal-team.net/assets/images/screenshots/ballcopter/screenshot2.png	Screenshot2
+shot	https://db.universal-team.net/assets/images/screenshots/ballcopter/screenshot3.png	Screenshot3
+script	Ballcopter.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/impi5h/Ballcopter3DS/releases/download/release/Ballcopter.3dsx	output	%3DSX%/Ballcopter.3dsx

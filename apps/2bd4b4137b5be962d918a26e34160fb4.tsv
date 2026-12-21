@@ -1,0 +1,4 @@
+before	Please visit https://github.com/StringJan/3ds-vJoy-controller to get started
+notes	**Full Changelog**: https://github.com/StringJan/3ds-vJoy-controller/compare/v1.0...v1.1
+script	vJoyController.3dsx	size	188 KiB
+step	downloadFile	file	https://github.com/StringJan/3ds-vJoy-controller/releases/download/v1.1/vJoyController.3dsx	output	%3DSX%/vJoyController.3dsx

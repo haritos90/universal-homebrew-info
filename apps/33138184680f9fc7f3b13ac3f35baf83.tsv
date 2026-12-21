@@ -1,0 +1,56 @@
+before	Ensure "Enable game patching" is enabled\nin Luma3DS settings for this to work.
+notes	- Added Pokémon news, you can view them from Macdonald's zone\n- Added 2 ACNL events pages\n- Removed discontinued 3DS Community Online Revival event. Thanks to everyone who participated!\n\nSpecial thanks to DarkChicken for the new content!
+script	EUR
+step	rmdir	directory	/luma/titles/0004001000022B00/romfs
+step	downloadRelease	file	SatellaZone.zip	output	/SatellaZone.zip	repo	MegaPika/SatellaZone
+step	extractFile	file	/SatellaZone.zip	input		output	/luma/titles/0004001000022B00/
+step	deleteFile	file	/SatellaZone.zip
+script	JPN
+step	rmdir	directory	/luma/titles/0004001000020B00/romfs
+step	downloadRelease	file	SatellaZone.zip	output	/SatellaZone.zip	repo	MegaPika/SatellaZone
+step	extractFile	file	/SatellaZone.zip	input		output	/luma/titles/0004001000020B00/
+step	deleteFile	file	/SatellaZone.zip
+script	USA
+step	rmdir	directory	/luma/titles/0004001000021B00/romfs
+step	downloadRelease	file	SatellaZone.zip	output	/SatellaZone.zip	repo	MegaPika/SatellaZone
+step	downloadRelease	file	UsaPatch.zip	output	/UsaPatch.zip	repo	MegaPika/SatellaZone
+step	extractFile	file	/SatellaZone.zip	input		output	/luma/titles/0004001000021B00/
+step	extractFile	file	/UsaPatch.zip	input		output	/
+step	deleteFile	file	/SatellaZone.zip
+step	deleteFile	file	/UsaPatch.zip
+script	[local HQ] EUR
+step	rmdir	directory	/luma/titles/0004001000022B00/romfs
+step	downloadRelease	file	LocalSatellaZoneHQ.zip	output	/LocalSatellaZoneHQ.zip	repo	MegaPika/SatellaZone
+step	extractFile	file	/LocalSatellaZoneHQ.zip	input		output	/luma/titles/0004001000022B00/
+step	deleteFile	file	/LocalSatellaZoneHQ.zip
+script	[local HQ] JPN
+step	rmdir	directory	/luma/titles/0004001000020B00/romfs
+step	downloadRelease	file	LocalSatellaZoneHQ.zip	output	/LocalSatellaZoneHQ.zip	repo	MegaPika/SatellaZone
+step	extractFile	file	/LocalSatellaZoneHQ.zip	input		output	/luma/titles/0004001000020B00/
+step	deleteFile	file	/LocalSatellaZoneHQ.zip
+script	[local HQ] USA
+step	rmdir	directory	/luma/titles/0004001000021B00/romfs
+step	downloadRelease	file	LocalSatellaZoneHQ.zip	output	/LocalSatellaZoneHQ.zip	repo	MegaPika/SatellaZone
+step	downloadRelease	file	UsaPatch.zip	output	/UsaPatch.zip	repo	MegaPika/SatellaZone
+step	extractFile	file	/LocalSatellaZoneHQ.zip	input		output	/luma/titles/0004001000021B00/
+step	extractFile	file	/UsaPatch.zip	input		output	/
+step	deleteFile	file	/LocalSatellaZoneHQ.zip
+step	deleteFile	file	/UsaPatch.zip
+script	[local] EUR
+step	rmdir	directory	/luma/titles/0004001000022B00/romfs
+step	downloadRelease	file	LocalSatellaZone.zip	output	/LocalSatellaZone.zip	repo	MegaPika/SatellaZone
+step	extractFile	file	/LocalSatellaZone.zip	input		output	/luma/titles/0004001000022B00/
+step	deleteFile	file	/LocalSatellaZone.zip
+script	[local] JPN
+step	rmdir	directory	/luma/titles/0004001000020B00/romfs
+step	downloadRelease	file	LocalSatellaZone.zip	output	/LocalSatellaZone.zip	repo	MegaPika/SatellaZone
+step	extractFile	file	/LocalSatellaZone.zip	input		output	/luma/titles/0004001000020B00/
+step	deleteFile	file	/LocalSatellaZone.zip
+script	[local] USA
+step	rmdir	directory	/luma/titles/0004001000021B00/romfs
+step	downloadRelease	file	LocalSatellaZone.zip	output	/LocalSatellaZone.zip	repo	MegaPika/SatellaZone
+step	downloadRelease	file	UsaPatch.zip	output	/UsaPatch.zip	repo	MegaPika/SatellaZone
+step	extractFile	file	/LocalSatellaZone.zip	input		output	/luma/titles/0004001000021B00/
+step	extractFile	file	/UsaPatch.zip	input		output	/
+step	deleteFile	file	/LocalSatellaZone.zip
+step	deleteFile	file	/UsaPatch.zip

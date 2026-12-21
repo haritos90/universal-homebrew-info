@@ -1,0 +1,10 @@
+wiki	https://github.com/SuperDubious-SmallLabs/GridLauncher/wiki
+notes	GridLauncher 140 (End of The Line)\n\nWe have achieved our goal of fixing and making GridLauncher usable once again. As a result, this will be the last major release of GridLauncher. Future updates will consist of small improvements and bug fixes.\n\nChanges:\n- Migrate rendering to Citro2D\n- Support DSiWare titles in title browser (animated icons!)\n- Fix issue where `.3dsx` files inside subfolders of `/3ds/` wouldn't have their SMDH metadata loaded\n- Make the bubble animation always remain inside the water.\n- Added better fallback descriptions for `.3dsx` files without SMDH metadata\n- Easter egg\n\n<img width="400" height="240" alt="fish" src="https://github.com/user-attachments/assets/b150c738-cce9-4743-a4cc-1540242d7256" />
+shot	https://db.universal-team.net/assets/images/screenshots/gridlauncher/launcher-(theme-applied).png	Launcher (theme applied)
+shot	https://db.universal-team.net/assets/images/screenshots/gridlauncher/launcher.png	Launcher
+shot	https://db.universal-team.net/assets/images/screenshots/gridlauncher/title-browser.png	Title browser
+script	boot.3dsx
+step	promptMessage	count	1	message	This will replace your existing\nHomebrew Launcher (boot.3dsx). Continue?
+step	downloadRelease	file	gridlauncher.3dsx	output	/boot.3dsx	repo	SuperDubious-SmallLabs/GridLauncher
+script	gridlauncher.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/SuperDubious-SmallLabs/GridLauncher/releases/download/v140/gridlauncher.3dsx	output	%3DSX%/gridlauncher.3dsx

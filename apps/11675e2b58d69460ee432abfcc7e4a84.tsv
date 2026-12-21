@@ -1,0 +1,11 @@
+notes	Corrected offset saving for upgrades.\nL button now refills clouds (no more waiting).\n\n31th January 2017 update: included cia version in the package.
+script	pdrpse.3dsx	size	509 KiB
+step	downloadFile	file	https://github.com/suloku/pdrpse/releases/download/0.3/pdrpse_0.3.zip	output	/pdrpse_0.3.zip
+step	extractFile	file	/pdrpse_0.3.zip	input	^3ds/pdrpse/pdrpse.3dsx	output	%3DSX%/pdrpse.3dsx
+step	deleteFile	file	/pdrpse_0.3.zip
+script	pdrpse.cia	size	509 KiB
+step	downloadFile	file	https://github.com/suloku/pdrpse/releases/download/0.3/pdrpse_0.3.zip	output	/pdrpse_0.3.zip
+step	extractFile	file	/pdrpse_0.3.zip	input	^pdrpse.cia	output	/pdrpse.cia
+step	installCia	file	/pdrpse.cia
+step	deleteFile	file	/pdrpse.cia
+step	deleteFile	file	/pdrpse_0.3.zip

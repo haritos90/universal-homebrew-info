@@ -1,0 +1,21 @@
+notes	Initial network play support.
+shot	https://db.universal-team.net/assets/images/screenshots/cs3ds/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/cs3ds/title-screen.png	Title screen
+save	any	sdmc:/3ds/cspsp/	MEMSTICK_PRO.IND	data/config.txt	online account login key	no	source
+script	[prerelease] cspsp.3dsx	type	prerelease
+step	downloadRelease	file	cspsp.zip	includePrereleases	true	output	/cspsp.zip	repo	machinamentum/CS3DS
+step	extractFile	file	/cspsp.zip	input	^cspsp	output	/cspsp
+step	move	new	%3DSX%/cspsp.3dsx	old	/cspsp/cspsp.3dsx
+step	deleteFile	file	/cspsp/cspsp.cia
+step	deleteFile	file	/cspsp/cspsp.smdh
+step	deleteFile	file	/cspsp/README.txt
+step	deleteFile	file	/cspsp.zip
+script	[prerelease] cspsp.cia	type	prerelease
+step	downloadRelease	file	cspsp.zip	includePrereleases	true	output	/cspsp.zip	repo	machinamentum/CS3DS
+step	extractFile	file	/cspsp.zip	input	^cspsp	output	/cspsp
+step	installCia	file	/cspsp/cspsp.cia
+step	deleteFile	file	/cspsp/cspsp.3dsx
+step	deleteFile	file	/cspsp/cspsp.cia
+step	deleteFile	file	/cspsp/cspsp.smdh
+step	deleteFile	file	/cspsp/README.txt
+step	deleteFile	file	/cspsp.zip

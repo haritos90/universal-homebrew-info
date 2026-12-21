@@ -1,0 +1,7 @@
+notes	# AuroraOS Installer\n## v1.2\n\n- UI Changes.\n- Added a System Notification.
+script	Aurora-Installer.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/TeamAuroraOS/AuroraOS-Installer/releases/download/v1.2/Aurora-Installer.3dsx	output	%3DSX%/Aurora-Installer.3dsx
+script	Aurora-Installer.cia	size	955 KiB
+step	downloadFile	file	https://github.com/TeamAuroraOS/AuroraOS-Installer/releases/download/v1.2/Aurora-Installer.cia	output	/Aurora-Installer.cia
+step	installCia	file	/Aurora-Installer.cia
+step	deleteFile	file	/Aurora-Installer.cia

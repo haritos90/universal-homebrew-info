@@ -1,0 +1,11 @@
+wiki	https://saysaa.github.io/ReSharp3DS/
+before	Remember to create a folder named “ReSharp3DS” at the root of your SD card
+notes	<img width="284" height="459" alt="image" src="https://github.com/user-attachments/assets/d8220e5b-0904-4228-8afd-4ee7535dc182" />\n\n## Fast CIA Installation\n<img width="246" height="246" alt="qr-code" src="https://github.com/user-attachments/assets/fe4b2d8d-76e2-4b54-baa0-b12ff6de7cb7" />\n\n## ReSharp3DS Loader Update\n- Add credits\n- Update UI\n- Improvements to the Translation System @HadriX69 \n- Bugs Fixes\n- Update app informations ( New icon, new author )
+script	ReSharp3DS.3dsx	size	317 KiB
+step	downloadFile	file	https://github.com/saiitanaa/ReSharp3DS/releases/download/v2.3.6/ReSharp3DS.3dsx	output	%3DSX%/ReSharp3DS.3dsx
+script	ReSharp3DS.cia	size	593 KiB
+step	downloadFile	file	https://github.com/saiitanaa/ReSharp3DS/releases/download/v2.3.6/ReSharp3DS.cia	output	/ReSharp3DS.cia
+step	installCia	file	/ReSharp3DS.cia
+step	deleteFile	file	/ReSharp3DS.cia
+script	mscorlib.pe	size	30 KiB
+step	downloadFile	file	https://github.com/saiitanaa/ReSharp3DS/releases/download/v2.3.6/mscorlib.pe	output	/mscorlib.pe

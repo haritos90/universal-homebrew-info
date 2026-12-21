@@ -1,0 +1,14 @@
+before	Warning: If you are caught cheating\nin a public room you will be banned from\nevery Pretendo Network service.
+notes	Mario Kart 7 Plugin Deluxe v3.0.6\n\nLast files update: 29/01/2025 at 11:21.\n\n>[!TIP]\nThis plugin is compatible with Luma v13.3.2 (latest boot.firm in the plugin pack)\n\n>[!WARNING]\n> If you are caught cheating in a public room you will be banned from every Pretendo Network services.
+script	CHN
+step	downloadFile	file	https://github.com/SFC-hacker/Mario-Kart-7-Plugin-Deluxe/releases/latest/download/plugin.3gx	output	/luma/plugins/000400000008B500/plugin.3gx
+script	EUR
+step	downloadFile	file	https://github.com/SFC-hacker/Mario-Kart-7-Plugin-Deluxe/releases/latest/download/plugin.3gx	output	/luma/plugins/0004000000030700/plugin.3gx
+script	JPN
+step	downloadFile	file	https://github.com/SFC-hacker/Mario-Kart-7-Plugin-Deluxe/releases/latest/download/plugin.3gx	output	/luma/plugins/0004000000030600/plugin.3gx
+script	KOR
+step	downloadFile	file	https://github.com/SFC-hacker/Mario-Kart-7-Plugin-Deluxe/releases/latest/download/plugin.3gx	output	/luma/plugins/0004000000030A00/plugin.3gx
+script	TWN
+step	downloadFile	file	https://github.com/SFC-hacker/Mario-Kart-7-Plugin-Deluxe/releases/latest/download/plugin.3gx	output	/luma/plugins/000400000008B400/plugin.3gx
+script	USA
+step	downloadFile	file	https://github.com/SFC-hacker/Mario-Kart-7-Plugin-Deluxe/releases/latest/download/plugin.3gx	output	/luma/plugins/0004000000030800/plugin.3gx

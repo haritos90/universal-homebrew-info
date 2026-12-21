@@ -1,0 +1,21 @@
+notes	Fixes:\n\n- fix rare .xm corruption edge case when free memory is very low\n- fix rare potential record box crash on really short recordings
+script	[prerelease] nitroustracker.3dsx	size	1 MiB	type	prerelease
+step	downloadFile	file	https://codeberg.org/NitrousTracker/nitroustracker/releases/download/release%2F0.7.0b5/NitrousTracker-0.7.0b5-n3ds.zip	output	/NitrousTracker-0.7.0b5-n3ds.zip
+step	extractFile	file	/NitrousTracker-0.7.0b5-n3ds.zip	input	^nitroustracker.3dsx	output	%3DSX%/nitroustracker.3dsx
+step	deleteFile	file	/NitrousTracker-0.7.0b5-n3ds.zip
+script	[prerelease] nitroustracker.midi.nds	size	2 MiB	type	prerelease
+step	downloadFile	file	https://codeberg.org/NitrousTracker/nitroustracker/releases/download/release%2F0.7.0b5/NitrousTracker-0.7.0b5-nds.zip	output	/NitrousTracker-0.7.0b5-nds.zip
+step	extractFile	file	/NitrousTracker-0.7.0b5-nds.zip	input	^nitroustracker.midi.nds	output	%NDS%/nitroustracker.midi.nds
+step	deleteFile	file	/NitrousTracker-0.7.0b5-nds.zip
+script	[prerelease] nitroustracker.nds	size	2 MiB	type	prerelease
+step	downloadFile	file	https://codeberg.org/NitrousTracker/nitroustracker/releases/download/release%2F0.7.0b5/NitrousTracker-0.7.0b5-nds.zip	output	/NitrousTracker-0.7.0b5-nds.zip
+step	extractFile	file	/NitrousTracker-0.7.0b5-nds.zip	input	^nitroustracker.nds	output	%NDS%/nitroustracker.nds
+step	deleteFile	file	/NitrousTracker-0.7.0b5-nds.zip
+script	nitroustracker.midi.nds	size	2 MiB
+step	downloadFile	file	https://codeberg.org/NitrousTracker/nitroustracker/releases/download/release%2F0.6.6/NitrousTracker-0.6.6-nds.zip	output	/NitrousTracker-0.6.6-nds.zip
+step	extractFile	file	/NitrousTracker-0.6.6-nds.zip	input	^nitroustracker.midi.nds	output	%NDS%/nitroustracker.midi.nds
+step	deleteFile	file	/NitrousTracker-0.6.6-nds.zip
+script	nitroustracker.nds	size	2 MiB
+step	downloadFile	file	https://codeberg.org/NitrousTracker/nitroustracker/releases/download/release%2F0.6.6/NitrousTracker-0.6.6-nds.zip	output	/NitrousTracker-0.6.6-nds.zip
+step	extractFile	file	/NitrousTracker-0.6.6-nds.zip	input	^nitroustracker.nds	output	%NDS%/nitroustracker.nds
+step	deleteFile	file	/NitrousTracker-0.6.6-nds.zip

@@ -1,0 +1,8 @@
+wiki	https://github.com/hax0kartik/Multidownload/wiki
+notes	New in this release:-\n * Various bug fixes (Two criticals:- one related to zip & other related to downloading files over 15 mb)\n * Enhancement of UI\n\nMany thanks to all the people who help me make this project better!
+script	Multidownload.3dsx	size	651 KiB
+step	downloadFile	file	https://github.com/hax0kartik/Multidownload/releases/download/v3.2/Multidownload.3dsx	output	%3DSX%/Multidownload.3dsx
+script	Multidownload.cia	size	884 KiB
+step	downloadFile	file	https://github.com/hax0kartik/Multidownload/releases/download/v3.2/Multidownload.cia	output	/Multidownload.cia
+step	installCia	file	/Multidownload.cia
+step	deleteFile	file	/Multidownload.cia

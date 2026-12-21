@@ -1,0 +1,7 @@
+notes	## Added\n\n- Added a search feature\n- Added Polish language support.\n- Added Indonesian language support.\n- Added Turkish language support.\n- Added Swedish language support.\n- Added localized search, settings, browsing, playback status, error, and bottom-screen playback text for new languages.\n\n## Changed\n\n- Improved playback overlay handling for Latin diacritics so translated titles and status text avoid question marks where possible.\n- Updated app-reported version to 0.4.2.\n\n## Fixed\n\n- Fixed browse artwork fitting so show and poster previews better cover their frame without small top or bottom bars.\n- Fixed playback status badges for Polish, Indonesian, Turkish, and Swedish loading, error, and stopped messages.\n\n## Notes\n\nThe focus is now on plugins \n\n3dJelly now supports a total of **17 languages**
+script	3dJelly.3dsx	size	546 KiB
+step	downloadFile	file	https://github.com/8-bitStudio/3d-jelly/releases/download/v0.4.2/3dJelly.3dsx	output	%3DSX%/3dJelly.3dsx
+script	3dJelly.cia	size	372 KiB
+step	downloadFile	file	https://github.com/8-bitStudio/3d-jelly/releases/download/v0.4.2/3dJelly.cia	output	/3dJelly.cia
+step	installCia	file	/3dJelly.cia
+step	deleteFile	file	/3dJelly.cia

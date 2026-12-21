@@ -1,0 +1,23 @@
+notes	Yeah, i already said v0.4.0 was the latest, but ehh decided to bring out a release a bit before my birthday.\n\n***What's New?***\n- Added Italian Translation. Thank you [Samplasion][0]!\n- Changed the Selector.\n- Being able to skip the splash by pressing A or touch.\n- Added a Translators Credits sub page.\n- You can now go back to the main screen in the Settings Tab / Credits Tab by pressing on it's Tab.\n- You can now go back from the rules screen by pressing on the game icon.\nAnd of course... 2021 is now => 2021-2022.\n\nYou can update without problems. There are no changes to the game data or the settings side. Have fun. ~SuperSaiyajinStackZ\n\n[0]: https://github.com/Samplasion
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/credits-tab-translators.png	Credits tab translators
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/credits-tab.png	Credits tab
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/game-tab.png	Game tab
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/rules-1.png	Rules 1
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/rules-2.png	Rules 2
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/rules-3.png	Rules 3
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/rules-4.png	Rules 4
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/rules-5.png	Rules 5
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/rules-6.png	Rules 6
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/rules-7.png	Rules 7
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/settings-tab-game-settings.png	Settings tab game settings
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/settings-tab-import-export.png	Settings tab import export
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/settings-tab-language.png	Settings tab language
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/settings-tab-main.png	Settings tab main
+shot	https://db.universal-team.net/assets/images/screenshots/stackmill/splash.png	Splash
+save	any	sdmc:/3ds/StackMill/	GameData.dat	Config.bin	the running match	unknown	source
+script	StackMill.3dsx	size	280 KiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/StackMill/releases/download/v0.5.0/StackMill.3dsx	output	%3DSX%/StackMill.3dsx
+script	StackMill.cia	size	304 KiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/StackMill/releases/download/v0.5.0/StackMill.cia	output	/StackMill.cia
+step	installCia	file	/StackMill.cia
+step	deleteFile	file	/StackMill.cia

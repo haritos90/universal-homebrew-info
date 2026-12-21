@@ -1,0 +1,23 @@
+notes	## This is the fourth release of LeafEdit-Pattern-Editor.\n\n### What got added?\n- Support for Animal Crossing: Happy Home Designer pattern. (Including Storage & Pattern Editing).\n\n- Support for playing a `.wav` file. (For more look at the ReadMe).\n\n- Added Storage Menu (Now you can change, resize, create, manage & save your storage!). Also increased max boxlimit to 50, which allows 500 Pattern each storage.\n\n- Fix Filebrowse selector.\n\n- Use hidKeysDownRepeat() for better scrolling.\n\n\n### As always, for bugs, report on the Issues section or join my discord server [here][0].\n\n### Have fun. ~SuperSaiyajinStackZ\n\n[0]: https://discord.gg/UrHM5Rj
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/color-group.png	Color group
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/credits.png	Credits
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/export.png	Export
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/game-select.png	Game select
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/import.png	Import
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/lang-select.png	Lang select
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/main.png	Main
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/palette-editor.png	Palette editor
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/prompt.png	Prompt
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/region-select.png	Region select
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/share-ovl.png	Share ovl
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/splash.png	Splash
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/storage-info.png	Storage info
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/storage-main.png	Storage main
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/storage-menu.png	Storage menu
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit-pattern-editor/tool-menu.png	Tool menu
+script	LeafEdit-Pattern-Editor.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/LeafEdit-Pattern-Editor/releases/download/v0.4.0/LeafEdit-Pattern-Editor.3dsx	output	%3DSX%/LeafEdit-Pattern-Editor.3dsx
+script	LeafEdit-Pattern-Editor.cia	size	2 MiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/LeafEdit-Pattern-Editor/releases/download/v0.4.0/LeafEdit-Pattern-Editor.cia	output	/LeafEdit-Pattern-Editor.cia
+step	installCia	file	/LeafEdit-Pattern-Editor.cia
+step	deleteFile	file	/LeafEdit-Pattern-Editor.cia

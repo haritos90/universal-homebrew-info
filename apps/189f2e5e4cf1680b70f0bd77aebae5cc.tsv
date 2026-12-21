@@ -1,0 +1,7 @@
+notes	## Changelog:\n- Added "Estimated Cost" display on the bottom screen
+shot	https://db.universal-team.net/assets/images/screenshots/chatgpt3ds/generated-image.png	Generated image
+shot	https://db.universal-team.net/assets/images/screenshots/chatgpt3ds/question-1.png	Question 1
+shot	https://db.universal-team.net/assets/images/screenshots/chatgpt3ds/question-2.png	Question 2
+shot	https://db.universal-team.net/assets/images/screenshots/chatgpt3ds/settings.png	Settings
+script	ChatGPT3DS.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/CarsonKompon/ChatGPT3DS/releases/download/v1.1.1/ChatGPT3DS.3dsx	output	%3DSX%/ChatGPT3DS.3dsx

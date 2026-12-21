@@ -1,0 +1,10 @@
+script	n3ds-weather.3dsx
+step	downloadFile	file	https://darksec.uk/3ds/n3ds-weather.zip	output	/n3ds-weather.zip
+step	extractFile	file	/n3ds-weather.zip	input	^n3ds-weather.3dsx	output	%3DSX%/n3ds-weather.3dsx
+step	deleteFile	file	/n3ds-weather.zip
+script	n3ds-weather.cia
+step	downloadFile	file	https://darksec.uk/3ds/n3ds-weather.zip	output	/n3ds-weather.zip
+step	extractFile	file	/n3ds-weather.zip	input	^n3ds-weather.cia	output	/n3ds-weather.cia
+step	installCia	file	/n3ds-weather.cia
+step	deleteFile	file	/n3ds-weather.cia
+step	deleteFile	file	/n3ds-weather.zip

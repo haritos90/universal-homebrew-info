@@ -1,0 +1,10 @@
+wiki	https://wiki.ds-homebrew.com/other/godmode9i
+notes	### What's new?\n- @Wokann: Fixed DSi binaries not being dumped when dumping ROMs of DSi-Enhanced/Exclusive game cards on DS/DS Lite!\n    - You'll be prompted to re-insert the game card before dumping.\n- @xp0x00: Add dev DSi blowfish key in order to dump dev ROMs.\n- @tasken*: Added boot information after boot, showing where the device GM9**i** is booted from, along with which console is used.\n- @tasken*: A hardware information screen now appears when holding `SELECT` after boot.\n- @tasken: Language selection now appears on first boot.\n    - It is skipped if the card where GM9**i** is booted from is read-only.\n- Various: Updated translations.\n- @raffael180: Added Brazilian Portuguese (pt-BR) translation.\n\n### Bug fixes\n- @tasken: Fixed homebrew not booting from DSpico!\n- @tasken: Homebrew now boots from flashcards if GM9**i** has been booted from DSi/3DS SD card or NAND!\n- Fixed trying to read from NAND if it's not mounted, which would cause a Guru Meditation Error.\n\n`*` = Improved by @RocketRobz
+script	GodMode9i.cia	size	1 MiB
+step	downloadFile	file	https://github.com/DS-Homebrew/GodMode9i/releases/download/v3.10.0/GodMode9i.cia	output	/GodMode9i.cia
+step	installCia	file	/GodMode9i.cia
+step	deleteFile	file	/GodMode9i.cia
+script	GodMode9i.dsi	size	1019 KiB
+step	downloadFile	file	https://github.com/DS-Homebrew/GodMode9i/releases/download/v3.10.0/GodMode9i.dsi	output	%NDS%/GodMode9i.dsi
+script	GodMode9i.nds	size	1019 KiB
+step	downloadFile	file	https://github.com/DS-Homebrew/GodMode9i/releases/download/v3.10.0/GodMode9i.nds	output	%NDS%/GodMode9i.nds

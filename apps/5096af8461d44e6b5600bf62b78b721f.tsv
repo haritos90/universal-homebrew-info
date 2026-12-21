@@ -1,0 +1,9 @@
+notes	Small release to fix a bug in version 1.5. The bug was that undefined values weren't graphed properly (properly in this case being not at all) when the equation was entered in algebraic notation. Because of this bug, for example, `sqrt(1-x^2)` would appear as the top half of a circle like it should, except there would be two vertical lines on the sides. Version 1.5.1 fixes this bug.\n\nQR code for CIA:\n\n![https://github.com/flarn2006/GraphCalc3DS/releases/download/v1.5.1/GraphCalc3DS.cia][0]\n\n\n[0]: http://i.imgur.com/qzu5DL3.png
+script	GraphCalc3DS.3dsx	size	285 KiB
+step	downloadFile	file	https://github.com/flarn2006/GraphCalc3DS/releases/download/v1.5.1/GraphCalc3DS_3DSX.zip	output	/GraphCalc3DS_3DSX.zip
+step	extractFile	file	/GraphCalc3DS_3DSX.zip	input	^GraphCalc3DS.3dsx	output	%3DSX%/GraphCalc3DS.3dsx
+step	deleteFile	file	/GraphCalc3DS_3DSX.zip
+script	GraphCalc3DS.cia	size	1000 KiB
+step	downloadFile	file	https://github.com/flarn2006/GraphCalc3DS/releases/download/v1.5.1/GraphCalc3DS.cia	output	/GraphCalc3DS.cia
+step	installCia	file	/GraphCalc3DS.cia
+step	deleteFile	file	/GraphCalc3DS.cia

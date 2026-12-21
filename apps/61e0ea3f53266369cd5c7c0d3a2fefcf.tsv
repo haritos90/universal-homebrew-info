@@ -1,0 +1,7 @@
+notes	Changes:\n - Fixed about screen flickering.\n\nSee [reddit][0] or [gbatemp][1].\n\n[0]: https://www.reddit.com/r/3dshacks/comments/7su3f4/released_v10_of_my_ebook_reader/\n[1]: https://gbatemp.net/threads/release-ebook-reader-v1-0-read-ebooks-on-your-3ds.495129/
+script	eBook_Reader.cia
+step	downloadRelease	file	release.*\\.zip	output	/release.zip	repo	DomRe/3DS_eBook_Reader
+step	extractFile	file	/release.zip	input		output	/
+step	installCia	file	/eBook_Reader.cia
+step	deleteFile	file	/eBook_Reader.cia
+step	deleteFile	file	/release.zip

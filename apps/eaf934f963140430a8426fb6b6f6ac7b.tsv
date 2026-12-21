@@ -1,0 +1,7 @@
+notes	New Feature: Added video recording capability.\n\nCamera: Added an option to toggle the shutter sound on or off.\n\nGallery: Added zoom support for photos and videos.\n\nAudio: Enabled audio integration within the gallery.\n\nBug Fixes: Fixed FTTP bugs and system stability issues.
+script	CyberCamera.3dsx	size	255 KiB
+step	downloadFile	file	https://github.com/Taifuoguru/CyberCamera/releases/download/1.1/CyberCamera.3dsx	output	%3DSX%/CyberCamera.3dsx
+script	CyberCamera.cia	size	340 KiB
+step	downloadFile	file	https://github.com/Taifuoguru/CyberCamera/releases/download/1.1/CyberCamera.cia	output	/CyberCamera.cia
+step	installCia	file	/CyberCamera.cia
+step	deleteFile	file	/CyberCamera.cia

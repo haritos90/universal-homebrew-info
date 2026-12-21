@@ -1,0 +1,17 @@
+notes	## Commits\n- ec38a2c: Code reformatting, fix disappearing manual (dimaguy)
+script	[git] 3ds-httpd.3dsx	type	git
+step	downloadFile	file	https://nightly.link/dimaguy/3ds-httpd/workflows/main/master/build.zip	output	/build.zip
+step	extractFile	file	/build.zip	input	^3ds-httpd.3dsx	output	%3DSX%/3ds-httpd.3dsx
+step	deleteFile	file	/build.zip
+script	[git] 3ds-httpd.cia	type	git
+step	downloadFile	file	https://nightly.link/dimaguy/3ds-httpd/workflows/main/master/build.zip	output	/build.zip
+step	extractFile	file	/build.zip	input	^3ds-httpd.cia	output	/3ds-httpd.cia
+step	installCia	file	/3ds-httpd.cia
+step	deleteFile	file	/3ds-httpd.cia
+step	deleteFile	file	/build.zip
+script	[prerelease] 3ds-httpd.3dsx	size	219 KiB	type	prerelease
+step	downloadFile	file	https://github.com/dimaguy/3ds-httpd/releases/download/nightly/3ds-httpd.3dsx	output	%3DSX%/3ds-httpd.3dsx
+script	[prerelease] 3ds-httpd.cia	size	696 KiB	type	prerelease
+step	downloadFile	file	https://github.com/dimaguy/3ds-httpd/releases/download/nightly/3ds-httpd.cia	output	/3ds-httpd.cia
+step	installCia	file	/3ds-httpd.cia
+step	deleteFile	file	/3ds-httpd.cia

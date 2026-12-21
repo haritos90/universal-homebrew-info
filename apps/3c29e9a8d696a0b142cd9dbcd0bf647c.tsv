@@ -1,0 +1,11 @@
+notes	- Fixed the sound lag problem.
+script	temperpce_3ds.3dsx
+step	downloadRelease	file	temperpce_3ds.*\\.zip	output	/temperpce_3ds.zip	repo	bubble2k16/temperpce_3ds
+step	extractFile	file	/temperpce_3ds.zip	input	^temperpce_3ds.3dsx	output	%3DSX%/temperpce_3ds.3dsx
+step	deleteFile	file	/temperpce_3ds.zip
+script	temperpce_3ds.cia
+step	downloadRelease	file	temperpce_3ds.*\\.zip	output	/temperpce_3ds.zip	repo	bubble2k16/temperpce_3ds
+step	extractFile	file	/temperpce_3ds.zip	input	^temperpce_3ds.cia	output	/temperpce_3ds.cia
+step	installCia	file	/temperpce_3ds.cia
+step	deleteFile	file	/temperpce_3ds.cia
+step	deleteFile	file	/temperpce_3ds.zip

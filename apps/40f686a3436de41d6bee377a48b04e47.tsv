@@ -1,0 +1,6 @@
+notes	Changed the splash screen
+save	cia	sdmc:/3ds/data/Evolution_Sav3D_Me/	ES3DM.sav		score	yes	source
+script	Evolution_Sav3D_Me.cia	size	14 MiB
+step	downloadFile	file	https://github.com/Manurocker95/Evolution_Sav3D_Me/releases/download/1.1/Evolution_Sav3D_Me.cia	output	/Evolution_Sav3D_Me.cia
+step	installCia	file	/Evolution_Sav3D_Me.cia
+step	deleteFile	file	/Evolution_Sav3D_Me.cia

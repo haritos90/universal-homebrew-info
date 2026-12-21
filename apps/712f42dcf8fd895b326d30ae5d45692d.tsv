@@ -1,0 +1,24 @@
+wiki	https://github.com/akouzoukos/apotris/wiki
+notes	## v4.2.0\n\nIf you are updating from a previous version, make sure to backup your save first!\n\n- New Port:\n  - Android, including customizable on-screen controls\n- Added Online multiplayer on PC/Portmaster/3DS/Android (mostly by Heni)\n  - Crossplay is supported\n  - Play with friends or randoms online\n  - Will be further improved with modes, ranked queue, better social options, and more in a future update!\n- Expanded multiplayer lobbies to support 5 players at once (GBA too!) (by Heni)\n- Added rounds to multiplayer matches, with selectable target (first to 3, 5, or 7 wins)\n- Improved incoming attacks bar to show separate attacks and highlight the next attack\n- Added sound effects for received and sent attacks\n- Added Cascade submode to Marathon and Zen (each tetromino falls separately in the stack)\n- Added Tower submode to Marathon and Zen (instead of clearing lines, you fill them! You lose if you leave a hole) (by Alexis Moroz)\n- Added Zone submode to Zen\n- Improved BARS and added SDRS rotation systems (by CreepercraftT99)\n- Added longer and more reliable replays (hopefully fixed crashes for long replays)\n- Replay statistics are now preserved when viewing an interrupted replay\n- Added custom skin import and export on PC and other supported platforms\n  - Custom skins are automatically stored and loaded from the /skins folder\n- Added support for more music formats on PC/Portmaster (mp3, ogg, flac, wav) and 3DS (.ogg, .opus, mp3) (3DS support by [Alvin][0])\n- Song list menu now shows song names on PC and 3DS (by [Alvin][0])\n- Added smooth falling-piece gravity option\n- Added automatic pause when the game's window loses focus on PC\n- Added lifetime Zen line statistics\n- Added Sonic Drop Handling Options (changes hard drop so it doesn't lock the piece after dropping, and soft drop so it locks the piece after dropping)\n- Changed pro mode so it doesn't give S, Z, or O tetrominos as the first piece in Sprint\n- Added in-game battery indicator option for devices with batteries (PC, Portmaster, Linux)\n- Added Place Effect feature to non-GBA/3DS platforms\n- Improved skip song feature\n- (Portmaster) Added button mapping support for L2/R2 buttons\n- (Portmaster) Fixed being able to activate zone with no meter\n- (PC) Fixed rumble starting and never stopping if rumble was set to OFF\n- (GBA) Added autosleep and new sleep/wake options (by nullstalgia)\n- (GBA) Added improved rumble effects and more rumble settings (by nullstalgia)\n- (Linux) Added easier installation and desktop menu integration (.desktop file with install script, .AppImage) (partially by dogbolt_system)\n- (Linux) Changed savefile storage location to fit Linux standards (by bizmyth)\n\n[0]: https://github.com/alvinhochun
+shot	https://db.universal-team.net/assets/images/screenshots/apotris/01-block-stacking-gameplay.png	01 block stacking gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/apotris/02-configurable-screen-and-scaling.png	02 configurable screen and scaling
+shot	https://db.universal-team.net/assets/images/screenshots/apotris/03-multiple-game-modes.png	03 multiple game modes
+shot	https://db.universal-team.net/assets/images/screenshots/apotris/04-big-mode.png	04 big mode
+shot	https://db.universal-team.net/assets/images/screenshots/apotris/05-skin-editor.png	05 skin editor
+shot	https://db.universal-team.net/assets/images/screenshots/apotris/06-color-editor.png	06 color editor
+shot	https://db.universal-team.net/assets/images/screenshots/apotris/07-title-screen.png	07 title screen
+save	any	sdmc:/3ds/Apotris/	Apotris.sav	assets/|license/	the game save image: settings, records and high scores	yes	source
+script	Apotris.3dsx + assets	size	7 MiB
+step	downloadFile	file	https://apotrisstorage.blob.core.windows.net/binaries/Apotris-v4.2.03DS.zip	output	/Apotris-v4.2.03DS.zip
+step	extractFile	file	/Apotris-v4.2.03DS.zip	input	^3ds/Apotris/assets/	output	/3ds/Apotris/assets/
+step	extractFile	file	/Apotris-v4.2.03DS.zip	input	^3ds/Apotris/license/	output	/3ds/Apotris/license/
+step	extractFile	file	/Apotris-v4.2.03DS.zip	input	^3ds/Apotris/Apotris.3dsx	output	%3DSX%/Apotris.3dsx
+step	deleteFile	file	/Apotris-v4.2.03DS.zip
+script	Apotris.cia + assets	size	7 MiB
+step	downloadFile	file	https://apotrisstorage.blob.core.windows.net/binaries/Apotris-v4.2.03DS.zip	output	/Apotris-v4.2.03DS.zip
+step	extractFile	file	/Apotris-v4.2.03DS.zip	input	^3ds/Apotris/assets/	output	/3ds/Apotris/assets/
+step	extractFile	file	/Apotris-v4.2.03DS.zip	input	^3ds/Apotris/license/	output	/3ds/Apotris/license/
+step	extractFile	file	/Apotris-v4.2.03DS.zip	input	^3ds/Apotris/Apotris.cia	output	/Apotris.cia
+step	installCia	file	/Apotris.cia
+step	deleteFile	file	/Apotris.cia
+step	deleteFile	file	/Apotris-v4.2.03DS.zip

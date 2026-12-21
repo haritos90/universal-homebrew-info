@@ -1,0 +1,8 @@
+notes	Change-log 0.1.2:\n* Added multi-lingual capability (inspired and adopted from Lukas' ACNL plugin & thanks to PabloMK7 for necessary functions) | Currently supported languages (WIP): `English`, `French`, `Italian`, `Spanish`, `German` & `Japanese` \n* Added option to store and reset language setting via `Config.`\n* Added back `Gateway RAM Dumper`\n* Added back `Game Guide` (re-enabled)\n* Renamed  some folders/entries (see English.txt)\n* Update `OSD::Notify` messages to `MessageBox` notifications instead\n* Edited some UI messages\n* Resolve resuming freeze/crashes\n\nNote: Language settings should be inside the `AlolanCTRPluginFramework` folder at the root of your SD card. Make sure it's: `SD:/AlolanCTRPluginFramework/Language/<Language.txt>`
+script	Plugin
+step	downloadRelease	file	luma.zip	output	/AlolanCTRPluginFramework-luma.zip	repo	biometrix76/AlolanCTRPluginFramework
+step	extractFile	file	/AlolanCTRPluginFramework-luma.zip	input	^luma	output	/luma
+step	deleteFile	file	/AlolanCTRPluginFramework-luma.zip
+step	downloadRelease	file	Language.zip	output	/AlolanCTRPluginFramework-Language.zip	repo	biometrix76/AlolanCTRPluginFramework
+step	extractFile	file	/AlolanCTRPluginFramework-Language.zip	input	^Language	output	/AlolanCTRPluginFramework/Language
+step	deleteFile	file	/AlolanCTRPluginFramework-Language.zip

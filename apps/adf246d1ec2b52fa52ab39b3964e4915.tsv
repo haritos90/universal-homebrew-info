@@ -1,0 +1,9 @@
+notes	### Added\n\n- A profile's avatar is covered when a label on the account asks for it, for example graphic media from a labeler you subscribe to. The image is not downloaded; a flat square is drawn in its place, and the status line says "Avatar hidden: <reason>". Banners are not drawn by Indigo, so they are not covered. ([#147][0])\n\n\n[0]: https://github.com/ewanc26/indigo/issues/147
+shot	https://db.universal-team.net/assets/images/screenshots/indigo/a-profile.png	A profile
+shot	https://db.universal-team.net/assets/images/screenshots/indigo/a-thread.png	A thread
+shot	https://db.universal-team.net/assets/images/screenshots/indigo/home-timeline.png	Home timeline
+shot	https://db.universal-team.net/assets/images/screenshots/indigo/notifications.png	Notifications
+shot	https://db.universal-team.net/assets/images/screenshots/indigo/settings.png	Settings
+shot	https://db.universal-team.net/assets/images/screenshots/indigo/writing-a-reply.png	Writing a reply
+script	indigo.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/ewanc26/indigo/releases/download/v0.21.0/indigo.3dsx	output	%3DSX%/indigo.3dsx

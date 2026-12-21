@@ -1,0 +1,7 @@
+notes	this is the first release. (I know the 3dsx and cia have different names)
+script	Button.Tester.cia	size	116 KiB
+step	downloadFile	file	https://github.com/TheCoolesttOne/3DS-Button-Test/releases/download/V1/Button.Tester.cia	output	/Button.Tester.cia
+step	installCia	file	/Button.Tester.cia
+step	deleteFile	file	/Button.Tester.cia
+script	button-print.3dsx	size	118 KiB
+step	downloadFile	file	https://github.com/TheCoolesttOne/3DS-Button-Test/releases/download/V1/button-print.3dsx	output	%3DSX%/button-print.3dsx

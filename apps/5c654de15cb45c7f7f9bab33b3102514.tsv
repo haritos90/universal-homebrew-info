@@ -1,0 +1,15 @@
+before	Place a legally obtained USA, unheadered ROM in sdmc:/3ds/Zelda 3DS/. The preferred filename is zelda3.sfc, but the setup also accepts other .sfc or .smc filenames.
+notes	<img width="500" height="500" alt="QR code for the v4.1 CIA" src="https://github.com/EstebanPdN/zelda-alttp-3ds/releases/download/v4.1/QR-v4.1-github.png" />\n\n## Changelog\n\n- Added Japanese text, menus, and assets support.\n- Added direct `.zspr` skins and support for up to 512 skins mods.\n- Fixed translations, missing characters and clipped text in Spanish, Portuguese, Italian and Russian.\n- Fixed German name entry, file screens and floor labels, and the Russian Game Over title.\n- Fixed German/French save-menu freezes and item-ring hangs on empty slots.\n- Fixed WIDE expanded inventory and HUD/save-box text after loading across languages.\n- The QoL fairies feature now restore 10 hearts.\n- Extended WIDE to Zora's River and fixed the dam's flooding window.\n- Fixed outdoor parallax, mirror-wave camera/ending and lingering flute-boy ambience.\n- Fixed world-map margins/corners and stale WIDE scenery after the title story.\n- Corrected dungeon-item locations used by new randomizer seeds.\n- And more fixes that I probably did and forgot about...\n\n## Credits\n\nSkins by Charmander106/SePH, iBazly, Damon, InTheBeef, Ben G and Myriachan. [Full credits][0].\n\n## Bug reports\n\nPress `L + R + A` while the issue is visible and attach the complete diagnostic dump folder from:\n\n`sdmc:/3ds/Zelda 3DS/dumps/`\n\n\n[0]: https://github.com/EstebanPdN/zelda-alttp-3ds/blob/v4.1/CREDITS.md
+save	any	sdmc:/3ds/Zelda 3DS/	saves/	zelda3.ini|zelda3.user.ini|mods/|select-rom.flag	game progress (SRAM) and save states	yes	source
+script	[prerelease] zelda3-3ds-v4.2-E2.3dsx	size	8 MiB	type	prerelease
+step	downloadFile	file	https://github.com/EstebanPdN/zelda-alttp-3ds/releases/download/v4.2-E2/zelda3-3ds-v4.2-E2.3dsx	output	%3DSX%/zelda3-3ds-v4.2-E2.3dsx
+script	[prerelease] zelda3-3ds-v4.2-E2.cia	size	7 MiB	type	prerelease
+step	downloadFile	file	https://github.com/EstebanPdN/zelda-alttp-3ds/releases/download/v4.2-E2/zelda3-3ds-v4.2-E2.cia	output	/zelda3-3ds-v4.2-E2.cia
+step	installCia	file	/zelda3-3ds-v4.2-E2.cia
+step	deleteFile	file	/zelda3-3ds-v4.2-E2.cia
+script	zelda3-3ds-v4.1.3dsx	size	8 MiB
+step	downloadFile	file	https://github.com/EstebanPdN/zelda-alttp-3ds/releases/download/v4.1/zelda3-3ds-v4.1.3dsx	output	%3DSX%/zelda3-3ds-v4.1.3dsx
+script	zelda3-3ds-v4.1.cia	size	7 MiB
+step	downloadFile	file	https://github.com/EstebanPdN/zelda-alttp-3ds/releases/download/v4.1/zelda3-3ds-v4.1.cia	output	/zelda3-3ds-v4.1.cia
+step	installCia	file	/zelda3-3ds-v4.1.cia
+step	deleteFile	file	/zelda3-3ds-v4.1.cia

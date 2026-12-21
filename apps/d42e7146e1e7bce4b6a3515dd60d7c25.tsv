@@ -1,0 +1,8 @@
+before	By installing this app you agree to contribute in the destruction of the entire planet by promoting AI investments.
+notes	<img width="300" height="300" alt="3dsDirStat_v1 0" src="https://github.com/user-attachments/assets/7ef812db-9cf9-4201-819b-3879e602457f" />
+script	3dsDirStat.3dsx	size	197 KiB
+step	downloadFile	file	https://github.com/Phibonacci/3dsDirStat/releases/download/v1.0/3dsDirStat.3dsx	output	%3DSX%/3dsDirStat.3dsx
+script	3dsDirStat.cia	size	416 KiB
+step	downloadFile	file	https://github.com/Phibonacci/3dsDirStat/releases/download/v1.0/3dsDirStat.cia	output	/3dsDirStat.cia
+step	installCia	file	/3dsDirStat.cia
+step	deleteFile	file	/3dsDirStat.cia

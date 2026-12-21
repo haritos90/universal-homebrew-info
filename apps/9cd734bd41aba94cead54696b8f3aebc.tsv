@@ -1,0 +1,7 @@
+notes	![QR code][0]\n\nCode changes:\n- Fix a bug where the `CFG_UpdateConfigSavegame` function was not called, causing a set EULA to expire unless otherwise persisted (ie. by changing the screen brightness). This fixes #1 and #2. (Fixed in PR #3). (Fixed by @DimitriPilot3; many thanks.)\n- Code is compilable again with latest libctru (2.4.0).\n\n\n\n[0]: https://github.com/user-attachments/assets/867acc92-7349-4a5f-8908-d2c16fa1c90a
+script	DSES.3dsx	size	120 KiB
+step	downloadFile	file	https://github.com/noirscape/dses/releases/download/v1.2.0/DSES.3dsx	output	%3DSX%/DSES.3dsx
+script	DSES.cia	size	487 KiB
+step	downloadFile	file	https://github.com/noirscape/dses/releases/download/v1.2.0/DSES.cia	output	/DSES.cia
+step	installCia	file	/DSES.cia
+step	deleteFile	file	/DSES.cia

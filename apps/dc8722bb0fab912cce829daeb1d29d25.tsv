@@ -1,0 +1,31 @@
+wiki	https://github.com/Universal-Team/3DZwei/wiki
+notes	## Changes?\n* Allow up to 345 card pairs.\n* Allow a custom background for the game screen.\n* Add a "rules" overlay with animations.\n* Randomize Cardsets in app!\n* Add a TimePlay mode, try to collect all cards with the least amount of time and least amount of tries.\n* Let collected cards disappear from the game screens.\n* Initial multi language implementation, currently only supports German & English.\n* Change Default cards to Universal-Team Homebrew app icons.\n* Improvements I guess.\n\n## Notes\n- 3DZwei will be moved to Universal-Team soon, so you will find the repo soon there!\n- Wanna find custom cardsets for 3DZwei? Then you can take a look at this repo [here][0]!\n\n## Other\n- After 3DZwei is moved to Universal-Team, it will be easier to help translating the app with crowdin! For more about that, feel free to join the Universal-Server [here][1].\n\nHave fun with the second release of 3DZwei! ~SuperSaiyajinStackZ\n\n[0]: https://github.com/SuperSaiyajinStackZ/3DEins-3DZwei-Sets\n[1]: https://universal-team.net/discord
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/avatar-selection1.png	Avatar selection1
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/avatar-selection2.png	Avatar selection2
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/cardset-preview.png	Cardset preview
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/color-changer.png	Color changer
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/credits.png	Credits
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/developed-by.png	Developed by
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/game-mode-select.png	Game mode select
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/game-result.png	Game result
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/game-screen.png	Game screen
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/lang-select.png	Lang select
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/mainmenu.png	Mainmenu
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/rgb-overlay.png	Rgb overlay
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/rules-ovl.png	Rules ovl
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/set-changer.png	Set changer
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/time-lay.png	Time lay
+shot	https://db.universal-team.net/assets/images/screenshots/3dzwei/ui-settings.png	Ui settings
+save	any	sdmc:/3ds/3DZwei/	Settings.json	sets/	language, card set and other settings	unknown	source
+script	3DZwei.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Universal-Team/3DZwei/releases/download/v0.2.0/3DZwei.3dsx	output	%3DSX%/3DZwei.3dsx
+script	3DZwei.cia	size	912 KiB
+step	downloadFile	file	https://github.com/Universal-Team/3DZwei/releases/download/v0.2.0/3DZwei.cia	output	/3DZwei.cia
+step	installCia	file	/3DZwei.cia
+step	deleteFile	file	/3DZwei.cia
+script	[git] 3DZwei.3dsx	size	838 KiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/3DZwei/releases/download/git/3DZwei.3dsx	output	%3DSX%/3DZwei.3dsx
+script	[git] 3DZwei.cia	size	744 KiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/3DZwei/releases/download/git/3DZwei.cia	output	/3DZwei.cia
+step	installCia	file	/3DZwei.cia
+step	deleteFile	file	/3DZwei.cia

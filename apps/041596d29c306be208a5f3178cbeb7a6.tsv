@@ -1,0 +1,4 @@
+notes	# Version 0.1.0\n### Added:\n- Ground tiles\n- Semisolid tiles\n- Lava tiles\n- Light Background tiles\n- Player cube
+save	3dsx	sdmc:/	cube_adventures_save.dat		coins collected	yes	source
+script	CubeAdventures.3dsx	size	161 KiB
+step	downloadFile	file	https://github.com/TheHighTide/CubeAdventures/releases/download/0.1.0/CubeAdventures.3dsx	output	%3DSX%/CubeAdventures.3dsx

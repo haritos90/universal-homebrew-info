@@ -1,0 +1,10 @@
+wiki	https://github.com/diasurgical/DevilutionX/wiki
+before	You need the game files from your CD/GOG in\n"sdmc:/3ds/devilutionx/" to play the game.\n\nDiablo: "diabdat.mpq"\n\nDiablo - Hellfire: "hellfire.mpq", "hfmonk.mpq",\n"hfmusic.mpq", and "hfvoice.mpq"\n\nDiablo Spawn (shareware): "spawn.mpq"
+notes	### Features\n\n#### Multiplayer\n\n- Adjust multiplayer game speeds\n- Validate character names\n\n#### Controls\n\n- Enable CTRL + mouse scroll wheel for map zoom\n\n#### Platforms\n\n- Android: Check if a file browser is installed when importing data\n- Android: Show "Import Data" on the setup screen\n- iOS: Add support for multiplayer via ZeroTier\n- Linux: Align icon with Android\n\n#### Translations\n\n- Update Polish\n- Update Russian\n\n#### Stability / Performance / System\n\n- Fix crash when a TCP connection times out\n- Guard against stash corruption\n- Improve text input handling\n\n### Bug Fixes\n\n#### Platforms\n\n- Android: Prevent demo and translation files from being cleared each week\n- Tiger: Fix icon\n\n#### Controls\n\n- Correct scroll descriptions when using a gamepad\n\n#### Gameplay\n\n- Add Murphy to Crippling Shrines\n- Make Auto Refill Belt work properly\n- Make ears usable\n- Prevent attacking dead monsters\n\n#### Stability / Performance / System\n\n- Fix incorrect CLX rendering
+save	any	sdmc:/3ds/devilutionx/	*.sv|*.hsv	diablo.ini	Diablo heroes and the shared stash	no	documentation
+script	devilutionx-3ds.3dsx	size	13 MiB
+step	downloadFile	file	https://github.com/diasurgical/DevilutionX/releases/download/1.5.5/devilutionx-3ds.3dsx	output	%3DSX%/devilutionx-3ds.3dsx
+script	devilutionx-3ds.cia	size	12 MiB
+step	downloadFile	file	https://github.com/diasurgical/DevilutionX/releases/download/1.5.5/devilutionx-3ds.cia	output	/devilutionx-3ds.cia
+step	installCia	file	/devilutionx-3ds.cia
+step	deleteFile	file	/devilutionx-3ds.cia

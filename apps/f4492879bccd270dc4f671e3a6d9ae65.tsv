@@ -1,0 +1,10 @@
+notes	### What's new?\n- Character attributes can now be changed! The following are changeable:\n    - Male/Female (only for *Styling Star*) (Placeholder outfits are used when switching.)\n    - Height\n    - Pose set (Active, Cute, and Cool)\n- *Hori-HD* has been renamed to *Horizon HD* (named after both Nintendo 3DS & Switch's Horizon OS)!\n\n### Bug fix\n- Fixed where importing an emblem to *Fashion Forward* save data caused a glitched image to appear in the game, along with crashing. Import an emblem with this Savvy Manager version to fix those issues.
+shot	https://db.universal-team.net/assets/images/screenshots/savvymanager/character-change-menu.png	Character change menu
+shot	https://db.universal-team.net/assets/images/screenshots/savvymanager/game-select.png	Game select
+shot	https://db.universal-team.net/assets/images/screenshots/savvymanager/import-character.png	Import character
+script	SavvyManager.3dsx	size	41 MiB
+step	downloadFile	file	https://github.com/RocketRobz/SavvyManager/releases/download/v3.5.0/SavvyManager.3dsx	output	%3DSX%/SavvyManager.3dsx
+script	SavvyManager.cia	size	42 MiB
+step	downloadFile	file	https://github.com/RocketRobz/SavvyManager/releases/download/v3.5.0/SavvyManager.cia	output	/SavvyManager.cia
+step	installCia	file	/SavvyManager.cia
+step	deleteFile	file	/SavvyManager.cia

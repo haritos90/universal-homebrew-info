@@ -1,0 +1,9 @@
+wiki	http://mk7.tock.eu/index.php?title=CTGP-7
+before	Note: Installing this will overwrite any existing install of\nCTGP-7, only install if you do not already have CTGP-7.
+shot	https://db.universal-team.net/assets/images/screenshots/ctgp-7-downloader/character-selection.png	Character selection
+shot	https://db.universal-team.net/assets/images/screenshots/ctgp-7-downloader/extra-features-menu.png	Extra features menu
+shot	https://db.universal-team.net/assets/images/screenshots/ctgp-7-downloader/title-&-cup-selection.png	Title & cup selection
+script	CTGP-7_Downloader.cia
+step	downloadFile	file	https://imaginye.ddns.net:7777/l/cia_downloader	output	/CTGP-7_Downloader.cia
+step	installCia	file	/CTGP-7_Downloader.cia
+step	deleteFile	file	/CTGP-7_Downloader.cia

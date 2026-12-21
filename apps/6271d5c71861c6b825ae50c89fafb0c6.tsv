@@ -1,0 +1,7 @@
+notes	3DS Random Game Launcher v0.2.2\n\nDefault filter and layout tweaks over v0.2.1.\n\nHighlights\n\n- Default filters: demos are now excluded by default; short game names preferred (toggle Long game name in Options)\n- Details page layout fix on the DETAILS tab\n- Banner artwork updated to v0.2.2\n\nNote: If you already have saved options on SD, your settings are kept. Use Restore defaults in Options to reset to the new defaults.\n\nControls\n\n- A Launch selected title\n- Y Reroll\n- L/R Switch Game / Details / Technical pages\n- SELECT Options / filters\n- X Toggle homebrew-only mode (Game page)\n- START Exit\n\nInstall\n\n- 3DSX: copy to 3ds/ on SD card, launch from Homebrew Launcher\n- CIA: install with FBI or Universal Updater for a Home Menu icon\n\nUniversal Updater users on Universal-DB should see this update after the store refreshes.
+script	3DS-Random-Game-Launcher-v0.2.2.3dsx	size	611 KiB
+step	downloadFile	file	https://github.com/selloa/3DS-Random-Game-Launcher/releases/download/v0.2.2/3DS-Random-Game-Launcher-v0.2.2.3dsx	output	%3DSX%/3DS-Random-Game-Launcher-v0.2.2.3dsx
+script	3DS-Random-Game-Launcher-v0.2.2.cia	size	655 KiB
+step	downloadFile	file	https://github.com/selloa/3DS-Random-Game-Launcher/releases/download/v0.2.2/3DS-Random-Game-Launcher-v0.2.2.cia	output	/3DS-Random-Game-Launcher-v0.2.2.cia
+step	installCia	file	/3DS-Random-Game-Launcher-v0.2.2.cia
+step	deleteFile	file	/3DS-Random-Game-Launcher-v0.2.2.cia

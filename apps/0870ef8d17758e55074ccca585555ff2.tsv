@@ -1,0 +1,6 @@
+script	icytower.3dsx	size	11 MiB
+step	downloadFile	file	https://github.com/breakgimme/icytower-3ds/releases/download/1.0/icytower.3dsx	output	%3DSX%/icytower.3dsx
+script	icytower.cia	size	11 MiB
+step	downloadFile	file	https://github.com/breakgimme/icytower-3ds/releases/download/1.0/icytower.cia	output	/icytower.cia
+step	installCia	file	/icytower.cia
+step	deleteFile	file	/icytower.cia

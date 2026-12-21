@@ -1,0 +1,7 @@
+notes	- Fixed menuhax for 11.17 consoles.
+script	[EUR] plugin.3gx
+step	downloadRelease	file	plugin.3gx	output	/luma/plugins/0004000000030700/plugin.3gx	repo	PabloMK7/kartdlphax
+script	[JPN] plugin.3gx
+step	downloadRelease	file	plugin.3gx	output	/luma/plugins/0004000000030600/plugin.3gx	repo	PabloMK7/kartdlphax
+script	[USA] plugin.3gx
+step	downloadRelease	file	plugin.3gx	output	/luma/plugins/0004000000030800/plugin.3gx	repo	PabloMK7/kartdlphax

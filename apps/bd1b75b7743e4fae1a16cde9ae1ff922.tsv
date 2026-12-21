@@ -1,0 +1,7 @@
+notes	- Switched to PP2D for handling graphics (for VBO, thanks Bernardo!). \n- Merged advanced wipe menu and format menu.\n- Dump original SecureInfo_X using data from memory.\n- New data path. (/3ds/3dstool -> /3ds/3DSRecoveryTool)\n- Misc. cleanup.\n\n**If you'd like to support me, then buy me a coffee, I'd really appreciate it! https://www.paypal.me/Joel16IA**\n\n![image][0] \n\n\n[0]: https://chart.googleapis.com/chart?cht=qr&chl=https%3A%2F%2Fgithub.com%2Fjoel16%2F3DS-Recovery-Tool%2Freleases%2Fdownload%2Fv1.40%2F3DS_Recovery_Tool.cia&chs=180x180&choe=UTF-8&chld=L|2
+script	3DS_Recovery_Tool.3dsx	size	485 KiB
+step	downloadFile	file	https://github.com/joel16/3DS-Recovery-Tool/releases/download/v1.40/3DS_Recovery_Tool.3dsx	output	%3DSX%/3DS_Recovery_Tool.3dsx
+script	3DS_Recovery_Tool.cia	size	812 KiB
+step	downloadFile	file	https://github.com/joel16/3DS-Recovery-Tool/releases/download/v1.40/3DS_Recovery_Tool.cia	output	/3DS_Recovery_Tool.cia
+step	installCia	file	/3DS_Recovery_Tool.cia
+step	deleteFile	file	/3DS_Recovery_Tool.cia

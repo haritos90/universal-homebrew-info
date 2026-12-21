@@ -1,0 +1,11 @@
+notes	![ranma006][0]\nv1.42\n-Add support for Hard Disk drive. It uses NEXTOR driver. Thanks for Konamiman, the auther of NEXTOR,\n With that, you can use the hardDisk image with simply opening ".DSK" disk image files.\nTo manage HDD image, use DiskExplorer.\nhttps://hp.vector.co.jp/authors/VA013937/editdisk/index_e.html\n\n-Added debugger with dual screen of 3DS.\n You can use it with choosing "<Unsafe Actions>/[Start Debugger]" item in the fMSX3DS system menu.\n Then press A button to step over, B button to debugger menu.\n\n-Fied bug that SCC sounds missing in MANBOW2.\n\n-Fixed bug that fMSX3DS makes a undeletable(with Windows) file in "/FMSX3DS/SAVEDISK" folder in some case when you use ".gz" compressed disk files.\n Sorry, if you troubled with this. If so, you can delete that file with FBI.\n https://github.com/Steveice10/FBI\n\n-Add support for 4MB RAM mapper(unsafe). But, it's unsafe to use that, because same as real MSX machine with 4MB RAM, some games and applications do'nt work.\n\n-Fixed bug that MSX0's "IOTGET" command with "host/heap" node shows invalid values.\n\n-Fixed bug that some disks with special header does'nt work(MSX-Fun Info-Disk etc).\n\n-Add support for special disks with 81 Tracks.(Dummieland etc).\n\n-Add support for new MEGAROM mapper for HolyQuran by Al Alamiah.\n\n-Add support for The Curse Of Lies(MSXdev 2024).\n\n-Small GUI improve.\n\n-Small speed up with latest version of devkitpro.\n\n-Fix Compile Error with latest version of devkitpro.\n\n[0]: https://github.com/user-attachments/assets/30c514e3-7b1a-4a90-bc21-ff8f90a0018f
+script	fMSX3DS.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/TomiokaH01/fMSX3DS/releases/download/v1.42/fMSX3DS-1.42.zip	output	/fMSX3DS-1.42.zip
+step	extractFile	file	/fMSX3DS-1.42.zip	input	^fMSX3DS.3dsx	output	%3DSX%/fMSX3DS.3dsx
+step	deleteFile	file	/fMSX3DS-1.42.zip
+script	fMSX3DS.cia	size	3 MiB
+step	downloadFile	file	https://github.com/TomiokaH01/fMSX3DS/releases/download/v1.42/fMSX3DS-1.42.zip	output	/fMSX3DS-1.42.zip
+step	extractFile	file	/fMSX3DS-1.42.zip	input	^fMSX3DS.cia	output	/fMSX3DS.cia
+step	installCia	file	/fMSX3DS.cia
+step	deleteFile	file	/fMSX3DS.cia
+step	deleteFile	file	/fMSX3DS-1.42.zip

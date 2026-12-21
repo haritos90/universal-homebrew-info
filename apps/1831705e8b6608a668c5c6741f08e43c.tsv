@@ -1,0 +1,31 @@
+wiki	https://github.com/Universal-Team/pkmn-chest/wiki
+notes	> Pokémon Chest, a Pokémon bank for the Nintendo DS(i)\n\n#### What's new:\n- The config menu can now be accessed with <kbd>SELECT</kbd> on the top menu\n- Directories can now be added to the top menu as favorites\n- The Fateful Encounter status of a Pokémon can now be changed\n  - In Generation 3 Mew must be a Fateful Encounter to obey\n- Updated the chest to use PKSM's latest bank version\n- A warning will now be shown before turning off if an exception is thrown\n\n#### Bug fixes:\n- Fixed party Pokémon's stats not updating until moved to/from the PC\n- Fixed the kerning on some characters in the font\n- Fixed Korean being called `한국` instead of `한국어`\n- Fixed TM/HM pocket being called Poké Balls\n- Fixed HMs not showing correctly in some Generation 3 games\n- (@remicalixte) Fixed shiny star not hiding after moving off a shiny Pokémon\n- Several bug fixes in [PKSM-Core][0]\n\n#### Side notes:\n- Nightly builds are available in the extras [repo][1] & [releases][2].\n- Report any bugs you find [here][3], and you can join our Discord server [here][4]\n\n[0]: https://github.com/Flagbrew/PKSM-Core/compare/b543fa321133c5b5af784a09437e417cae26e094...27ba4a6ce64bf4206d0cce92f09d223c65dc975d\n[1]: https://github.com/Universal-Team/extras/tree/master/builds/pkmn-chest\n[2]: https://github.com/Universal-Team/extras/releases\n[3]: https://github.com/Universal-Team/pkmn-chest/issues/new/choose\n[4]: https://discord.gg/KDJCfGF
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/bag.png	Bag
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/balls.png	Balls
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/box.png	Box
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/forms.png	Forms
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/moves.png	Moves
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/natures.png	Natures
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/origin.png	Origin
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/party.png	Party
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/species.png	Species
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/stats.png	Stats
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/summary.png	Summary
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/top-menu.png	Top menu
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/trainer.png	Trainer
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/wallpaper.png	Wallpaper
+shot	https://db.universal-team.net/assets/images/screenshots/pkmn-chest/x-menu.png	X menu
+script	[git] pkmn-chest.cia	size	6 MiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/pkmn-chest/releases/download/git/pkmn-chest.cia	output	/pkmn-chest.cia
+step	installCia	file	/pkmn-chest.cia
+step	deleteFile	file	/pkmn-chest.cia
+script	[git] pkmn-chest.dsi	size	6 MiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/pkmn-chest/releases/download/git/pkmn-chest.dsi	output	%NDS%/pkmn-chest.dsi
+script	[git] pkmn-chest.nds	size	6 MiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/pkmn-chest/releases/download/git/pkmn-chest.nds	output	%NDS%/pkmn-chest.nds
+script	pkmn-chest.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Universal-Team/pkmn-chest/releases/download/v2.2/pkmn-chest.cia	output	/pkmn-chest.cia
+step	installCia	file	/pkmn-chest.cia
+step	deleteFile	file	/pkmn-chest.cia
+script	pkmn-chest.nds	size	6 MiB
+step	downloadFile	file	https://github.com/Universal-Team/pkmn-chest/releases/download/v2.2/pkmn-chest.nds	output	%NDS%/pkmn-chest.nds

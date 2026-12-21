@@ -1,0 +1,40 @@
+wiki	https://wiki.ds-homebrew.com/twilightmenu/
+notes	Check here on how to update **TW**i**L**ight Menu++:\n* [Flashcard][0]\n* [DSi][1]\n* [3DS][2]\n\n### What's new?\n- In the DS Classic Menu, `???` is now displayed instead of `slot1` if no Slot-1 info was found.\n\n### Bug fix\n- Fixed a regression which caused a non-inited game card slot (aka Slot-1) to crash when attempting to read data from it. The crash was known to occur either in or when accessing the DS Classic Menu.\n\n[0]: https://wiki.ds-homebrew.com/twilightmenu/updating-flashcard.html\n[1]: https://wiki.ds-homebrew.com/twilightmenu/updating-dsi.html\n[2]: https://wiki.ds-homebrew.com/twilightmenu/updating-3ds.html
+script	TWiLight Menu++
+step	downloadRelease	file	TWiLightMenu-3DS.7z	output	/TWiLightMenu-3DS.7z	repo	DS-Homebrew/TWiLightMenu
+step	extractFile	file	/TWiLightMenu-3DS.7z	input	^_nds	output	/_nds
+step	extractFile	file	/TWiLightMenu-3DS.7z	input	^BOOT.NDS	output	/BOOT.NDS
+step	extractFile	file	/TWiLightMenu-3DS.7z	input	^TWiLight Menu.cia	output	/TWiLight Menu.cia
+step	installCia	file	/TWiLight Menu.cia
+step	deleteFile	file	/TWiLight Menu.cia
+step	promptMessage	count	1	message	Extract "roms" folder?\n\n(Recommended for new users)	name	roms
+step	extractFile	file	/TWiLightMenu-3DS.7z	input	^roms	output	/roms
+step	deleteFile	file	/TWiLightMenu-3DS.7z
+script	[Add-on] Better DSi Menu Music
+step	downloadRelease	file	AddOn-BetterDSiMenuMusic.7z	output	/AddOn-BetterDSiMenuMusic.7z	repo	DS-Homebrew/TWiLightMenu
+step	extractFile	file	/AddOn-BetterDSiMenuMusic.7z	input	^_nds	output	/_nds
+step	deleteFile	file	/AddOn-BetterDSiMenuMusic.7z
+script	[Add-on] Extra UI Music
+step	downloadRelease	file	AddOn-ExtraUIMusic.7z	output	/AddOn-ExtraUIMusic.7z	repo	DS-Homebrew/TWiLightMenu
+step	extractFile	file	/AddOn-ExtraUIMusic.7z	input	^_nds	output	/_nds
+step	deleteFile	file	/AddOn-ExtraUIMusic.7z
+script	[Add-on] Multimedia
+step	downloadRelease	file	AddOn-Multimedia.7z	output	/AddOn-Multimedia.7z	repo	DS-Homebrew/TWiLightMenu
+step	extractFile	file	/AddOn-Multimedia.7z	input	^_nds	output	/_nds
+step	promptMessage	count	1	message	Extract "photos" folder?\n\n(Recommended for new users)	name	photos
+step	extractFile	file	/AddOn-Multimedia.7z	input	^photos	output	/photos
+step	promptMessage	count	1	message	Extract "videos" folder?\n\n(Recommended for new users)	name	videos
+step	extractFile	file	/AddOn-Multimedia.7z	input	^videos	output	/videos
+step	deleteFile	file	/AddOn-Multimedia.7z
+script	[Add-on] Virtual Console (Full)
+step	downloadRelease	file	AddOn-VirtualConsole-3DS-Full.7z	output	/AddOn-VirtualConsole-3DS-Full.7z	repo	DS-Homebrew/TWiLightMenu
+step	extractFile	file	/AddOn-VirtualConsole-3DS-Full.7z	input	^_nds	output	/_nds
+step	promptMessage	count	1	message	Extract "roms" folder?\n\n(Recommended for new users)	name	roms-vc
+step	extractFile	file	/AddOn-VirtualConsole-3DS-Full.7z	input	^roms	output	/roms
+step	deleteFile	file	/AddOn-VirtualConsole-3DS-Full.7z
+script	[Add-on] Virtual Console (Minimal, Recommended)
+step	downloadRelease	file	AddOn-VirtualConsole-3DS-Minimal.7z	output	/AddOn-VirtualConsole-3DS-Minimal.7z	repo	DS-Homebrew/TWiLightMenu
+step	extractFile	file	/AddOn-VirtualConsole-3DS-Minimal.7z	input	^_nds	output	/_nds
+step	promptMessage	count	1	message	Extract "roms" folder?\n\n(Recommended for new users)	name	roms-vc
+step	extractFile	file	/AddOn-VirtualConsole-3DS-Minimal.7z	input	^roms	output	/roms
+step	deleteFile	file	/AddOn-VirtualConsole-3DS-Minimal.7z

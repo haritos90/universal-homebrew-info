@@ -1,0 +1,15 @@
+before	Note: You will need to put at least one ROM in:\nsdmc:/3ds/DaedalusX64/Roms/\n\nNot having any ROMs will make it load a glitched menu.
+notes	# Release v1.0\n* Hardware fog rendering\n* Dynarec, renderer, and user interface improvements\n\n## Instructions:\n1. Download and extract the data.zip to the root of your sd card.\n2. Place your ROM files in sdmc:/3ds/DaedalusX64/Roms/\n3. Delete sdmc:/3ds/DaedalusX64/preferences.ini from older versions if present\n\n## Troubleshooting\n* If the emulator freezes everytime you try to launch a game, make sure you are using a recent version of Luma and have dumped your dsp firmware.\n* Delete sdmc:/3ds/DaedalusX64/preferences.ini from older versions if present
+shot	https://db.universal-team.net/assets/images/screenshots/daedalusx64-3ds/mario-kart-64.png	Mario kart 64
+shot	https://db.universal-team.net/assets/images/screenshots/daedalusx64-3ds/super-mario-64.png	Super mario 64
+shot	https://db.universal-team.net/assets/images/screenshots/daedalusx64-3ds/touch-screen-menu.png	Touch screen menu
+script	3ds.zip	size	12.9 MiB
+step	downloadRelease	file	3ds.zip	output	/3ds.zip	repo	masterfeizz/DaedalusX64-3DS
+step	extractFile	file	/3ds.zip	input		output	/
+step	deleteFile	file	/3ds.zip
+script	DaedalusX64.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/masterfeizz/DaedalusX64-3DS/releases/download/v1.0/DaedalusX64.3dsx	output	%3DSX%/DaedalusX64.3dsx
+script	DaedalusX64.cia	size	916 KiB
+step	downloadFile	file	https://github.com/masterfeizz/DaedalusX64-3DS/releases/download/v1.0/DaedalusX64.cia	output	/DaedalusX64.cia
+step	installCia	file	/DaedalusX64.cia
+step	deleteFile	file	/DaedalusX64.cia

@@ -1,0 +1,9 @@
+notes	This release will be the last major release of CrossCraft Classic for a reasonably long time. As such, it has implemented plenty of bug fixes alongside backporting features from Survival Test 4. Note on the Mac Release -- this has been removed for the time being until better testing can be done.\n\nSpecial Thanks to @masterfeizz for helping with the 3DS Port and providing support with [picaGL][0]\n\n### New Features\n- 3DS Support\n   - PS2 Support is pushed to Indev \n- New Terrain Generator for "Classic" terrain\n- Modding API\n- Options Menu\n- Customizable Controls\n- Lava Implementation\n- Steve Models in Multiplayer\n- Music from Survival Test backported.\n\n### Bug Fixes\n- Particles now face the player\n- You can no longer break while paused\n- PS Vita Crash Fix\n\n### Known Issues\n- 3DS has degraded performance stemming from a known issue which will be fixed in the future.\n- 3DS audio is disabled.\n- MP / Transition from Menu Still does not have a loading screen\n\n[0]: https://github.com/masterfeizz/picaGL
+shot	https://db.universal-team.net/assets/images/screenshots/crosscraft-classic/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/crosscraft-classic/title-screen.png	Title screen
+save	3dsx	./CrossCraft-Classic/	save.ccc	config.cfg|options.txt|controls.txt	the world (blocks)	unknown	inferred
+script	CrossCraft-Classic.3dsx	size	7 MiB
+step	downloadFile	file	https://github.com/CrossCraft/CrossCraft-Classic/releases/download/v1.3/CrossCraft-3DS.zip	output	/CrossCraft-3DS.zip
+step	extractFile	file	/CrossCraft-3DS.zip	input	^CrossCraft-Classic.3dsx	output	%3DSX%/CrossCraft-Classic.3dsx
+step	extractFile	file	/CrossCraft-3DS.zip	input	^CrossCraft-Classic/	output	/CrossCraft-Classic/
+step	deleteFile	file	/CrossCraft-3DS.zip

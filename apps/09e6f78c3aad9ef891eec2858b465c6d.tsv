@@ -1,0 +1,7 @@
+notes	- Added pausing\n- Added game over screen\n- Text for high score is now displayed on the line below the score text
+script	snake.3dsx	size	144 KiB
+step	downloadFile	file	https://github.com/Zachary-Rude/Snake-for-3DS/releases/download/v1.3/snake.3dsx	output	%3DSX%/snake.3dsx
+script	snake.cia	size	682 KiB
+step	downloadFile	file	https://github.com/Zachary-Rude/Snake-for-3DS/releases/download/v1.3/snake.cia	output	/snake.cia
+step	installCia	file	/snake.cia
+step	deleteFile	file	/snake.cia

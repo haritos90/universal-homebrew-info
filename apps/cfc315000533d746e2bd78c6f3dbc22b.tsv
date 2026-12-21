@@ -1,0 +1,10 @@
+notes	![zelda3t_v1 0 cia][0]\n\n(QR code to dovnload and install the cia file with FBI)\n\n[0]: https://user-images.githubusercontent.com/6418965/30785430-de03a4ba-a166-11e7-8ee4-c1a70f39968c.jpg
+save	any	sdmc:/3ds/Zelda3T/	3t*.dat|system.dat		saved games, and records in system.dat	yes	source
+script	Zelda3T.3dsx	size	26 MiB
+step	downloadFile	file	https://github.com/nop90/Zelda3T/releases/download/v1.0/Zelda3T_3DSX_v1.0.zip	output	/Zelda3T_3DSX_v1.0.zip
+step	extractFile	file	/Zelda3T_3DSX_v1.0.zip	input	^Zelda3T/Zelda3T.3dsx	output	%3DSX%/Zelda3T.3dsx
+step	deleteFile	file	/Zelda3T_3DSX_v1.0.zip
+script	Zelda3T_v1.0.cia	size	44 MiB
+step	downloadFile	file	https://github.com/nop90/Zelda3T/releases/download/v1.0/Zelda3T_v1.0.cia	output	/Zelda3T_v1.0.cia
+step	installCia	file	/Zelda3T_v1.0.cia
+step	deleteFile	file	/Zelda3T_v1.0.cia

@@ -1,0 +1,3 @@
+notes	Added complex numbers and the conjugate function to work with them\nAdded implicit multiplications\n![image][0]\n\nAs before, please report bugs you find if they can be reproduced, with an explanation :)\n\n[0]: https://user-images.githubusercontent.com/16072534/104121441-80dd5a00-533e-11eb-9954-a5a6c10dd60e.png
+script	CalculaThreeDS.3dsx	size	324 KiB
+step	downloadFile	file	https://github.com/LiquidFenrir/CalculaThreeDS/releases/download/v0.2/CalculaThreeDS.3dsx	output	%3DSX%/CalculaThreeDS.3dsx

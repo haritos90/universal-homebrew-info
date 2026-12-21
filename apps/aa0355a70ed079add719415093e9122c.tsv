@@ -1,0 +1,8 @@
+notes	V0.99 - version en test: ajout de l'onglet app pour ajouter un Navidrome et un Magnétophone, nouveaux format comme AAC, M4A et MP4, bruit blanc anti veille d'enceinte (pas encore bien opérationnel), possibilité de distordre le son, option pour remetre la music du début avec la touche précédent, correction du bug de lecture clapet fermé, option fondu PLAY/PAUSE, sauvegarde des equalizers, evenement dans l'anné ajouté et pas mal de bug corrigé.\n\nV0.99 - beta version: added the “App” tab to add a Navidrome and a Tape Recorder; new formats such as AAC, M4A, and MP4; white noise to prevent speaker standby (not yet fully functional), option to distort the sound, option to return to the beginning of the track using the “previous” button, fix for the playback bug when the cover is closed, PLAY/PAUSE fade-in/out option, equalizer preset saving, “Event in the Year” feature added, and quite a few bugs fixed.
+shot	https://db.universal-team.net/assets/images/screenshots/3dsoundshell/presentation.png	Presentation
+script	3DSoundShell-V0.99.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/Adritrain09/3DSoundShell/releases/download/V0.99/3DSoundShell-V0.99.3dsx	output	%3DSX%/3DSoundShell-V0.99.3dsx
+script	3DSoundShell-V0.99.cia	size	4 MiB
+step	downloadFile	file	https://github.com/Adritrain09/3DSoundShell/releases/download/V0.99/3DSoundShell-V0.99.cia	output	/3DSoundShell-V0.99.cia
+step	installCia	file	/3DSoundShell-V0.99.cia
+step	deleteFile	file	/3DSoundShell-V0.99.cia

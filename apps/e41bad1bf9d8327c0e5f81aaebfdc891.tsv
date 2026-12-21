@@ -1,0 +1,8 @@
+wiki	https://github.com/mrdanielps/r3Ddragon/wiki
+notes	#### Changelog:\n- Removed libhax. Homebrew launcher users will have to run a kernel exploit (like [fasthax][0]) first.\n- Added settings for frameskip, maxcycles, sound and debug output.\n- Implemented floating point instructions.\n\n#### Known Issues:\n- Low compatibility.\n- Glitchy graphics on some commercial games.\n- Frame limiting is broken when frameskip is enabled.\n- Some menu options aren't implemented.\n- To change ROMs you have to exit first (touchscreen->File->Exit).\n\n\n[0]: https://github.com/nedwill/fasthax/releases
+script	r3Ddragon.cia	size	452 KiB
+step	downloadFile	file	https://github.com/mrdanielps/r3Ddragon/releases/download/v0.87/r3Ddragon-v0.87.zip	output	/r3Ddragon-v0.87.zip
+step	extractFile	file	/r3Ddragon-v0.87.zip	input	^r3Ddragon.cia	output	/r3Ddragon.cia
+step	installCia	file	/r3Ddragon.cia
+step	deleteFile	file	/r3Ddragon.cia
+step	deleteFile	file	/r3Ddragon-v0.87.zip

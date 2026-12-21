@@ -1,0 +1,5 @@
+notes	Removes the screen flicker every frame so it becomes pretty much playable
+shot	https://db.universal-team.net/assets/images/screenshots/terminal-clicker/gameplay.png	Gameplay
+save	3dsx	sdmc:/	termiclicker.dat		clicker counts and upgrades	yes	source
+script	TerminalClicker.3dsx	size	185 KiB
+step	downloadFile	file	https://github.com/necanna/termiclicker3ds/releases/download/v1.1-fsrelease/TerminalClicker.3dsx	output	%3DSX%/TerminalClicker.3dsx

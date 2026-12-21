@@ -1,0 +1,22 @@
+wiki	https://wiki.xxiivv.com/site/uxn.html
+notes	- [3DS] Update libctru to 2.7.1.\n- [NDS] Update BlocksDS to 1.24.0.\n- Major Uxn core optimizations - performance increased by as much as 15% in some situations! \n- Bring virtual machine closer to Varvara 79K:\n  - File/stat directory readouts now use the tab spacer.\n  - Fix partial File/stat readouts.\n  - Screen/pixel now takes into account X/Y flip bits for auto-increment.\n- Fix handling of JSRr/kr/2r/2kr, NIPkr, STR2kr Uxn opcodes.\n- Fix return code for File/delete.\n- Fix writing to System/wst.\n- Update bundled Uxn applications.
+script	uxnds.3dsx
+step	downloadRelease	file	uxnds\\d+\\.zip	output	/uxnds.zip	repo	asiekierka/uxnds
+step	extractFile	file	/uxnds.zip	input	^uxnds.3dsx	output	%3DSX%/uxnds.3dsx
+step	extractFile	file	/uxnds.zip	input	^uxn	output	/uxn
+step	deleteFile	file	/uxnds.zip
+script	uxnds.nds
+step	downloadRelease	file	uxnds\\d+\\.zip	output	/uxnds.zip	repo	asiekierka/uxnds
+step	extractFile	file	/uxnds.zip	input	^uxnds.nds	output	%NDS%/uxnds.nds
+step	extractFile	file	/uxnds.zip	input	^uxn	output	/uxn
+step	deleteFile	file	/uxnds.zip
+script	uxnds_debug.nds
+step	downloadRelease	file	uxnds\\d+\\.zip	output	/uxnds.zip	repo	asiekierka/uxnds
+step	extractFile	file	/uxnds.zip	input	^uxnds_debug.nds	output	%NDS%/uxnds_debug.nds
+step	extractFile	file	/uxnds.zip	input	^uxn	output	/uxn
+step	deleteFile	file	/uxnds.zip
+script	uxnds_profile.nds
+step	downloadRelease	file	uxnds\\d+\\.zip	output	/uxnds.zip	repo	asiekierka/uxnds
+step	extractFile	file	/uxnds.zip	input	^uxnds_profile.nds	output	%NDS%/uxnds_profile.nds
+step	extractFile	file	/uxnds.zip	input	^uxn	output	/uxn
+step	deleteFile	file	/uxnds.zip

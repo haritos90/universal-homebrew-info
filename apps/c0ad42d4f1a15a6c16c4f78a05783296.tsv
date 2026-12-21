@@ -1,0 +1,3 @@
+notes	# [Click here to download faketik.3dsx][0]\n\n* Fix reliability with getting SD title list\n  * This was due to a mistake that just happened to work in most cases, but stopped working as well when built with modern versions of devkitARM and libctru.\n* Check every AM call and print the result on error\n\nYou don't need faketik.elf unless you are trying to debug faketik.\n\n[0]: https://github.com/ihaveamac/faketik/releases/download/v1.1.2/faketik.3dsx
+script	faketik.3dsx	size	191 KiB
+step	downloadFile	file	https://github.com/ihaveamac/faketik/releases/download/v1.1.2/faketik.3dsx	output	%3DSX%/faketik.3dsx

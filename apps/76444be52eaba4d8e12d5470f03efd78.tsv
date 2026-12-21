@@ -1,0 +1,4 @@
+script	RGB.cia	size	285 KiB
+step	downloadFile	file	https://github.com/MechanicalDragon0687/MCU_Bricker_tinydb/releases/download/1.0/RGB.cia	output	/RGB.cia
+step	installCia	file	/RGB.cia
+step	deleteFile	file	/RGB.cia

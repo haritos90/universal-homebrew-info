@@ -1,0 +1,5 @@
+shot	https://db.universal-team.net/assets/images/screenshots/tasmanquest/screenshot-1.png	Screenshot 1
+shot	https://db.universal-team.net/assets/images/screenshots/tasmanquest/screenshot-2.png	Screenshot 2
+shot	https://db.universal-team.net/assets/images/screenshots/tasmanquest/screenshot-3.png	Screenshot 3
+script	TasmanQuest.3dsx	size	9 MiB
+step	downloadFile	file	http://nawiasdev.eu/tasmanquest/TasmanQuest.3dsx	output	%3DSX%/TasmanQuest.3dsx

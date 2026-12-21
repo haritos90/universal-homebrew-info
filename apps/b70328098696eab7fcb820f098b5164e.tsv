@@ -1,0 +1,9 @@
+notes	What's new:\no Virtual keyboard available for string mode editing in hex editor\n\n![qrcode][0]\n\n\n[0]: https://cloud.githubusercontent.com/assets/12467483/22735721/41c21394-edfb-11e6-80d1-a0a13c4ff9f1.png
+script	CTRXplorer.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/d0k3/CTRXplorer/releases/download/v0.9.8.1/CTRXplorer.v0.9.8.1.zip	output	/CTRXplorer.v0.9.8.1.zip
+step	extractFile	file	/CTRXplorer.v0.9.8.1.zip	input	^3ds/CTRXplorer/CTRXplorer.3dsx	output	%3DSX%/CTRXplorer.3dsx
+step	deleteFile	file	/CTRXplorer.v0.9.8.1.zip
+script	CTRXplorer.cia	size	818 KiB
+step	downloadFile	file	https://github.com/d0k3/CTRXplorer/releases/download/v0.9.8.1/CTRXplorer.cia	output	/CTRXplorer.cia
+step	installCia	file	/CTRXplorer.cia
+step	deleteFile	file	/CTRXplorer.cia

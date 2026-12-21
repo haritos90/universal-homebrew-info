@@ -1,0 +1,7 @@
+notes	Scan `qr-install.png` with FBI's Remote Install to install the\n`.cia` over the air, or launch `3dBBS.3dsx` from the Homebrew\nLauncher. Release builds contain no dev scaffolding.
+script	3dBBS.3dsx	size	658 KiB
+step	downloadFile	file	https://github.com/hmderdoc/3dBBS/releases/download/v0.6.2/3dBBS.3dsx	output	%3DSX%/3dBBS.3dsx
+script	3dBBS.cia	size	498 KiB
+step	downloadFile	file	https://github.com/hmderdoc/3dBBS/releases/download/v0.6.2/3dBBS.cia	output	/3dBBS.cia
+step	installCia	file	/3dBBS.cia
+step	deleteFile	file	/3dBBS.cia

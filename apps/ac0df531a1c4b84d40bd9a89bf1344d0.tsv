@@ -1,0 +1,14 @@
+notes	<h2>What's changed?</h2>  \n\n- O3DS support is back  \n- Added a option to disable 3D  \n- A proper CIA build  \n- More stuff that nobody cares about\n\nEdit: Added missing files
+save	any	sdmc:/3ds/Revamped/Rev/	*.sav	config.cfg|autoexec.cfg|*.dem	game progress (Quake save slots)	no	source
+script	Revamped.3dsx
+step	downloadRelease	file	Revamped.zip	output	/Revamped.zip	repo	CollinScripter/Revamped3DS
+step	extractFile	file	/Revamped.zip	input	^3ds/Revamped	output	/3ds/Revamped
+step	move	new	%3DSX%/Revamped.3dsx	old	/3ds/Revamped/Revamped.3dsx
+step	deleteFile	file	/Revamped.zip
+script	Revamped.cia
+step	downloadRelease	file	Revamped.zip	output	/Revamped.zip	repo	CollinScripter/Revamped3DS
+step	extractFile	file	/Revamped.zip	input	^Revamped.cia	output	/Revamped.cia
+step	extractFile	file	/Revamped.zip	input	^3ds/Revamped	output	/3ds/Revamped
+step	installCia	file	/Revamped.cia
+step	deleteFile	file	/Revamped.cia
+step	deleteFile	file	/Revamped.zip

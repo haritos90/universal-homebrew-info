@@ -1,0 +1,11 @@
+notes	This release fixes files being overwritten even if you choose to not overwrite them.
+script	RomFSExplorer.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Ryuzaki-MrL/RomFS-Explorer/releases/download/v1.0.1/RomFSExplorer.zip	output	/RomFSExplorer.zip
+step	extractFile	file	/RomFSExplorer.zip	input	^3ds/RomFSExplorer/RomFSExplorer.3dsx	output	%3DSX%/RomFSExplorer.3dsx
+step	deleteFile	file	/RomFSExplorer.zip
+script	RomFSExplorer.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Ryuzaki-MrL/RomFS-Explorer/releases/download/v1.0.1/RomFSExplorer.zip	output	/RomFSExplorer.zip
+step	extractFile	file	/RomFSExplorer.zip	input	^RomFSExplorer.cia	output	/RomFSExplorer.cia
+step	installCia	file	/RomFSExplorer.cia
+step	deleteFile	file	/RomFSExplorer.cia
+step	deleteFile	file	/RomFSExplorer.zip

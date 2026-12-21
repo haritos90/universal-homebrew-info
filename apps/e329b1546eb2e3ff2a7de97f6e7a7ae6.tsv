@@ -1,0 +1,8 @@
+notes	添加附加按钮\n不发送keycode为0的命令\n> [!WARNING]\n> EXE文件可能被防病毒软件误报，请参考下列在线检测结果自行判断是否使用此程序；或者下载源代码自行编译。\n\n> [!TIP]\n> 若使用Windows10的“移动热点”功能连接，需要在【Windows安全中心】—【允许应用通过Windows防火墙】中将`vconvwin(64).exe`的“专用”和“公用”两项全部勾选，否则数据可能会被防火墙拦截导致程序收不到。\n\n|文件|VirusTotal|VirScan|腾讯BinaryAI|\n|-|-|-|-|\n|vconvwin.exe|[点此查看][0]|[点此查看][1]|[点此查看][2]|\n|vconvwin64.exe|[点此查看][3]|[点此查看][4]|[点此查看][5]|\n## SHA256校验码\n* vconv.cia: `69BFAA5191BF974A159099850651197`\n* vconv3ds.3dsx: `9A569690BE1572388F22DE8A4C54288`\n* vconvwin.exe: `30D8964865D2C9EB6E96B0D00629B98`\n* vconvwin64.exe: `D844A8C0F9844D52F6BABC27AA24931`\n\n[0]: https://www.virustotal.com/gui/file/30d8964a8a6f0f3ed2ca3d3e864865c085f67ff8865d2c9eb6e96b0d00629b98\n[1]: https://www.virscan.org/report/30d8964a8a6f0f3ed2ca3d3e864865c085f67ff8865d2c9eb6e96b0d00629b98\n[2]: https://www.binaryai.cn/analysis/30d8964a8a6f0f3ed2ca3d3e864865c085f67ff8865d2c9eb6e96b0d00629b98\n[3]: https://www.virustotal.com/gui/file/d844a8c6092b7c30f7af36c0e77490b390e6e70e0f9844d52f6babc27aa24931\n[4]: https://www.virscan.org/report/d844a8c6092b7c30f7af36c0e77490b390e6e70e0f9844d52f6babc27aa24931\n[5]: https://www.binaryai.cn/analysis/d844a8c6092b7c30f7af36c0e77490b390e6e70e0f9844d52f6babc27aa24931
+shot	https://db.universal-team.net/assets/images/screenshots/vconv/preview.png	Preview
+script	vconv.cia	size	1 MiB
+step	downloadFile	file	https://github.com/lxfly2000/VConV/releases/download/Build-10/vconv.cia	output	/vconv.cia
+step	installCia	file	/vconv.cia
+step	deleteFile	file	/vconv.cia
+script	vconv3ds.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/lxfly2000/VConV/releases/download/Build-10/vconv3ds.3dsx	output	%3DSX%/vconv3ds.3dsx

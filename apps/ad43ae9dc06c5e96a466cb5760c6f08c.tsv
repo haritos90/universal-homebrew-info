@@ -1,0 +1,13 @@
+before	Note: You will need the game data files from\nan actual copy of 3D pinball or "Full Tilt!".
+notes	## What's Changed\n* Replace PC Related text by @korbosoft in https://github.com/MaikelChan/SpaceCadetPinball/pull/12\n* Add banner Sound Effect for the 3DS home menu by @korbosoft in https://github.com/MaikelChan/SpaceCadetPinball/pull/17\n\n**Full Changelog**: https://github.com/MaikelChan/SpaceCadetPinball/compare/v0.5-3ds...v0.6-3ds
+shot	https://db.universal-team.net/assets/images/screenshots/3d-pinball---space-cadet/awaiting-deployment.png	Awaiting deployment
+script	SpaceCadetPinball.3dsx	size	412 KiB
+step	downloadFile	file	https://github.com/MaikelChan/SpaceCadetPinball/releases/download/v0.6-3ds/SpaceCadetPinball-3DS-v0.6.7z	output	/SpaceCadetPinball-3DS-v0.6.7z
+step	extractFile	file	/SpaceCadetPinball-3DS-v0.6.7z	input	^SpaceCadetPinball.3dsx	output	%3DSX%/SpaceCadetPinball.3dsx
+step	deleteFile	file	/SpaceCadetPinball-3DS-v0.6.7z
+script	SpaceCadetPinball.cia	size	412 KiB
+step	downloadFile	file	https://github.com/MaikelChan/SpaceCadetPinball/releases/download/v0.6-3ds/SpaceCadetPinball-3DS-v0.6.7z	output	/SpaceCadetPinball-3DS-v0.6.7z
+step	extractFile	file	/SpaceCadetPinball-3DS-v0.6.7z	input	^SpaceCadetPinball.cia	output	/SpaceCadetPinball.cia
+step	installCia	file	/SpaceCadetPinball.cia
+step	deleteFile	file	/SpaceCadetPinball.cia
+step	deleteFile	file	/SpaceCadetPinball-3DS-v0.6.7z

@@ -1,0 +1,7 @@
+notes	## What’s new\n\n- Nine interface languages, including Arabic, with 537 translated messages and mixed-script font support.\n- Optional original ambient music, saved volume controls, mute, audio errors and retry.\n- Expanded StreetGuess: 113 curated panoramas across 33 countries.\n- Progressive panorama detail: loads visible high-resolution tiles as you zoom, using about 2 MiB for detail textures.\n\n## Installation\n\nInstall the CIA using FBI, or copy the 3DSX to:\nsdmc:/3ds/3ds_google_maps/3ds_google_maps.3dsx\n\nBack up application data before upgrading. Verify downloads against SHA256SUMS.\n\n## Testing\n\n35 host suite entries passed. CIA installation, all nine languages, volume controls and saved settings were checked in Azahar.\n\nPhysical-console audio and performance remain unverified. Live imagery availability varies. Tiled HD currently applies to the Google provider; Panoramax retains SD imagery. Friend codes require matching dataset versions.
+script	3ds_google_maps.3dsx	size	5 MiB
+step	downloadFile	file	https://github.com/Oldhimaster1/3ds-Google-Maps/releases/download/v2.3.1/3ds_google_maps.3dsx	output	%3DSX%/3ds_google_maps.3dsx
+script	3ds_google_maps.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Oldhimaster1/3ds-Google-Maps/releases/download/v2.3.1/3ds_google_maps.cia	output	/3ds_google_maps.cia
+step	installCia	file	/3ds_google_maps.cia
+step	deleteFile	file	/3ds_google_maps.cia

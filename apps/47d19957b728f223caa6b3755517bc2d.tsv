@@ -1,0 +1,7 @@
+wiki	https://github.com/oreo639/LimePlayer3DS/wiki
+notes	LimePlayer3DS is a gui music player for the 3DS with MIDI and Internet Radio support.\n\nDownload the 3dsx and as always read the [wiki][0] and the [readme][1] before getting started.\n\nThis is a minor release meant to improve some UI issues with the previous release. No major bugfixes or behind the scenes improvements.\n\nWhat is new:\nAdded touch screen buttons for switching between browser and controls.\nRemoved unused icons from quick menu.\nMade control window buttons clickable.\nFixed bug where playback would not quit after skipping last song in playlist.\n\nWhat needs to be worked on:\nThe ui, blech\nControls\nAnd ofc, bugs\n\n[0]: https://github.com/Oreo639/LimePlayer3DS/wiki\n[1]: https://github.com/Oreo639/LimePlayer3DS/blob/master/README.md
+shot	https://db.universal-team.net/assets/images/screenshots/limeplayer3ds/file-list.png	File list
+shot	https://db.universal-team.net/assets/images/screenshots/limeplayer3ds/playback-screen.png	Playback screen
+shot	https://db.universal-team.net/assets/images/screenshots/limeplayer3ds/quick-menu.png	Quick menu
+script	LimePlayer3DS.3dsx	size	1018 KiB
+step	downloadFile	file	https://github.com/oreo639/LimePlayer3DS/releases/download/v0.0.10/LimePlayer3DS.3dsx	output	%3DSX%/LimePlayer3DS.3dsx

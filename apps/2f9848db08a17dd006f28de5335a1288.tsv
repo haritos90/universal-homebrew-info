@@ -1,0 +1,12 @@
+notes	## What's New in v0.3.6\n\n### Linux Compatibility & Stability\n- **Better Linux distro support:** Fixed missing system tray dependencies in `.deb`, `.rpm`, and Arch packages, and verified installation across Debian 13 (Trixie), Ubuntu 24.04, Fedora, and Arch Linux.\n- **No more crashes without a system tray:** `sysmon-server` now runs cleanly in headless mode or desktop environments without a system tray (such as Q4OS / Trinity) instead of crashing on startup.\n- **Virtual controller without `sudo`:** Installing the `.deb` package now automatically configures `/dev/uinput` permissions.\n- **Improved Linux hardware sensors:** Added support for open-source NVIDIA (`nouveau`) GPU sensors and improved CPU package temperature detection.\n\n### Visual Refresh (3DS & Web)\n- **New SYSMON / KUMO theme:** Added the new SYSMON color theme to the 3DS app and redesigned the web dashboard & configuration interface to match.\n- **Updated 3DS branding:** Refreshed the 3DS app icon and banner.\n\n**Full Changelog**: https://github.com/Just-a-Spider/SysMon/compare/v0.3.5...v0.3.6
+shot	https://db.universal-team.net/assets/images/screenshots/sysmon/sysmon.png	Sysmon
+script	SHA256SUMS.txt	size	559 Bytes
+step	downloadFile	file	https://github.com/Just-a-Spider/SysMon/releases/download/v0.3.6/SHA256SUMS.txt	output	/SHA256SUMS.txt
+script	sysmon-3ds.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/Just-a-Spider/SysMon/releases/download/v0.3.6/sysmon-3ds.3dsx	output	%3DSX%/sysmon-3ds.3dsx
+script	sysmon-3ds.cia	size	4 MiB
+step	downloadFile	file	https://github.com/Just-a-Spider/SysMon/releases/download/v0.3.6/sysmon-3ds.cia	output	/sysmon-3ds.cia
+step	installCia	file	/sysmon-3ds.cia
+step	deleteFile	file	/sysmon-3ds.cia
+script	sysmon-server-0.3.6-1_amd64.deb	size	4 MiB
+step	downloadFile	file	https://github.com/Just-a-Spider/SysMon/releases/download/v0.3.6/sysmon-server-0.3.6-1_amd64.deb	output	/sysmon-server-0.3.6-1_amd64.deb

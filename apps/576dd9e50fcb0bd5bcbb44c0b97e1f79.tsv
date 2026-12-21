@@ -1,0 +1,12 @@
+notes	- Patched RenderD7 0.9.4 (fixes crash)\n- New Icon by @Zachary-Rude #3\n- Change Homebrew to "Licenced" 3ds logo by @Zachary-Rude #2 \n- New Score Path and Savetype\n- Disabled RenderD7 Splash by @Zachary-Rude #3
+shot	https://db.universal-team.net/assets/images/screenshots/flappy-bird/different-colors.png	Different colors
+shot	https://db.universal-team.net/assets/images/screenshots/flappy-bird/flying.png	Flying
+shot	https://db.universal-team.net/assets/images/screenshots/flappy-bird/game-over.png	Game over
+shot	https://db.universal-team.net/assets/images/screenshots/flappy-bird/title-screen.png	Title screen
+save	any	sdmc:/RenderD7/Apps/Flappy-Bird/	score.dat		best score	unknown	source
+script	Flappy-Bird.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/npid7/Flappy-Bird/releases/download/1.4.2/Flappy-Bird.3dsx	output	%3DSX%/Flappy-Bird.3dsx
+script	Flappy-Bird.cia	size	1 MiB
+step	downloadFile	file	https://github.com/npid7/Flappy-Bird/releases/download/1.4.2/Flappy-Bird.cia	output	/Flappy-Bird.cia
+step	installCia	file	/Flappy-Bird.cia
+step	deleteFile	file	/Flappy-Bird.cia

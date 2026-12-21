@@ -1,0 +1,13 @@
+wiki	https://github.com/nop90/OpenSyobon3DS/wiki
+notes	- Fixed blurred text caused by SFTDLib (used workaround found on Xerpi github)\n- Added sprites for ceiling spikes, previously drawn as white lines \n- Changed two level icons with better images\n- Added touch controls for level selection in menu and to retry level/quit level in game
+save	any	sdmc:/3ds/OpenSyobon3DS/	OpenSyobon3DS.sav		highest unlocked level	yes	source
+script	OpenSyobon3DS.3dsx	size	14 MiB
+step	downloadFile	file	https://github.com/nop90/OpenSyobon3DS/releases/download/v1.2/OpenSyobon3DS_v1.2.zip	output	/OpenSyobon3DS_v1.2.zip
+step	extractFile	file	/OpenSyobon3DS_v1.2.zip	input	^3ds/OpenSyobon3DS/OpenSyobon3DS.3dsx	output	%3DSX%/OpenSyobon3DS.3dsx
+step	deleteFile	file	/OpenSyobon3DS_v1.2.zip
+script	OpenSyobon3DS.cia	size	14 MiB
+step	downloadFile	file	https://github.com/nop90/OpenSyobon3DS/releases/download/v1.2/OpenSyobon3DS_v1.2.zip	output	/OpenSyobon3DS_v1.2.zip
+step	extractFile	file	/OpenSyobon3DS_v1.2.zip	input	^OpenSyobon3DS.cia	output	/OpenSyobon3DS.cia
+step	installCia	file	/OpenSyobon3DS.cia
+step	deleteFile	file	/OpenSyobon3DS.cia
+step	deleteFile	file	/OpenSyobon3DS_v1.2.zip

@@ -1,0 +1,11 @@
+notes	-  Fixed UNIQUE_ID
+script	3DSQuickReboot.3dsx	size	886 KiB
+step	downloadFile	file	https://github.com/Asellus/3DS_Quick_Reboot/releases/download/v1.0.1/3DSQuickReboot-v1.0.1.zip	output	/3DSQuickReboot-v1.0.1.zip
+step	extractFile	file	/3DSQuickReboot-v1.0.1.zip	input	^3ds/3DSQuickReboot/3DSQuickReboot.3dsx	output	%3DSX%/3DSQuickReboot.3dsx
+step	deleteFile	file	/3DSQuickReboot-v1.0.1.zip
+script	3DSQuickReboot.cia	size	886 KiB
+step	downloadFile	file	https://github.com/Asellus/3DS_Quick_Reboot/releases/download/v1.0.1/3DSQuickReboot-v1.0.1.zip	output	/3DSQuickReboot-v1.0.1.zip
+step	extractFile	file	/3DSQuickReboot-v1.0.1.zip	input	^3DSQuickReboot.cia	output	/3DSQuickReboot.cia
+step	installCia	file	/3DSQuickReboot.cia
+step	deleteFile	file	/3DSQuickReboot.cia
+step	deleteFile	file	/3DSQuickReboot-v1.0.1.zip

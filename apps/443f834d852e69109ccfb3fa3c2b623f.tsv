@@ -1,0 +1,7 @@
+notes	Mars3DS, a retro style shooter 3DS homebrew, written in C++.\n\nDownload\nShould work on both real hardware (old 3DS/2DS, and new 3DS/2DS) and 3DS emulators like Citra. Note: for real hardware, you do need a homebrewed system.\n\n3dsx:\n1. Download the .3dsx ROM file\n2. You can now run 3dsx file via the Homebrew Launcher.\n\ncia:\n1. Download the .cia ROM file here\nYou can install the .cia file via tools like FBI.\n\nControls\n(+) or CirclePad to move\n(A) to shoot\n(B) to jump\n\nNote:\nCollect the mushrooms!\n\nv1.0.0
+script	Mars3D.3dsx	size	696 KiB
+step	downloadFile	file	https://github.com/BotRandomness/Mars3DS/releases/download/v1.0.0/Mars3D.3dsx	output	%3DSX%/Mars3D.3dsx
+script	Mars3D.cia	size	1 MiB
+step	downloadFile	file	https://github.com/BotRandomness/Mars3DS/releases/download/v1.0.0/Mars3D.cia	output	/Mars3D.cia
+step	installCia	file	/Mars3D.cia
+step	deleteFile	file	/Mars3D.cia

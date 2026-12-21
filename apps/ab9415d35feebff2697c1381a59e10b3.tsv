@@ -1,0 +1,4 @@
+script	nds-hb-menu.cia	size	672 KiB
+step	downloadFile	file	https://github.com/zoogie/Stuff/releases/download/0.6.0/nds-hb-menu.cia	output	/nds-hb-menu.cia
+step	installCia	file	/nds-hb-menu.cia
+step	deleteFile	file	/nds-hb-menu.cia

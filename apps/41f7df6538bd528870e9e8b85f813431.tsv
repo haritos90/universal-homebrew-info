@@ -1,0 +1,9 @@
+notes	Fix START exit bug\n\nSFontT: ACG SharedFontTool v3.1\nSFontT80: ACG 大 SharedFontTool v3.1
+script	SFontT.cia	size	19 MiB
+step	downloadFile	file	https://github.com/dnasdw/SharedFontTool/releases/download/v3.1/SFontT.cia	output	/SFontT.cia
+step	installCia	file	/SFontT.cia
+step	deleteFile	file	/SFontT.cia
+script	SFontT80.cia	size	19 MiB
+step	downloadFile	file	https://github.com/dnasdw/SharedFontTool/releases/download/v3.1/SFontT80.cia	output	/SFontT80.cia
+step	installCia	file	/SFontT80.cia
+step	deleteFile	file	/SFontT80.cia

@@ -1,0 +1,8 @@
+before	Put your Pokémon Blue/Red save file at "SD:/3ds/bedit/SAVE.sav" (case-sensitive) before launching the app.
+notes	**Full Changelog**: https://github.com/AtexBg/bred-editor/compare/b0.3.0...b0.4.0\n\nThis Pokémon Blue/Red Editor have the following features : \n\n- Viewing Player data (player name, rival name, money, playerID, badges, playtime and save checksum)\n- Viewing all stats of the 6 Pokémons in your party/team with detailled info\n- Editing Bag/Inventory items quantities\n- **Modifing** Playtime, Player and Rival names, amount of Money, and choose which badges are obtained\n- Test the modified save with an **integrated emulator**\n- Fixed bugs from previous versions and improved UI\n\nAnd many features are planned to be added later, this is still only version beta 0.4.0.\n(see `https://github.com/AtexBg/bred-editor` for more details)\n\n@AtexBg, June 2026.
+script	bred-editor.3dsx	size	212 KiB
+step	downloadFile	file	https://github.com/AtexBg/bred-editor/releases/download/b0.4.0/bred-editor.3dsx	output	%3DSX%/bred-editor.3dsx
+script	bred-editor.cia	size	256 KiB
+step	downloadFile	file	https://github.com/AtexBg/bred-editor/releases/download/b0.4.0/bred-editor.cia	output	/bred-editor.cia
+step	installCia	file	/bred-editor.cia
+step	deleteFile	file	/bred-editor.cia

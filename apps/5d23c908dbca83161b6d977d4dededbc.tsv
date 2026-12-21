@@ -1,0 +1,50 @@
+wiki	https://github.com/Universal-Team/LeafEdit/wiki
+notes	# After like 75% of this year, another release is there.\n\n## What's new?\n- Added initial Wild World support.\n- Implemented an Update Center. That means, you can update to Release & Nightly within LeafEdit itself.\n- Removed the need of editing Settings.json for the Acres Editor.\n- Added Town Map Editor.\n- Added Pattern Editor.\n- For a list of editing features, look [here][0].\n\n## Changes\n- Changed mainpath to `sdmc:/3ds/LeafEdit/`, so move your stuff there before updating.\n- Changed LeafEdit completely.\n- Remove Town Manager. (Use Checkpoint for backup and restore instead.)\n- Rewrite the core.\n- UI style changes.\n- Switched selections to lists for now.\n- English only for now until the core is completely done.\n- Changed assets, so you need an Internet Connection on first startup on this version.\n\n## This is version 0.2.1, because it doesn't have much changes and for v0.3.0, it is not ready yet.\n\n# The wiki will get an update later for the latest changes. So: **read the wiki before starting with LEAFEDIT and make backups**!!!!!\n## We are not responsible for any mistakes you do, so use this at your own risk. You can find the link to the wiki [here][1].\n\n\n\n[0]: https://github.com/Universal-Team/LeafEdit/blob/master/editing-features.md\n[1]: https://github.com/Universal-Team/LeafEdit/wiki
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/acre-editor-nl.png	Acre editor nl
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/acreeditor-ww.png	Acreeditor ww
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/appearance-editor-nl.png	Appearance editor nl
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/appearance-editor-ww.png	Appearance editor ww
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/badge-editor.png	Badge editor
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/credits.png	Credits
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/developed-screen.png	Developed screen
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/editor.png	Editor
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/item-editor-nl.png	Item editor nl
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/item-editor-ww.png	Item editor ww
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/item-list.png	Item list
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/map-editor-nl.png	Map editor nl
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/map-editor-ww.png	Map editor ww
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/palette-tool-nl.png	Palette tool nl
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/palette-tool-nl2.png	Palette tool nl2
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/palette-tool-ww.png	Palette tool ww
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/pattern-editor.png	Pattern editor
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/pattern-tool-menu.png	Pattern tool menu
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/pattern-viewer.png	Pattern viewer
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/player-editor-nl.png	Player editor nl
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/player-editor-nl2.png	Player editor nl2
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/player-editor-ww.png	Player editor ww
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/player-editor-ww2.png	Player editor ww2
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/player-selector.png	Player selector
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/pocket-editor-nl.png	Pocket editor nl
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/pocket-editor-ww.png	Pocket editor ww
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/save-select.png	Save select
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/script-main.png	Script main
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/settings.png	Settings
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/town-editor.png	Town editor
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/update-center.png	Update center
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/villager-editor.png	Villager editor
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/villager-item-editor.png	Villager item editor
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/villager-select.png	Villager select
+shot	https://db.universal-team.net/assets/images/screenshots/leafedit/villager-viewer.png	Villager viewer
+script	LeafEdit.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/Universal-Team/LeafEdit/releases/download/v0.2.1/LeafEdit.3dsx	output	%3DSX%/LeafEdit.3dsx
+script	LeafEdit.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Universal-Team/LeafEdit/releases/download/v0.2.1/LeafEdit.cia	output	/LeafEdit.cia
+step	installCia	file	/LeafEdit.cia
+step	deleteFile	file	/LeafEdit.cia
+script	[git] LeafEdit.3dsx	size	2 MiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/LeafEdit/releases/download/git/LeafEdit.3dsx	output	%3DSX%/LeafEdit.3dsx
+script	[git] LeafEdit.cia	size	2 MiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/LeafEdit/releases/download/git/LeafEdit.cia	output	/LeafEdit.cia
+step	installCia	file	/LeafEdit.cia
+step	deleteFile	file	/LeafEdit.cia

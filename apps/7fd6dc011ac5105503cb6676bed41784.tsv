@@ -1,0 +1,7 @@
+wiki	https://github.com/d0k3/GodMode9/wiki
+notes	_You didn’t expect another release this soon, did you?_ Well, these things happen — the previous release v2.2.2 broke translations.\n\nHere's what's fixed in v2.2.3:\n* [fixed] Translations work again (thanks @Epicpkmn11)\n\n**How to update GodMode9**  \nUpdating is simple: replace `GodMode9.firm` on your SD card with the file from the release ZIP. If you want scripts and translations as well, copy the entire `./gm9` folder from the archive to the same location on your SD card. If you skip that step, don’t complain about translations not working.\n\n**Special thanks**  \nI’ll keep it short: special thanks to @MisterSheeple and the fine folks over at the GodMode9 Discord for the quick report, to @Epicpkmn11 for the fast fix, and to everyone who has supported the project over the years.
+script	GodMode9.firm	size	3 MiB
+step	downloadFile	file	https://github.com/d0k3/GodMode9/releases/download/v2.2.3/GodMode9-v2.2.3-20260331144941.zip	output	/GodMode9-v2.2.3-20260331144941.zip
+step	extractFile	file	/GodMode9-v2.2.3-20260331144941.zip	input	^GodMode9.firm	output	%FIRM%/GodMode9.firm
+step	extractFile	file	/GodMode9-v2.2.3-20260331144941.zip	input	^gm9	output	/gm9
+step	deleteFile	file	/GodMode9-v2.2.3-20260331144941.zip

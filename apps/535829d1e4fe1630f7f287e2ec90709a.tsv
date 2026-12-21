@@ -1,0 +1,20 @@
+wiki	https://github.com/mtheall/ftpd/wiki
+notes	- Center 3DS window selector on top screen\n- Update to [Dear ImGui v1.91.5][0]\n- General system stability improvements to enhance the user’s experience\n\nRebuild nro for switch 21.0.0 update\n\n[0]: https://github.com/ocornut/imgui/releases/tag/v1.91.5
+shot	https://db.universal-team.net/assets/images/screenshots/ftpd/classic.png	Classic
+shot	https://db.universal-team.net/assets/images/screenshots/ftpd/hosting.png	Hosting
+shot	https://db.universal-team.net/assets/images/screenshots/ftpd/settings.png	Settings
+shot	https://db.universal-team.net/assets/images/screenshots/ftpd/transferring.png	Transferring
+script	ftpd-classic.3dsx	size	305 KiB
+step	downloadFile	file	https://github.com/mtheall/ftpd/releases/download/v3.2.1/ftpd-classic.3dsx	output	%3DSX%/ftpd-classic.3dsx
+script	ftpd-classic.cia	size	597 KiB
+step	downloadFile	file	https://github.com/mtheall/ftpd/releases/download/v3.2.1/ftpd-classic.cia	output	/ftpd-classic.cia
+step	installCia	file	/ftpd-classic.cia
+step	deleteFile	file	/ftpd-classic.cia
+script	ftpd.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/mtheall/ftpd/releases/download/v3.2.1/ftpd.3dsx	output	%3DSX%/ftpd.3dsx
+script	ftpd.cia	size	1 MiB
+step	downloadFile	file	https://github.com/mtheall/ftpd/releases/download/v3.2.1/ftpd.cia	output	/ftpd.cia
+step	installCia	file	/ftpd.cia
+step	deleteFile	file	/ftpd.cia
+script	ftpd.nds	size	421 KiB
+step	downloadFile	file	https://github.com/mtheall/ftpd/releases/download/v3.2.1/ftpd.nds	output	%NDS%/ftpd.nds

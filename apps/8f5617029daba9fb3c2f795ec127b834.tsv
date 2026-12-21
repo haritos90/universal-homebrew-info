@@ -1,0 +1,9 @@
+notes	First published build, \n\nSupports random title picking from all games/demos installed to the SD card, discards updates/dlcs from being launched directly.\nAlso has reroll support, if random isn't random enough for you.
+script	3ds-randomtitlepicker.3dsx	size	59 KiB
+step	downloadFile	file	https://github.com/einso/3ds-randomtitlepicker/releases/download/0.2/release.zip	output	/release.zip
+step	extractFile	file	/release.zip	input	^3ds/randomtitlepicker/3ds-randomtitlepicker.3dsx	output	%3DSX%/3ds-randomtitlepicker.3dsx
+step	deleteFile	file	/release.zip
+script	RandomTitlePicker.cia	size	1 MiB
+step	downloadFile	file	https://github.com/einso/3ds-randomtitlepicker/releases/download/0.2/RandomTitlePicker.cia	output	/RandomTitlePicker.cia
+step	installCia	file	/RandomTitlePicker.cia
+step	deleteFile	file	/RandomTitlePicker.cia

@@ -1,0 +1,3 @@
+notes	initial release
+script	talk with okelote!.3dsx	size	3 MiB
+step	downloadFile	file	https://codeberg.org/igor360/talk-with-okelote/releases/download/release/talk%20with%20okelote%21.3dsx	output	%3DSX%/talk with okelote!.3dsx

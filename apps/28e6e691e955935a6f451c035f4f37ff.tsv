@@ -1,0 +1,9 @@
+notes	DualPlex V1.1, built from commit d548f7a.\n\n- **DualPlex.cia**: install with [FBI][0] - either sideload the file directly, or open FBI's "Remote Install" QR scanner on your 3DS and scan the code below to fetch and install it directly, no PC transfer needed.\n- **DualPlex.3dsx**: copy to `/3ds/` on your SD card to run via the Homebrew Launcher.\n\n![DualPlex.cia remote-install QR code][1]\n\n\n[0]: https://github.com/Steveice10/FBI\n[1]: https://github.com/thoughts3rased/DualPlex/releases/download/V1.1/DualPlex-qr.png
+script	DualPlex-qr.png	size	662 Bytes
+step	downloadFile	file	https://github.com/thoughts3rased/DualPlex/releases/download/V1.1/DualPlex-qr.png	output	/DualPlex-qr.png
+script	DualPlex.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/thoughts3rased/DualPlex/releases/download/V1.1/DualPlex.3dsx	output	%3DSX%/DualPlex.3dsx
+script	DualPlex.cia	size	1 MiB
+step	downloadFile	file	https://github.com/thoughts3rased/DualPlex/releases/download/V1.1/DualPlex.cia	output	/DualPlex.cia
+step	installCia	file	/DualPlex.cia
+step	deleteFile	file	/DualPlex.cia

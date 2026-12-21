@@ -1,0 +1,13 @@
+notes	CIA release
+shot	https://db.universal-team.net/assets/images/screenshots/antibounce/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/antibounce/high-score.png	High score
+shot	https://db.universal-team.net/assets/images/screenshots/antibounce/title-screen.png	Title screen
+script	Antibounce.3dsx
+step	downloadFile	file	https://github.com/TurtleP/Antibounce/releases/download/v1.2/antibounce-3ds.zip	output	/antibounce-3ds.zip
+step	extractFile	file	/antibounce-3ds.zip	input		output	/3ds/Antibounce/
+step	move	new	%3DSX%/Antibounce.3dsx	old	/3ds/Antibounce/Antibounce.3dsx
+step	deleteFile	file	/antibounce-3ds.zip
+script	Antibounce.cia	size	2 MiB
+step	downloadFile	file	https://github.com/TurtleP/Antibounce/releases/download/1.2.1/Antibounce.cia	output	/Antibounce.cia
+step	installCia	file	/Antibounce.cia
+step	deleteFile	file	/Antibounce.cia

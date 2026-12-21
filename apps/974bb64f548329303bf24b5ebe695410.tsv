@@ -1,0 +1,10 @@
+notes	Attached are a CIA and 3DSX file depending on what you want to use.\n\n# QR Code\n![image][0]\n\n\n# Change Log\n\n## Bugs Fixed\n- Fixed an issue where the 3DS would lock up if you closed the game via the Home button\n\n[0]: https://user-images.githubusercontent.com/1209016/83885547-bd3f3c80-a703-11ea-8d7d-e2f769a6e872.png
+shot	https://db.universal-team.net/assets/images/screenshots/dungeons-of-daggorath-3ds/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/dungeons-of-daggorath-3ds/title-screen.png	Title screen
+save	any	sdmc:/3ds/3dsdod/saved/	game.dod|game?.dod		Dungeons of Daggorath saved games	yes	source
+script	3dsdod-1.1.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/pyroticinsanity/3dsdod/releases/download/1.1/3dsdod-1.1.3dsx	output	%3DSX%/3dsdod-1.1.3dsx
+script	3dsdod-1.1.cia	size	3 MiB
+step	downloadFile	file	https://github.com/pyroticinsanity/3dsdod/releases/download/1.1/3dsdod-1.1.cia	output	/3dsdod-1.1.cia
+step	installCia	file	/3dsdod-1.1.cia
+step	deleteFile	file	/3dsdod-1.1.cia

@@ -1,0 +1,7 @@
+notes	~~"This release doesn't have as much, quick and crappy interim release."~~\n\n"This update contrary to the previous statement, addeds quite a bit. I (erievs) was not aware that the changes were in the main repo already. If i would have known I'd named this Beta 35. **Big shoutout to 2ipper who added quite a lot to this release**.\n\n**TO PEOPLE WHO ARE UPDATING PLEASE SWITCH TO ANDROID VR IN THE ADVANCE TAB IN SETTINGS YOUR SETTINGS WON'T BE AUTO UPDATED, ANDROID VR WILL ONLY BE DEFAULT IF YOU DIDN'T HAVE ANY SAVE DATA**\n\n**### Changelog**\n**erievs & Smu1zel (helped me build the release) && 2ipper (a lot)**\n\n- Add the current version to the update header in settings updater.\n- Switched the default agent from Android to Android VR, so videos will play again, do note VR does NOT support YouTube kids content. A better solution is being worked on, this is a stopgap update really. \n- A lot more, I'll update as I learn more, oops.
+script	FourthTube.3dsx	size	6 MiB
+step	downloadFile	file	https://github.com/erievs/FourthTube/releases/download/b34.1/FourthTube.3dsx	output	%3DSX%/FourthTube.3dsx
+script	FourthTube.cia	size	4 MiB
+step	downloadFile	file	https://github.com/erievs/FourthTube/releases/download/b34.1/FourthTube.cia	output	/FourthTube.cia
+step	installCia	file	/FourthTube.cia
+step	deleteFile	file	/FourthTube.cia

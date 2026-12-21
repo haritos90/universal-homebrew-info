@@ -1,0 +1,13 @@
+notes	3DS Client:\n- Backlight disabled when not in use (less battery consumption),\n- New 3DS buttons and C Stick support,\n\nPC Server:\n- DLL errors fixed,\n- Updated vJoy to latest version (fixes Windows 10 compatibility),\n- Screenshot code scrapped\n- 2 separate JoySticks can be configured,\n- 8 additional JoyStick buttons supported,
+script	3DSController.3dsx	size	685 KiB
+step	downloadFile	file	https://github.com/CTurt/3DSController/releases/download/0.6/3DSController0.6.zip	output	/3DSController0.6.zip
+step	extractFile	file	/3DSController0.6.zip	input	^3DS/3DSController.3dsx	output	%3DSX%/3DSController.3dsx
+step	extractFile	file	/3DSController0.6.zip	input	^3DS/3DSController.ini	output	/3DS/3DSController.ini
+step	deleteFile	file	/3DSController0.6.zip
+script	3DSController.cia	size	685 KiB
+step	downloadFile	file	https://github.com/CTurt/3DSController/releases/download/0.6/3DSController0.6.zip	output	/3DSController0.6.zip
+step	extractFile	file	/3DSController0.6.zip	input	^3DS/3DSController.cia	output	/3DSController.cia
+step	installCia	file	/3DSController.cia
+step	deleteFile	file	/3DSController.cia
+step	extractFile	file	/3DSController0.6.zip	input	^3DS/3DSController.ini	output	/3DS/3DSController.ini
+step	deleteFile	file	/3DSController0.6.zip

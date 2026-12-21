@@ -1,0 +1,3 @@
+notes	- Fix some regressions.
+script	atari800.3dsx	size	917 KiB
+step	downloadFile	file	https://codeberg.org/asie/atari800-3ds/releases/download/port-3ds%2Fv0.4.1/atari800.3dsx	output	%3DSX%/atari800.3dsx

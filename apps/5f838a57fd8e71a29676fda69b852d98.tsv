@@ -1,0 +1,9 @@
+before	You must provide your own dump of the US version of the game at: sdmc:/3ds/Tooie3D/BanjoTooie.z64\n\nFor French, German or Spanish text, you must also provide your own dump of the European version at: sdmc:/3ds/Tooie3D/BanjoTooie-EU.z64
+notes	Built from 8c29617 (8c29617)\n\n### Nintendo 3DS\n\nScan with FBI (Remote Install > Scan QR Code) to install the CIA:\n\n![QR code for the 3DS CIA][0]\n\nFor the Homebrew Launcher: the zip, or Tooie3D.3dsx alone (in sdmc:/3ds/Tooie3D/ or sdmc:/3ds/). The README has the details.\n\n\n[0]: https://github.com/oneup03/Tooie3D/releases/download/rolling/Tooie3D-3ds-QR.png
+save	any	sdmc:/3ds/Tooie3D/saves/	BanjoTooie.bin	settings.ini|log.txt|screenshots/|BanjoTooie.z64	Banjo-Tooie game progress	yes	documentation
+script	Tooie3D-3ds.cia
+step	downloadRelease	file	Tooie3D-3ds.cia	output	/Tooie3D-3ds.cia	repo	oneup03/Tooie3D
+step	installCia	file	/Tooie3D-3ds.cia
+step	deleteFile	file	/Tooie3D-3ds.cia
+script	Tooie3D.3dsx
+step	downloadRelease	file	Tooie3D.3dsx	output	/3ds/Tooie3D/Tooie3D.3dsx	repo	oneup03/Tooie3D

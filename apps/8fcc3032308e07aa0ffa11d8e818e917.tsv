@@ -1,0 +1,7 @@
+notes	* Battery level/temp/voltage graph has been added to battery mark and battery mark ranking(*0)\n* Test result (graph) will be saved to sdmc:/Battery_mark/result/{date}.jpg\n* Many adjustment have been made\n*0 The graph in battery mark ranking is only avaiable on results that are app ver >= 2.1.0\n\n### [Discord channel][0]\n\nQR code for .cia\n![image][1]\n\nThis is free software, but I accept donation.\n* BTC : bc1qm7pykag7jv4cgaujz5sm39ewf46teg6xzce5pc\n* LTC : MFfS2BG7hq7dXarq2KYiufDddRcCwdCbUd\n\n\n[0]: https://discord.gg/66qCrQNqrw\n[1]: https://user-images.githubusercontent.com/45873899/161756023-9d3528b1-c458-4b2c-8dd4-8265beb871b0.png
+script	Battery_mark_for_3DS.3dsx	size	7 MiB
+step	downloadFile	file	https://github.com/Core-2-Extreme/Battery_mark_for_3DS/releases/download/v2.1.0/Battery_mark_for_3DS.3dsx	output	%3DSX%/Battery_mark_for_3DS.3dsx
+script	Battery_mark_for_3DS.cia	size	5 MiB
+step	downloadFile	file	https://github.com/Core-2-Extreme/Battery_mark_for_3DS/releases/download/v2.1.0/Battery_mark_for_3DS.cia	output	/Battery_mark_for_3DS.cia
+step	installCia	file	/Battery_mark_for_3DS.cia
+step	deleteFile	file	/Battery_mark_for_3DS.cia

@@ -1,0 +1,2 @@
+script	3d-platformer.3dsx	size	499 KiB
+step	downloadFile	file	https://github.com/Tikman420/3d-platformer/releases/download/1.0/3d-platformer.3dsx	output	%3DSX%/3d-platformer.3dsx

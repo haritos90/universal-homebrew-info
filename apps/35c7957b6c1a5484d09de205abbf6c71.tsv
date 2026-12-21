@@ -1,0 +1,8 @@
+before	Caution: This app conflicts with "Devils and Realist: Treasure of the Substitute King", installing will overwrite the other.\n\n注意: このアプリは ｢魔界王子 devils and realist 代理王の秘宝｣ と競合しています｡ インストールすると､ もう一方のアプリが上書きされます。
+notes	![qr][0]\n\n[0]: https://user-images.githubusercontent.com/2897351/32695318-f180ce1e-c71d-11e7-96c2-17704b192dfc.png
+script	FastPlayCoin.3dsx	size	202 KiB
+step	downloadFile	file	https://github.com/CorySanin/FastPlayCoin/releases/download/v1.0/FastPlayCoin.3dsx	output	%3DSX%/FastPlayCoin.3dsx
+script	FastPlayCoin.cia	size	210 KiB
+step	downloadFile	file	https://github.com/CorySanin/FastPlayCoin/releases/download/v1.0/FastPlayCoin.cia	output	/FastPlayCoin.cia
+step	installCia	file	/FastPlayCoin.cia
+step	deleteFile	file	/FastPlayCoin.cia

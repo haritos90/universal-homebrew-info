@@ -1,0 +1,15 @@
+notes	**Important: All existing users must update to this version to continue using our services**\n\n## What's Changed\n* Add support for Azahar HTTP HLE URL replacements by @PabloMK7 in https://github.com/PretendoNetwork/nimbus/pull/88\n  * Allows using Pretendo Network under the HLE implementation of HTTP in Azahar 2126\n* feat(app): add account repair for uidhmac by @DaniElectra in https://github.com/PretendoNetwork/nimbus/pull/91\n  * This allows the console to get the proper uidhmac that it needs to log in\n\n## New Contributors\n* @PabloMK7 made their first contribution in https://github.com/PretendoNetwork/nimbus/pull/88\n\n**Full Changelog**: https://github.com/PretendoNetwork/nimbus/compare/v2.1.1...v2.2.0
+shot	https://db.universal-team.net/assets/images/screenshots/nimbus/nintendo.png	Nintendo
+shot	https://db.universal-team.net/assets/images/screenshots/nimbus/pretendo.png	Pretendo
+script	nimbus.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/PretendoNetwork/nimbus/releases/download/v2.2.0/3dsx.2.2.0.zip	output	/3dsx.2.2.0.zip
+step	extractFile	file	/3dsx.2.2.0.zip	input	^3ds/nimbus.3dsx	output	%3DSX%/nimbus.3dsx
+step	extractFile	file	/3dsx.2.2.0.zip	input	^3ds	output	/3ds
+step	deleteFile	file	/3dsx.2.2.0.zip
+script	nimbus.cia	size	1 MiB
+step	downloadFile	file	https://github.com/PretendoNetwork/nimbus/releases/download/v2.2.0/cia.2.2.0.zip	output	/cia.2.2.0.zip
+step	extractFile	file	/cia.2.2.0.zip	input	^cias/nimbus.cia	output	/nimbus.cia
+step	installCia	file	/nimbus.cia
+step	deleteFile	file	/nimbus.cia
+step	extractFile	file	/cia.2.2.0.zip	input	^3ds	output	/3ds
+step	deleteFile	file	/cia.2.2.0.zip

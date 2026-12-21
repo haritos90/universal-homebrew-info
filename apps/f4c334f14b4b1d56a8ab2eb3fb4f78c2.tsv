@@ -1,0 +1,9 @@
+before	You will need to provide your own copy of Touhou 6 (v1.02h) and place it in sd:/th06/ (See github for more detailed instructions)
+notes	# 1.3 Release \n\n# Improvements\n- Pressing select will now rotate through three display modes\n  1. Normal: 240x400 no Antialiasing (Lowest quality, highest performance)\n  2. Wide: 240x800 no Antialising (Medium quality, medium performance)\n  3. WideAA: 240x800 with Antialising (Best quality, worst performance)\n\n*old2ds (the slab) devices will only use the Normal display mode as the screen does not support 800px mode*\n\n### FBI Install QR code\n![FBI install QR code][0]\n*No assets are distributed in this binary, you must follow the instructions in the README to install the game*\n\n[0]: assets/v1.3.0.png
+save	any	sdmc:/th06/	score.dat|replay/th6_*.rpy	*.cfg|th06.log	high scores, replays	no	source
+script	th06-3ds-native.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/Faveing2/th06-3ds-native/releases/download/v1.3.0/th06-3ds-native.3dsx	output	%3DSX%/th06-3ds-native.3dsx
+script	th06-3ds-native.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Faveing2/th06-3ds-native/releases/download/v1.3.0/th06-3ds-native.cia	output	/th06-3ds-native.cia
+step	installCia	file	/th06-3ds-native.cia
+step	deleteFile	file	/th06-3ds-native.cia

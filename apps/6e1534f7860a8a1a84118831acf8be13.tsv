@@ -1,0 +1,16 @@
+before	You will need to copy the "valve" directory from\nyour Half-Life installation to "sdmc:/xash3d/".\n\nIf present, delete "config.cfg", "video.cfg",\nand "opengl.cfg" from the value directory.
+notes	# Installation (Full Game):\n1. Copy the "valve" directory from your Half-Life installation to "sdmc:/xash3d/" on your 3DS.\n2. Download the extras.pak file and place it inside "sdmc:/xash3d/valve".\n3. Delete the [ config.cfg, video.cfg, opengl.cfg ] files if present inside the valve folder\n# Installation (Demo):\n1. Extract uplink_data.zip to the root of your SD card.\n\n### Changelog:\n* Fixed dynamic lights (flashlight works now)\n* Enabled support for higher resolution textures for the O3DS (image is now less blurry)
+script	Xash3DS.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/masterfeizz/Xash3DS/releases/download/v0.2/Xash3DS.3dsx	output	%3DSX%/Xash3DS.3dsx
+script	Xash3DS.cia	size	1 MiB
+step	downloadFile	file	https://github.com/masterfeizz/Xash3DS/releases/download/v0.2/Xash3DS.cia	output	/Xash3DS.cia
+step	installCia	file	/Xash3DS.cia
+step	deleteFile	file	/Xash3DS.cia
+script	[demo] uplink_data.zip
+step	downloadRelease	file	uplink_data.zip	output	/uplink_data.zip	repo	masterfeizz/Xash3DS
+step	extractFile	file	/uplink_data.zip	input		output	/
+step	deleteFile	file	/uplink_data.zip
+script	[full game] extras.pak
+step	downloadRelease	file	extras.pak	output	/xash3d/extras.pak	repo	masterfeizz/Xash3DS
+script	extras.pak	size	3 MiB
+step	downloadFile	file	https://github.com/masterfeizz/Xash3DS/releases/download/v0.2/extras.pak	output	/extras.pak

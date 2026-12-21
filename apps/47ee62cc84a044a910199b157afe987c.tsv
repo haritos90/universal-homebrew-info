@@ -1,0 +1,9 @@
+notes	If everything's working then this will be my last release for now.\n\nWhat's new:\n- Major UI changes.\n- Uses the 3DS's software keyboard.\n- Support for viewing a notification's image.\n- Preview support for TXT and JPG files.\n- Installed title list will now display all title's names alongside their title ID.\n\nWhat's fixed:\n- Deleting a notification will no longer mess with other notifications.\n- Max image filesize is now 50kb instead of 128kb.\n\nWhat's next:\nThere are some leftovers of unimplemented stuff in this release: Nintendo 3DS Camera support, notification editing, multi-selection, and other stuff.\nThese were canceled and will be implemented into a future release, which will have a GUI.\nHowever, it'll take some time as I don't plan on working on this anytime soon.
+script	NotifyMii.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Ryuzaki-MrL/NotifyMii/releases/download/1.2/NotifyMii.zip	output	/NotifyMii.zip
+step	extractFile	file	/NotifyMii.zip	input	^3ds/NotifyMii/NotifyMii.3dsx	output	%3DSX%/NotifyMii.3dsx
+step	deleteFile	file	/NotifyMii.zip
+script	NotifyMii.cia	size	480 KiB
+step	downloadFile	file	https://github.com/Ryuzaki-MrL/NotifyMii/releases/download/1.2/NotifyMii.cia	output	/NotifyMii.cia
+step	installCia	file	/NotifyMii.cia
+step	deleteFile	file	/NotifyMii.cia

@@ -1,0 +1,5 @@
+notes	Click `Homebrew_Launcher.cia` to download the CIA.
+script	Homebrew_Launcher.cia	size	368 KiB
+step	downloadFile	file	https://github.com/PabloMK7/homebrew_launcher_dummy/releases/download/v1.0/Homebrew_Launcher.cia	output	/Homebrew_Launcher.cia
+step	installCia	file	/Homebrew_Launcher.cia
+step	deleteFile	file	/Homebrew_Launcher.cia

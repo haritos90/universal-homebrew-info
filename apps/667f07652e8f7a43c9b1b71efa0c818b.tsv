@@ -1,0 +1,8 @@
+wiki	https://gbatemp.net/threads/ctgp-7-mod-manager-a-mod-manager-for-ctgp-7-on-3ds.683712/
+notes	### **Thank you all for 11K downloads! Sorry for the wait, there were just some bugs that I needed help from @Misakii-P with getting them fixed. I also needed help from @Epic0522 to fix the 3D banner, thank you all! Probably won't get a new update out for a while but next on the roadmap is custom track support!**\n\n## Additions:\n- Added CIA version\n- The mod list updates on the fly so you can update and install mods while you wait! (You can also manually update the mods list by pushing "SELECT")\n\n## Fixes:\n- Refactored the code (Faster loading times and a better experience!)\n- Fixed 3D banner (Needed for CIA build)\n- Fixed ≈400 mods not showing up\n- Squashed some bugs!  :D (It's okay, he's not dead he just migrated to another program)\n\n## Contributors\n- @Epic0522 made their first contribution in https://github.com/Team-BrewSearch/CTGP-7-Mod-Manager/pull/6\n- @Misakii-P co-commited with @NitroShellMKDS in aa33d57\n\n**Full Changelog**: https://github.com/Team-BrewSearch/CTGP-7-Mod-Manager/compare/pre1...v1.0.0
+script	CTGP-7-Mod-Manager.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/Team-BrewSearch/CTGP-7-Mod-Manager/releases/download/v1.0.0/CTGP-7-Mod-Manager.3dsx	output	%3DSX%/CTGP-7-Mod-Manager.3dsx
+script	CTGP-7-Mod-Manager.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Team-BrewSearch/CTGP-7-Mod-Manager/releases/download/v1.0.0/CTGP-7-Mod-Manager.cia	output	/CTGP-7-Mod-Manager.cia
+step	installCia	file	/CTGP-7-Mod-Manager.cia
+step	deleteFile	file	/CTGP-7-Mod-Manager.cia

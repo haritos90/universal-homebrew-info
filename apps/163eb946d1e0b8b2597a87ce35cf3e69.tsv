@@ -1,0 +1,4 @@
+before	This will replace the boot.3dsx in the root of\nyour SD card, replacing the Homebrew\nLauncher with the Pirate Launcher.
+notes	**Full Changelog**: https://github.com/cooolgamer/the-pirate-launcher/compare/v2.4.3...v2.4.3-c
+script	boot.3dsx
+step	downloadRelease	file	boot.3dsx	includePrereleases	false	output	/boot.3dsx	repo	Alexyo21/the-pirate-launcher

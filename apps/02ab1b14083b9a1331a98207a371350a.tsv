@@ -1,0 +1,12 @@
+wiki	https://github.com/skyfloogle/red-viper/wiki
+notes	This release fixes a graphical issue with Virtual Bowling (#111), introduced in v1.3.3.
+shot	https://db.universal-team.net/assets/images/screenshots/red-viper/jack-bros.png	Jack bros
+shot	https://db.universal-team.net/assets/images/screenshots/red-viper/mario-tenis.png	Mario tenis
+shot	https://db.universal-team.net/assets/images/screenshots/red-viper/red-alarm.png	Red alarm
+shot	https://db.universal-team.net/assets/images/screenshots/red-viper/warioland.png	Warioland
+script	red-viper.3dsx	size	665 KiB
+step	downloadFile	file	https://github.com/skyfloogle/red-viper/releases/download/v1.3.4/red-viper.3dsx	output	%3DSX%/red-viper.3dsx
+script	red-viper.cia	size	684 KiB
+step	downloadFile	file	https://github.com/skyfloogle/red-viper/releases/download/v1.3.4/red-viper.cia	output	/red-viper.cia
+step	installCia	file	/red-viper.cia
+step	deleteFile	file	/red-viper.cia

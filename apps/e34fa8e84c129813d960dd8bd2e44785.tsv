@@ -1,0 +1,6 @@
+notes	# Update!\n\nAfter a long time (sorry) here a new update!!\n\n## The update has those features:\n> - EUR support!\n> - CTRPF Version updated so plugin can be used on newest Luma\n> - Player Randomizer\n> - Instant Item Dropper\n\n## How to use:\n1. Unzip `Vapecord-ACHHD.zip` and put everything of it in the root of your SD-Card\n2. Then open the Rosalina Menu and enable the Plugin Loader\n3. Then just start your game!\n\n### If you encounter any bugs feel free to report them in the [Issues Section][0] or on the official [Vapecord Discord Server][1].\n\n[0]: https://github.com/RedShyGuy/Vapecord-ACHHD-Plugin/issues\n[1]: https://discord.gg/QwqdBpKWf3
+script	Plugin (All Regions)
+step	downloadRelease	file	Vapecord-ACHHD.zip	output	/Vapecord.zip	repo	RedShyGuy/Vapecord-ACHHD-Plugin
+step	extractFile	file	/Vapecord.zip	input	^luma/plugins	output	/luma/plugins
+step	extractFile	file	/Vapecord.zip	input	^VapecordACHHD	output	/VapecordACHHD
+step	deleteFile	file	/Vapecord.zip

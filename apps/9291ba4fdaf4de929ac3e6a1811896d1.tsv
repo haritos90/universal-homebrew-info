@@ -1,0 +1,10 @@
+notes	- Block NAND access if developer options is disabled.\n- Fix selector going out of bounds when right/left (page up/page down) key is used.\n- CIA builds are now available. The updater will also download/install updates based on the version you are updating from.\n- Fix selector going out of bounds when returning from a folder with a long list of files.\n- Fix width/height display in image properties.\n- Account for images that fit both screens in image viewer and implement zoom/navigation functionalities when viewing images.\n- Archive extraction is back and currently supports .7z, .rar and .zip.\n- Fix alphabetical sorting for filenames with different case letters.\n- Allow user to cancel a file copy or archive extraction by the use of the "B" button.\n- Improvised on bottom screen status bar icons.\n- Updater will now display the download progress.\n- GUI will now trim the string appropriately if length of a file name/current directory goes beyond the screen.\n- Touch controls are back for both file options and settings.\n- Fixed issues copying certain files/folders due to the file names not being cleared and improper casting in progress bar.\n\nIf you'd like to support this project, then feel free to [buy me a cup of :coffee:][0].\n\n[0]: https://www.paypal.me/Joel16IA
+shot	https://db.universal-team.net/assets/images/screenshots/3dshell/settings.png	Settings
+script	3DShell.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/joel16/3DShell/releases/download/v5.1.0/3DShell.3dsx	output	%3DSX%/3DShell.3dsx
+script	3DShell.cia	size	1 MiB
+step	downloadFile	file	https://github.com/joel16/3DShell/releases/download/v5.1.0/3DShell.cia	output	/3DShell.cia
+step	installCia	file	/3DShell.cia
+step	deleteFile	file	/3DShell.cia
+script	[prerelease] 3DShell.3dsx	size	40 MiB	type	prerelease
+step	downloadFile	file	https://github.com/joel16/3DShell/releases/download/next-v1.00/3DShell.3dsx	output	%3DSX%/3DShell.3dsx

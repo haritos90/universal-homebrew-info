@@ -1,0 +1,9 @@
+notes	The only thing changed in this build are the buildtools.\n\nThis causes the boot screen to go to the generic homebrew one instead of the animated 3DS one.\n\n![tikShop QR Code][0]\n\n\n[0]: http://chart.apis.google.com/chart?cht=qr&chs=200x200&chl=https%3A//github.com/DanTheMan827/tikSweep/releases/download/v1.1.2/tikSweep.cia&chld=L|0
+script	tikSweep.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/DanTheMan827/tikSweep/releases/download/v1.1.2/tikSweep.zip	output	/tikSweep.zip
+step	extractFile	file	/tikSweep.zip	input	^3ds-arm/3ds/tikSweep/tikSweep.3dsx	output	%3DSX%/tikSweep.3dsx
+step	deleteFile	file	/tikSweep.zip
+script	tikSweep.cia	size	568 KiB
+step	downloadFile	file	https://github.com/DanTheMan827/tikSweep/releases/download/v1.1.2/tikSweep.cia	output	/tikSweep.cia
+step	installCia	file	/tikSweep.cia
+step	deleteFile	file	/tikSweep.cia

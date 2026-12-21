@@ -1,0 +1,8 @@
+before	Please visit https://www.citrahold.com/ to get set-up
+notes	<h1>PLEASE READ -> SET YOUR TIME ZONE CORRECTLY IN ROSALINA MENU IF THE SERVER WILL NOT CONNECT! THANK YOU</h1>\n\nIf you had a lot of games in your Citrahold directory, the menu would be really long and hard to scroll. I've changed the way it's displayed so that it's a little nicer to use.\n\nIt also now reattempts to connect to the server if it immediately fails. Connection failure is common if you boot Citrahold 3DS immediately after starting up the 3DS. Reconnecting usually fixes it.\n\nSET YOUR TIME ZONE CORRECTLY IN ROSALINA MENU IF THE SERVER WILL NOT CONNECT! THANK YOU\n\nYou can scan this QR Code in FBI to install it.\n![Citrahold CIA QR Code][0]\n\n[0]: https://www.citrahold.com/imagery/qr.png?new
+script	Citrahold-3DS.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/regimensocial/Citrahold-3DS/releases/download/v1.1.2/Citrahold-3DS.3dsx	output	%3DSX%/Citrahold-3DS.3dsx
+script	Citrahold-3DS.cia	size	1 MiB
+step	downloadFile	file	https://github.com/regimensocial/Citrahold-3DS/releases/download/v1.1.2/Citrahold-3DS.cia	output	/Citrahold-3DS.cia
+step	installCia	file	/Citrahold-3DS.cia
+step	deleteFile	file	/Citrahold-3DS.cia

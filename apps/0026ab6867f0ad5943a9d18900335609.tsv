@@ -1,0 +1,7 @@
+notes	- Updated to be able to compile on latest DevKitPro as of Jan 2026.\n- Changed the displayed name of backups to be the profile/filename rather than the SSID.\n- Added confirmation dialogs to save/delete/overwrite. \n- Added DNS to the output\n- Added hint text for START/SELECT to show how to use/exit the app.\n- Disabled usage of the home button to prevent confusing restarts when the app is closed. \n\nQR code to the cia:\n<img width="300" height="300" alt="frame" src="https://github.com/user-attachments/assets/c1bb7050-faba-4eb5-ba65-7d6cdf45d52f" />\n\n**Full Changelog**: https://github.com/Zakary2841/WifiManager/commits/v1.2
+script	WifiManager.3dsx	size	679 KiB
+step	downloadFile	file	https://github.com/Zakary2841/WifiManager/releases/download/v1.2/WifiManager.3dsx	output	%3DSX%/WifiManager.3dsx
+script	WifiManager.cia	size	804 KiB
+step	downloadFile	file	https://github.com/Zakary2841/WifiManager/releases/download/v1.2/WifiManager.cia	output	/WifiManager.cia
+step	installCia	file	/WifiManager.cia
+step	deleteFile	file	/WifiManager.cia

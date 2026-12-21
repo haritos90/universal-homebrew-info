@@ -1,0 +1,7 @@
+notes	Fixed a couple 1.2 bugs, upped version to force users to update and minimizing client crashing.\n\nChanged keyboard to process key on touch (instead of release) for more reliable response. And also added key repeating when holding a key.
+script	DrawAttack.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/Cruel/DrawAttack/releases/download/1.3/DrawAttack.3dsx	output	%3DSX%/DrawAttack.3dsx
+script	DrawAttack.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Cruel/DrawAttack/releases/download/1.3/DrawAttack.cia	output	/DrawAttack.cia
+step	installCia	file	/DrawAttack.cia
+step	deleteFile	file	/DrawAttack.cia

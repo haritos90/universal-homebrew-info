@@ -1,0 +1,9 @@
+notes	New:\nNow uses dsp over csnd, this grants all of the benefits of dsp, better streaming.  This does however require users to dump their dsp firmware (see [dsp dumper][0])\n\nFixed:\nVarious other fixes, such as the sound being garbled if you play multiple songs in a single session.\n\n\n[0]: https://github.com/Cruel/DspDump
+script	3ds-vgmstream.3dsx	size	448 KiB
+step	downloadFile	file	https://github.com/TricksterGuy/3ds-vgmstream/releases/download/v0.2.0/3ds-vgmstream.zip	output	/3ds-vgmstream.zip
+step	extractFile	file	/3ds-vgmstream.zip	input	^3ds/3ds-vgmstream/3ds-vgmstream.3dsx	output	%3DSX%/3ds-vgmstream.3dsx
+step	deleteFile	file	/3ds-vgmstream.zip
+script	3ds-vgmstream.cia	size	971 KiB
+step	downloadFile	file	https://github.com/TricksterGuy/3ds-vgmstream/releases/download/v0.2.0/3ds-vgmstream.cia	output	/3ds-vgmstream.cia
+step	installCia	file	/3ds-vgmstream.cia
+step	deleteFile	file	/3ds-vgmstream.cia

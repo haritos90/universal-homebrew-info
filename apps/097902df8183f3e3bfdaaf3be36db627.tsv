@@ -1,0 +1,12 @@
+notes	* Images now show for more than just the first page of the book.
+script	drider.3dsx
+step	downloadRelease	file	drider.zip	output	/drider.zip	repo	ingolemo/drider
+step	extractFile	file	/drider.zip	input	^3ds	output	/3ds
+step	move	new	%3DSX%/drider.3dsx	old	/3ds/drider/drider.3dsx
+step	deleteFile	file	/drider.zip
+script	drider.cia
+step	downloadRelease	file	drider.zip	output	/drider.zip	repo	ingolemo/drider
+step	extractFile	file	/drider.zip	input		output	/
+step	installCia	file	/drider.cia
+step	deleteFile	file	/drider.cia
+step	deleteFile	file	/drider.zip

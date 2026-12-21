@@ -1,0 +1,3 @@
+notes	# Supra Mayro Bross: Legend of the Lost Kingdom 3DS remake: v1.0.0\n\ninitial release wahoooo, haev fun, rember do NOT touch gumba....\n\nThis is the full game rewritten in C and ported to the 3DS. I took some liberties from the original by adding new music composed by me on level 2 and 3.\nRest is pretty 1:1, I think. Original game by reallyhandsomepeople !!
+script	mayro.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Misakii-P/supra-mayro-bross-3ds/releases/download/v1.0.0/mayro.3dsx	output	%3DSX%/mayro.3dsx

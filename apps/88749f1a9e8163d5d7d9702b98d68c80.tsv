@@ -1,0 +1,6 @@
+wiki	https://github.com/hax0kartik/wumiibo/wiki
+notes	This is the seventh public release of wumiibo.\nThe following QOL changes have been made:\n\n- Update Wumiibohelper and Wumiibo to support the recently released luma v13.0.\n- Fix amiibo entries for Hey Pikmin!\n\nTo install/update WumiiboHelper, you can scan the following QR code with FBI.\n\n![image][0]\n\n**A common usage/installation guide for wumiibo can be found [here][1].**\n\nFor any issues/questions or suggestions you can join [this][2] discord server or use the issues/discussion page.\n\n\n[0]: https://github.com/hax0kartik/wumiibo/assets/16360444/2f4b775e-75e0-4a44-8fa6-4efe461ace9b\n[1]: https://github.com/hax0kartik/wumiibo/wiki/Usage-guide-for-Wumiibo-and-WumiiboHelper\n[2]: https://discord.gg/hyuvmb9
+script	wumiibohelper.cia	size	27 MiB
+step	downloadFile	file	https://github.com/hax0kartik/wumiibo/releases/download/v4.2/wumiibohelper.cia	output	/wumiibohelper.cia
+step	installCia	file	/wumiibohelper.cia
+step	deleteFile	file	/wumiibohelper.cia

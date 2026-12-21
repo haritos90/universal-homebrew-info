@@ -1,0 +1,7 @@
+wiki	https://github.com/RedShyGuy/Vapecord-ACNL-Plugin/wiki
+notes	# Hotfix 3.4.1 out now!\n\n## This hotfix release fixes the following 2 issues:\n- New HUD notifications were only showing on the left eye while playing with 3D on\n- Chat Translator didn't show the translated messages of other players\n\nThanks for reporting these issues. Have fun playing!\n\n## Thank you all for using this plugin!\n\n## How to use:\nYou can find a guide about the installation [here][0].\nIf you encounter any bugs feel free to report them on the official [Vapecord Discord Server][1]. \n\n[0]: https://github.com/RedShyGuy/Vapecord-ACNL-Plugin/wiki/How-to-install\n[1]: https://discord.gg/QwqdBpKWf3
+script	Plugin (All Regions)
+step	downloadRelease	file	Vapecord.Public.zip	output	/Vapecord.zip	repo	RedShyGuy/Vapecord-ACNL-Plugin
+step	extractFile	file	/Vapecord.zip	input	^luma/plugins	output	/luma/plugins
+step	extractFile	file	/Vapecord.zip	input	^Vapecord	output	/Vapecord
+step	deleteFile	file	/Vapecord.zip

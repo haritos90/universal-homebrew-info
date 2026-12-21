@@ -1,0 +1,9 @@
+notes	elo naprawiłem logowanie i kupony.\njest 4 w nocy chce spać\n\n(wywalcie plik data.json z /3ds i zalogujcie sie na nowo)
+shot	https://db.universal-team.net/assets/images/screenshots/zappka3ds/screenshot.png	Screenshot
+shot	https://db.universal-team.net/assets/images/screenshots/zappka3ds/title-screen.png	Title screen
+script	Zappka3DS.3dsx	size	18 MiB
+step	downloadFile	file	https://github.com/TehFridge/Zappka3DS/releases/download/v2.0.41/Zappka3DS.3dsx	output	%3DSX%/Zappka3DS.3dsx
+script	Zappka3DS.cia	size	19 MiB
+step	downloadFile	file	https://github.com/TehFridge/Zappka3DS/releases/download/v2.0.41/Zappka3DS.cia	output	/Zappka3DS.cia
+step	installCia	file	/Zappka3DS.cia
+step	deleteFile	file	/Zappka3DS.cia

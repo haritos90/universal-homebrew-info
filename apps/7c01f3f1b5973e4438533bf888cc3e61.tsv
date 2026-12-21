@@ -1,0 +1,22 @@
+notes	Dies behebt ein paar Fehler und ein neuer Startbildschirm wurde hinzugefügt.\n\nEbenfalls werden nicht spielbare Karten nun ausgeblendet, somit ist es etwas einfacher, spielbare Karten zu finden.\n\nViel spaß mit dieser Version! ~SuperSaiyajinStackZ
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/credits-de.png	Credits de
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/credits-en.png	Credits en
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/game-screen-de.png	Game screen de
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/game-screen-en.png	Game screen en
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/instructions-de.png	Instructions de
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/instructions-en.png	Instructions en
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/language-overlay-de.png	Language overlay de
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/language-overlay-en.png	Language overlay en
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/rules-de.png	Rules de
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/rules-en.png	Rules en
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/splash-de.png	Splash de
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/splash-en.png	Splash en
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/sub-menu-de.png	Sub menu de
+shot	https://db.universal-team.net/assets/images/screenshots/3delf/sub-menu-en.png	Sub menu en
+save	any	sdmc:/3ds/3DElf/	GameData.dat	Config.json	the running match	yes	source
+script	3DElf.3dsx	size	489 KiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/3DElf/releases/download/v0.2.0/3DElf.3dsx	output	%3DSX%/3DElf.3dsx
+script	3DElf.cia	size	460 KiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/3DElf/releases/download/v0.2.0/3DElf.cia	output	/3DElf.cia
+step	installCia	file	/3DElf.cia
+step	deleteFile	file	/3DElf.cia

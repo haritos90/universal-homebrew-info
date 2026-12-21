@@ -1,0 +1,14 @@
+before	Note: You will need "Data.rsdk" from\nthe Steam, Android, or iOS version in\n"sdmc:/3ds/SonicCD" to play the game.
+notes	v1.2.1\n\nThis is a minor update to the previous release which addresses the following:\n\n- Fixes an issue where using the Data.rsdk of the PC version with hardware renderer enabled, then pausing and unpausing in any Tidal Tempest zone, would cause the entire screen to flash constantly.\n- The fix has the added benefit of making Tidal Tempest visible with the PC Data.rsdk and HW renderer, however there are some slight visual errors, such as a lack of water discoloration and waterfalls not animating, but will not affect progression. To fix these errors, use the mobile Data.rsdk which, as a reminder, will also make the special stage floors draw correctly.\n\nIf you're upgrading from an older version (pre-1.2.0), delete the existing settings.ini to ensure stability.\n\nRefer to the [README][0] for further instructions.\n\n### FBI QR code (for remote install)\n![qr-code][1]\n\n\n[0]: https://github.com/Voxel9/Sonic-CD-11-3DS-Redux#readme\n[1]: https://user-images.githubusercontent.com/16278868/216816089-7fa60ff0-3ea5-4dd2-b27b-2c2d5ea3fc4e.png
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-cd/gameplay-1.png	Gameplay 1
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-cd/gameplay-2.png	Gameplay 2
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-cd/gameplay-3.png	Gameplay 3
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-cd/gameplay-4.png	Gameplay 4
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-cd/title-screen.png	Title screen
+save	any	sdmc:/3ds/SonicCD/	SData.bin|SGame.bin	settings.ini|Data.rsdk|Data/	game progress (time attack, save slots)	no	source
+script	SonicCD.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Voxel9/Sonic-CD-11-3DS-Redux/releases/download/v1.2.1/SonicCD.3dsx	output	%3DSX%/SonicCD.3dsx
+script	SonicCD.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Voxel9/Sonic-CD-11-3DS-Redux/releases/download/v1.2.1/SonicCD.cia	output	/SonicCD.cia
+step	installCia	file	/SonicCD.cia
+step	deleteFile	file	/SonicCD.cia

@@ -1,0 +1,9 @@
+wiki	https://github.com/RSDuck/craftus_reloaded/wiki
+notes	Meanwhile here's a new release
+save	any	sdmc:/craftus/saves/	*/		worlds (blocks and player position)	yes	source
+script	craftus_reloaded.3dsx	size	387 KiB
+step	downloadFile	file	https://github.com/RSDuck/craftus_reloaded/releases/download/0.3/craftus_reloaded.3dsx	output	%3DSX%/craftus_reloaded.3dsx
+script	craftus_reloaded.cia	size	548 KiB
+step	downloadFile	file	https://github.com/RSDuck/craftus_reloaded/releases/download/0.3/craftus_reloaded.cia	output	/craftus_reloaded.cia
+step	installCia	file	/craftus_reloaded.cia
+step	deleteFile	file	/craftus_reloaded.cia

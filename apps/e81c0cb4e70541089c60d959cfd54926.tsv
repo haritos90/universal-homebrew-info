@@ -1,0 +1,7 @@
+notes	# 1.1.2\n### Features\n* Lines are no longer restricted to a max length of 60 characters. Increased to 1024 to match with notepad's line limit.\n\n### Bug fixes\n* Lines are no longer redrawn when pressing down at the end of file.\n* Fixed program crashing when adding lines around 26/27 to a new file.
+script	Notepad3DS.3dsx	size	572 KiB
+step	downloadFile	file	https://github.com/MaeveMcT/Notepad3DS/releases/download/1.1.2/Notepad3DS.3dsx	output	%3DSX%/Notepad3DS.3dsx
+script	Notepad3DS.cia	size	423 KiB
+step	downloadFile	file	https://github.com/MaeveMcT/Notepad3DS/releases/download/1.1.2/Notepad3DS.cia	output	/Notepad3DS.cia
+step	installCia	file	/Notepad3DS.cia
+step	deleteFile	file	/Notepad3DS.cia

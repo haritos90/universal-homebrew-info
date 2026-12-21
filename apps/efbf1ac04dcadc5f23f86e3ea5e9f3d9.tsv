@@ -1,0 +1,6 @@
+before	This is a beta version, so there may be bugs or issues. We try as much as possible to provide a variety of content in both English and French. (French content is predominant.) To contact us about adding more content, please visit https://www.ttdu08.online/contactus
+notes	New domains
+script	Patches	size	11 KiB
+step	downloadFile	file	https://github.com/GRP-ttdu08/nintendo-anime-channel-revival/releases/download/1.0.2/ttdu08AnimeChannel1.0.2.zip	output	/ttdu08AnimeChannel1.0.2.zip
+step	extractFile	file	/ttdu08AnimeChannel1.0.2.zip	input	^luma	output	/luma
+step	deleteFile	file	/ttdu08AnimeChannel1.0.2.zip

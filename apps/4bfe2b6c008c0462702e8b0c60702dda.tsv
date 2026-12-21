@@ -1,0 +1,8 @@
+notes	This is the inital release of Bugdom 3DS!\n\n## Installation\nSimply download the 3dsx file and place on your SD card in the `3ds` directory.\n\n### Note:\nDSP firmware must be present at `sdmc:/3ds/dspfirm.cdc`. This can be obtained with [Luma3DS][0]—simply select "Miscellaneous options..." in the Rosalina menu, then "Dump DSP firmware" from there. If running on an emulator, you can simply copy an empty file named `dspfirm.cdc` to a folder named `3ds` on your virtual SD card.\n\n## Known issues:\n* Long loading times\n* No proper lighting\n\n[0]: https://github.com/LumaTeam/Luma3DS
+shot	https://db.universal-team.net/assets/images/screenshots/bugdom/game-1.png	Game 1
+shot	https://db.universal-team.net/assets/images/screenshots/bugdom/game-2.png	Game 2
+shot	https://db.universal-team.net/assets/images/screenshots/bugdom/game-3.png	Game 3
+shot	https://db.universal-team.net/assets/images/screenshots/bugdom/game-4.png	Game 4
+save	3dsx	./Bugdom/	SaveA|SaveB|SaveC|HighScores	Prefs	game progress (3 slots) and high scores	yes	source
+script	Bugdom.3dsx	size	35 MiB
+step	downloadFile	file	https://github.com/carrotcreamsoup/Bugdom/releases/download/v1.0.0/Bugdom.3dsx	output	%3DSX%/Bugdom.3dsx

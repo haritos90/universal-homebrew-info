@@ -1,0 +1,14 @@
+notes	I came back to fix a bug, but also added some more things.\n\n### Changes\n- Added **Music Mode** setting. You can now play music in a fixed or shuffled order instead of looping a single song.\n\n### Bug Fixes\n- **Fixed mini grid breaking** after using the "reveal cell" cheat.\n\n### Technical Improvements\n- **Updated SDL2 libraries** on most systems.\n- Limited save file writing when rapidly changing music track with L/R.\n- [Gamecube, Wii] **Upgraded to libogc2**, which introduces a variety of improvements including **save/load support for FlippyDrive** (thanks @Extrems!).\n- [PSP] **Big performance boost** from upgrading PSPDEV, resulting in a steady 60 FPS.\n\nEnjoy!
+shot	https://db.universal-team.net/assets/images/screenshots/sudokul/gameplay-bottom.png	Gameplay bottom
+shot	https://db.universal-team.net/assets/images/screenshots/sudokul/gameplay-top.png	Gameplay top
+save	any	sdmc:/3ds/SuDokuL/	save.bin	settings.bin	puzzle progress and records	yes	source
+script	SuDokuL.3dsx
+step	downloadRelease	file	SuDokuL-v.*-3ds\\.zip	output	/SuDokuL.zip	repo	Mode8fx/SuDokuL
+step	extractFile	file	/SuDokuL.zip	input	^SuDokuL-3ds/3ds/SuDokuL/SuDokuL.3dsx	output	%3DSX%/SuDokuL.3dsx
+step	deleteFile	file	/SuDokuL.zip
+script	SuDokuL.cia
+step	downloadRelease	file	SuDokuL-v.*-3ds-cia\\.zip	output	/SuDokuL.zip	repo	Mode8fx/SuDokuL
+step	extractFile	file	/SuDokuL.zip	input	^SuDokuL-3ds-cia/cias/SuDokuL.cia	output	/SuDokuL.cia
+step	installCia	file	/SuDokuL.cia
+step	deleteFile	file	/SuDokuL.cia
+step	deleteFile	file	/SuDokuL.zip

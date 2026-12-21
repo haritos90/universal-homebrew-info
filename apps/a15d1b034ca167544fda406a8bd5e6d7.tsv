@@ -1,0 +1,7 @@
+before	This is a fork of Luma3DS. Using alternate forks of Luma3DS can cause system instability and other unexpected issues.\n\nIf you experience any issues please reinstall the normal "Luma3DS" before anything else.
+notes	# What's new?\n\n- Added support to load the new Sysplugins `.3nx` file format. This new system allows external code to attach directly onto Loader and Rosalina, extending the features of Nexus3DS.\n- Place any amount of `.3nx` files in `/luma/plugins/` to dynamically load these. '**Load external FIRMs and modules**' must be enabled for Sysplugins to take effect.<br>Check out the [3NX Documentation and Development Kit here][0]\n- `boot.firm` now comes with a pair file `boot.3nr`, this allows Sysplugins to repair themselves against the current Nexus3DS build.<br>**This `.3nr` file can be ignored if you do not intend to use Sysplugins.**\n\n### Place both `boot.firm` and `boot.3nr` on your SD root, or download from Universal Updater!\n\n[0]: https://github.com/Blurro/3NX-Plugin-DevKit
+shot	https://db.universal-team.net/assets/images/screenshots/nexus3ds/config-menu.png	Config menu
+shot	https://db.universal-team.net/assets/images/screenshots/nexus3ds/rosalina-menu.png	Rosalina menu
+script	[latest] boot.firm + boot.3nr	type	prerelease
+step	downloadRelease	file	boot.firm	includePrereleases	true	output	/boot.firm	repo	2b-zipper/Nexus3DS
+step	downloadRelease	file	boot.3nr	includePrereleases	true	output	/boot.3nr	repo	2b-zipper/Nexus3DS

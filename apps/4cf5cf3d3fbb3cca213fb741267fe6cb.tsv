@@ -1,0 +1,7 @@
+notes	Micro release 2.4.2. This release fixes the download of games in gamebase64 launcher. The old hoster was down and now, games are downloaded using a new hoster. To prevent future issues, the hosters can now be defined in gamebase64 database.\n\n**Installation:**\nInstall CIA with [FBI][0], run 3dsx from homebrew launcher (put 3dsx file in /3ds/vice3DS-C64 dir) or run 3ds from flash card.\n\n**Usage:**\nCheck here https://gbatemp.net/threads/release-vice3ds-c64-emulator.534830/\n\n**Changes to last release are:**\n- enhancement: use new hoster for games download in gamebase64 launcher\n\nHave fun!\n\nScan QR-code below with FBI\n![grafik][1]\n\n\n[0]: https://github.com/Steveice10/FBI/releases\n[1]: https://user-images.githubusercontent.com/11392517/218280012-60704442-0764-4117-ba4f-89828809bb60.png
+script	vice3DS-C64.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/badda71/vice3ds/releases/download/2.4.2/vice3DS-C64.3dsx	output	%3DSX%/vice3DS-C64.3dsx
+script	vice3DS-C64.cia	size	2 MiB
+step	downloadFile	file	https://github.com/badda71/vice3ds/releases/download/2.4.2/vice3DS-C64.cia	output	/vice3DS-C64.cia
+step	installCia	file	/vice3DS-C64.cia
+step	deleteFile	file	/vice3DS-C64.cia

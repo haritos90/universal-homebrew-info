@@ -1,0 +1,12 @@
+wiki	https://teampetpal.com/wiki
+notes	# PetPal 3DS — v0.1.7\n\n## ✨ Highlights\n- **Real StreetPass!** The app now creates its own CEC message box on hardware —\n  it shows up in System Settings and cectool. Pets exchange locally over\n  StreetPass (and over the internet via NetPass), on top of the existing\n  teampetpal.com relay. *Install the `.cia` for this — the `.3dsx` under HBL\n  can't be granted the system CEC permission, but still passes via the relay.*\n- ** News page.** A new Announcements screen (press **Y** on the main menu)\n  shows Markdown-formatted messages from the PetPal team, fetched from\n  teampetpal.com.\n- ** UI polish.** Pixel star ratings (friendship tiers + awards), pixel stat\n  bars (happiness / energy / hunger / XP), and evolution-stage emblems on the\n  Pet screen.\n\n##  Changes & fixes\n- Removed the leftover developer CEC self-test / diagnostic text from the\n  Friends screen.\n- Onboarding now reports the pet's name to the account (fixes blank names in the\n  admin panel).\n- Added translation-ready string catalogs (English + French) under `Strings/`.\n\n##  Under the hood\n- `kAppVersion` → **0.1.7**; save format unchanged (**v4**, backward-compatible).\n- New: `AnnouncementsClient`, a dependency-free Markdown renderer (`ui/Markdown`),\n  and the `AnnouncementsScreen`.\n\n**Install:** grab `PetPal.cia` (recommended — enables real StreetPass) or\n`PetPal.3dsx`.
+shot	https://db.universal-team.net/assets/images/screenshots/petpal/friends.png	Friends
+shot	https://db.universal-team.net/assets/images/screenshots/petpal/pet-journal.png	Pet journal
+shot	https://db.universal-team.net/assets/images/screenshots/petpal/stats.png	Stats
+save	any	sdmc:/3ds/PetPal/	save.bin|save.bak|backups/petpal_*_*.ppsav	save.bin.tmp	pet state and progress	yes	source
+script	PetPal.3dsx	size	29 MiB
+step	downloadFile	file	https://github.com/PetPal-Team/PetPal/releases/download/0.1.7/PetPal.3dsx	output	%3DSX%/PetPal.3dsx
+script	PetPal.cia	size	29 MiB
+step	downloadFile	file	https://github.com/PetPal-Team/PetPal/releases/download/0.1.7/PetPal.cia	output	/PetPal.cia
+step	installCia	file	/PetPal.cia
+step	deleteFile	file	/PetPal.cia

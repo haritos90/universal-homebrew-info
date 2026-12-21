@@ -1,0 +1,3 @@
+notes	Simple update.\n\nCan now change the name of the creator of a pattern and the name of the pattern while editing by clicking the purple gear.
+script	AbleAtelier.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/Ghaztly97/Able-Atelier-3DS/releases/download/v1.0.2/AbleAtelier.3dsx	output	%3DSX%/AbleAtelier.3dsx

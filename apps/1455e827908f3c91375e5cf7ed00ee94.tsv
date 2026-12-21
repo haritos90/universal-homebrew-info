@@ -1,0 +1,14 @@
+notes	## SuperML build-49\n\n### CIA\n![CIA QR][0]\n\n### 3DSX\n![3DSX QR][1]\n\n### Download\n- **CIA:**  [SuperML.cia][2]\n- **3DSX:** [SuperML.3dsx][3]\n\n\n\n[0]: https://github.com/CharlesAverill/SuperML/releases/download/build-49/SuperML_CIA_QR.png\n[1]: https://github.com/CharlesAverill/SuperML/releases/download/build-49/SuperML_3DSX_QR.png\n[2]: https://github.com/CharlesAverill/SuperML/releases/download/build-49/SuperML.cia\n[3]: https://github.com/CharlesAverill/SuperML/releases/download/build-49/SuperML.3dsx
+shot	https://db.universal-team.net/assets/images/screenshots/superml/script-code.png	Script code
+shot	https://db.universal-team.net/assets/images/screenshots/superml/script-run.png	Script run
+shot	https://db.universal-team.net/assets/images/screenshots/superml/title-screen.png	Title screen
+script	SuperML.3dsx	size	973 KiB
+step	downloadFile	file	https://github.com/CharlesAverill/SuperML/releases/download/build-49/SuperML.3dsx	output	%3DSX%/SuperML.3dsx
+script	SuperML.cia	size	1 MiB
+step	downloadFile	file	https://github.com/CharlesAverill/SuperML/releases/download/build-49/SuperML.cia	output	/SuperML.cia
+step	installCia	file	/SuperML.cia
+step	deleteFile	file	/SuperML.cia
+script	SuperML_3DSX_QR.png	size	550 Bytes
+step	downloadFile	file	https://github.com/CharlesAverill/SuperML/releases/download/build-49/SuperML_3DSX_QR.png	output	/SuperML_3DSX_QR.png
+script	SuperML_CIA_QR.png	size	548 Bytes
+step	downloadFile	file	https://github.com/CharlesAverill/SuperML/releases/download/build-49/SuperML_CIA_QR.png	output	/SuperML_CIA_QR.png

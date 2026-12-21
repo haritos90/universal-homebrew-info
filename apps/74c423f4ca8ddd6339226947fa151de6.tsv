@@ -1,0 +1,7 @@
+notes	Please read the README.md before attempting to use this program. With Arm9LoaderHax, you can only use the .CIA version. You are required to restart your system when setting the Raw RTC.
+script	RTChanger-Version1.0.3dsx	size	218 KiB
+step	downloadFile	file	https://github.com/Storm-Eagle20/RTChanger/releases/download/1.0/RTChanger-Version1.0.3dsx	output	%3DSX%/RTChanger-Version1.0.3dsx
+script	RTChanger-Version1.0.cia	size	440 KiB
+step	downloadFile	file	https://github.com/Storm-Eagle20/RTChanger/releases/download/1.0/RTChanger-Version1.0.cia	output	/RTChanger-Version1.0.cia
+step	installCia	file	/RTChanger-Version1.0.cia
+step	deleteFile	file	/RTChanger-Version1.0.cia

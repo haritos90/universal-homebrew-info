@@ -1,0 +1,12 @@
+script	Icon.png	size	2 KiB
+step	downloadFile	file	https://github.com/nohsaidnottoplay-blip/Roku-Remote-3DS/releases/download/Roku-Remote-3DS-v1.4.0/Icon.png	output	/Icon.png
+script	README-v1.4.md	size	16 KiB
+step	downloadFile	file	https://github.com/nohsaidnottoplay-blip/Roku-Remote-3DS/releases/download/Roku-Remote-3DS-v1.4.0/README-v1.4.md	output	/README-v1.4.md
+script	RokuRemote3DS-v1.4.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/nohsaidnottoplay-blip/Roku-Remote-3DS/releases/download/Roku-Remote-3DS-v1.4.0/RokuRemote3DS-v1.4.3dsx	output	%3DSX%/RokuRemote3DS-v1.4.3dsx
+script	RokuRemote3DS-v1.4.cia	size	1 MiB
+step	downloadFile	file	https://github.com/nohsaidnottoplay-blip/Roku-Remote-3DS/releases/download/Roku-Remote-3DS-v1.4.0/RokuRemote3DS-v1.4.cia	output	/RokuRemote3DS-v1.4.cia
+step	installCia	file	/RokuRemote3DS-v1.4.cia
+step	deleteFile	file	/RokuRemote3DS-v1.4.cia
+script	START-HERE-v1.4.txt	size	1 KiB
+step	downloadFile	file	https://github.com/nohsaidnottoplay-blip/Roku-Remote-3DS/releases/download/Roku-Remote-3DS-v1.4.0/START-HERE-v1.4.txt	output	/START-HERE-v1.4.txt

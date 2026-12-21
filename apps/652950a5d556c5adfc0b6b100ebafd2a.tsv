@@ -1,0 +1,8 @@
+wiki	https://github.com/hatenbz/Tunez-3DS/wiki
+notes	### v3.1.8 - Audio & Input Optimization\n\n**Improvements:**\n- **Consolidated Audio Settings:** Speed and Pitch are now on a single page for faster access.\n- **Smooth Adjustments:** Hold the D-Pad to continuously change Speed and Pitch.\n- **Precision Control:** Adjustment increments reduced to 0.05x for finer tuning.\n- **Improved Responsiveness:** Optimized input handling to reduce lag during settings changes.\n\n**Known Issues:**\n- **Pitch Processing:** Pitch shifting is currently a bit unstable/choppy on hardware. This is a known limitation of the current implementation, and I'll be looking into a more robust solution in the future.\n\n*Thank you for your patience and for using Tunez3DS!*
+script	Tunez3DS.3dsx	size	873 KiB
+step	downloadFile	file	https://github.com/hatenbz/Tunez-3DS/releases/download/v2.1.0/Tunez3DS.3dsx	output	%3DSX%/Tunez3DS.3dsx
+script	Tunez3DS.cia	size	1 MiB
+step	downloadFile	file	https://github.com/hatenbz/Tunez-3DS/releases/download/v2.1.0/Tunez3DS.cia	output	/Tunez3DS.cia
+step	installCia	file	/Tunez3DS.cia
+step	deleteFile	file	/Tunez3DS.cia

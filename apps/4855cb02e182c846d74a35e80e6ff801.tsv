@@ -1,0 +1,9 @@
+before	You will need to provide your own ROM and place it in sd:/3ds/The Minish Cap 3DS/
+notes	<img width="500" height="500" alt="QR code for the v2.2 CIA" src="https://github.com/EstebanPdN/zelda-tmc-3ds/releases/download/v2.2/QR-v2.2-github.png" />\n\n## Changelog\n\n- Removed experimental Full View from the Wide + Pixel Perfect combination.\n- Fixed normal saves being rejected by empty legacy metadata.\n- Organized and formatted maintained game and port source, with architecture documentation and automated checks.\n\nThanks to KaramBeast for reporting the save-loading issue.\n\n## Bug reports\n\nPress `L + R + A` while the issue is visible and attach the complete diagnostic dump folder from:\n\n`sdmc:/3ds/The Minish Cap 3DS/dumps/`
+save	any	sdmc:/3ds/The Minish Cap 3DS/	tmc.sav|tmc_eu.sav|tmc_jp.sav|tmc.softslots|*_rando.sav	tmc3ds.ini|config.json|tmc3ds.log	game progress (3 file slots)	yes	source
+script	tmc-3ds-v2.2.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/EstebanPdN/zelda-tmc-3ds/releases/download/v2.2/tmc-3ds-v2.2.3dsx	output	%3DSX%/tmc-3ds-v2.2.3dsx
+script	tmc-3ds-v2.2.cia	size	3 MiB
+step	downloadFile	file	https://github.com/EstebanPdN/zelda-tmc-3ds/releases/download/v2.2/tmc-3ds-v2.2.cia	output	/tmc-3ds-v2.2.cia
+step	installCia	file	/tmc-3ds-v2.2.cia
+step	deleteFile	file	/tmc-3ds-v2.2.cia

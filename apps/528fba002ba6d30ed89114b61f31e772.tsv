@@ -1,0 +1,9 @@
+notes	## What's Changed\n\n### Changes\n\n- **The audio key error now explains what's going on.** Accounts affected by Spotify's audio key restriction used to see "Audio key refused (0x0001)" on every song. The Playing screen now says in plain words that Spotify withholds the keys from some accounts, that it isn't a problem with your console or installation, and that a remote control mode for every account is on the way. It doesn't make those songs play: see the known issue below. Available in English and Spanish. Addresses #53 in #54.\n\n### ⚠️ Known issue (still)\n\nSome accounts still can't play audio because of an audio key restriction on Spotify's side ([librespot#1649][0]). The app can't fix this. A future version will let 3DSpotify act as a remote control for your Spotify session on another device, and that will work with every account.\n\n**Full Changelog**: [v1.3...v1.3.1][1]\n\n[0]: https://github.com/librespot-org/librespot/issues/1649\n[1]: https://github.com/davidabejon/3DSpotify/compare/v1.3...v1.3.1
+shot	https://db.universal-team.net/assets/images/screenshots/3dspotify/playing.png	Playing
+shot	https://db.universal-team.net/assets/images/screenshots/3dspotify/search.png	Search
+script	3DSpotify.3dsx	size	921 KiB
+step	downloadFile	file	https://github.com/davidabejon/3DSpotify/releases/download/v1.3.1/3DSpotify.3dsx	output	%3DSX%/3DSpotify.3dsx
+script	3DSpotify.cia	size	960 KiB
+step	downloadFile	file	https://github.com/davidabejon/3DSpotify/releases/download/v1.3.1/3DSpotify.cia	output	/3DSpotify.cia
+step	installCia	file	/3DSpotify.cia
+step	deleteFile	file	/3DSpotify.cia

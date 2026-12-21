@@ -1,0 +1,7 @@
+notes	**Fix**\n- The `.cia` crashed whenever the system keyboard opened (typing gold, renown, a stat, a name...). Fixed. The `.3dsx` was not affected.\n\n**Downloads**\n- `FEAEditor.cia`: install with FBI; shows up on the HOME Menu.\n- `FEAEditor.3dsx`: copy to `sdmc:/3ds/` and start it from the Homebrew Launcher.\n\nIf you installed the v0.1.0 `.cia`, install this one over it. Saves, backups and settings are kept.
+script	FEAEditor.3dsx	size	442 KiB
+step	downloadFile	file	https://github.com/jd-contreras/FE-Awakening-Save-Editor/releases/download/v0.1.1/FEAEditor.3dsx	output	%3DSX%/FEAEditor.3dsx
+script	FEAEditor.cia	size	757 KiB
+step	downloadFile	file	https://github.com/jd-contreras/FE-Awakening-Save-Editor/releases/download/v0.1.1/FEAEditor.cia	output	/FEAEditor.cia
+step	installCia	file	/FEAEditor.cia
+step	deleteFile	file	/FEAEditor.cia

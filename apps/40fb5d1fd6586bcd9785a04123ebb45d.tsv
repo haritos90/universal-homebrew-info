@@ -1,0 +1,15 @@
+notes	You can now host and also join online servers. Dithering has also been implemented and can be toggled from the options menu.\n\nA list of servers that "SHOULD" work can be found here http://servers.quakeone.com/home/0\nKeep in mind that most servers require the full game\n\nHappy Fragging
+save	3dsx	./id1/	s?.sav|s10.sav|s11.sav	config.cfg|pak0.pak|pak1.pak	Quake saved games	no	source
+save	cia	sdmc:/3ds/ctrQuake/id1/	s?.sav|s10.sav|s11.sav	config.cfg|pak0.pak|pak1.pak	Quake saved games	no	source
+script	ctrQuake.3dsx
+step	downloadRelease	file	ctrQuake.zip	output	/ctrQuake.zip	repo	masterfeizz/ctrQuake
+step	extractFile	file	/ctrQuake.zip	input		output	/
+step	move	new	%3DSX%/ctrQuake.3dsx	old	/3ds/ctrQuake/ctrQuake.3dsx
+step	deleteFile	file	/ctrQuake.zip
+script	ctrQuake.cia
+step	downloadRelease	file	ctrQuake.zip	output	/ctrQuake.zip	repo	masterfeizz/ctrQuake
+step	extractFile	file	/ctrQuake.zip	input		output	/
+step	downloadRelease	file	ctrQuake.cia	output	/ctrQuake.cia	repo	masterfeizz/ctrQuake
+step	installCia	file	/ctrQuake.cia
+step	deleteFile	file	/ctrQuake.cia
+step	deleteFile	file	/ctrQuake.zip

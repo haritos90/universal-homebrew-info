@@ -1,0 +1,12 @@
+notes	[![Discord][0]](https://discord.gg/MMsAXvetpR) [![GBAtemp][1]](https://gbatemp.net/threads/release-video-player-for-3ds.586094)\n\n**Changes** \\\nAdded FTP server.\n> [!CAUTION]\n> ⚠️ Background transfer while watching videos is possible, but may affect playback performance (especially on OLD3DS).\n\nUpdated devkitARM to `r68-1`. \\\nWebVTT has been supported ([#71][2]). \\\nPGSSub has been supported ([#91][3]). \\\nH266 (VVC) has been supported.\n\n**Fixed bugs** \\\nOne eye freeze on dual-track 3D videos have been fixed ([#87][4]). \\\nCrash on HW decoder when try to play 1920px+ videos has been fixed (by disabling HW decoder on such videos).\n\n**About high RAM cia** \\\n`..._high_ram.cia` can use more RAM than normal `.cia` and `.3dsx`, this can reduce chance of getting `out of (linear) memory` errors. \\\nWhen you open/close it your 3DS will reboot so it may take a while to open/close the app, and you can't use the Internet browser while you are using it.\n\nThis is free software, but I accept donation.\n* BTC : bc1qch33qdce5hwxte0pm8pn0a6qqnartg2ujklhhc\n* LTC : MKTD3U2vCMi7S7Jb1EQ2FiS4AdHC23PxJh\n\n[0]: https://img.shields.io/discord/589750386806620160?logo=discord&color=7289DA&style=flat-square\n[1]: https://img.shields.io/badge/GBAtemp-community-blue\n[2]: https://github.com/Core-2-Extreme/Video_player_for_3DS/issues/71\n[3]: https://github.com/Core-2-Extreme/Video_player_for_3DS/issues/91\n[4]: https://github.com/Core-2-Extreme/Video_player_for_3DS/issues/87
+shot	https://db.universal-team.net/assets/images/screenshots/video-player-for-3ds/big-buck-bunny.png	Big buck bunny
+script	Video_player_for_3DS.3dsx	size	15 MiB
+step	downloadFile	file	https://github.com/Core-2-Extreme/Video_player_for_3DS/releases/download/v1.8.0/Video_player_for_3DS.3dsx	output	%3DSX%/Video_player_for_3DS.3dsx
+script	Video_player_for_3DS.cia	size	11 MiB
+step	downloadFile	file	https://github.com/Core-2-Extreme/Video_player_for_3DS/releases/download/v1.8.0/Video_player_for_3DS.cia	output	/Video_player_for_3DS.cia
+step	installCia	file	/Video_player_for_3DS.cia
+step	deleteFile	file	/Video_player_for_3DS.cia
+script	Video_player_for_3DS_high_ram.cia	size	11 MiB
+step	downloadFile	file	https://github.com/Core-2-Extreme/Video_player_for_3DS/releases/download/v1.8.0/Video_player_for_3DS_high_ram.cia	output	/Video_player_for_3DS_high_ram.cia
+step	installCia	file	/Video_player_for_3DS_high_ram.cia
+step	deleteFile	file	/Video_player_for_3DS_high_ram.cia

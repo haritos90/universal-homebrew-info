@@ -1,0 +1,7 @@
+notes	Here is the very first version of the app. \nI hope this will be useful !
+script	AudioSwitcher.3dsx	size	6 MiB
+step	downloadFile	file	https://github.com/Sunrase/AudioSwitcher3ds/releases/download/V1/AudioSwitcher.3dsx	output	%3DSX%/AudioSwitcher.3dsx
+script	AudioSwitcher.cia	size	6 MiB
+step	downloadFile	file	https://github.com/Sunrase/AudioSwitcher3ds/releases/download/V1/AudioSwitcher.cia	output	/AudioSwitcher.cia
+step	installCia	file	/AudioSwitcher.cia
+step	deleteFile	file	/AudioSwitcher.cia

@@ -1,0 +1,11 @@
+before	You must provide your own legal dump of the US retail ROM (or the Uncensored ROM) at sdmc:/3ds/ConkerRecomp/CBFD.z64
+notes	## What's New in v0.3.2-r3\n\n- Optimized texture decoding and conversion to improve performance while preserving the original visuals.\n- Improved ROM streaming and read-ahead on Old and New 3DS.\n- Reduced SD card contention during saving and level transitions to help minimize freezing and audio stuttering.
+save	any	sdmc:/3ds/ConkerRecomp/	saves/CBFD.bin|savestates/slot?.state|achievements.txt	settings.ini|log.txt|texpack.bin|launcher-update.cia	game progress, save states, achievements	yes	source
+script	ConkerRecomp.3dsx
+step	downloadRelease	file	conker3dsrecomp.zip	output	/conker3dsrecomp.zip	repo	Raihwy3/Conker3DSRecomp
+step	extractFile	file	/conker3dsrecomp.zip	input		output	/
+step	deleteFile	file	/conker3dsrecomp.zip
+script	conker-3ds-recomp-v0.3.2-r3.cia	size	22 MiB
+step	downloadFile	file	https://github.com/Raihwy3/Conker3DSRecomp/releases/download/v0.3.2-r3/conker-3ds-recomp-v0.3.2-r3.cia	output	/conker-3ds-recomp-v0.3.2-r3.cia
+step	installCia	file	/conker-3ds-recomp-v0.3.2-r3.cia
+step	deleteFile	file	/conker-3ds-recomp-v0.3.2-r3.cia

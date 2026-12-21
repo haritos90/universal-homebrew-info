@@ -1,0 +1,11 @@
+notes	## Fixed\n* Fixed #1
+script	Forecast.3dsx	size	808 KiB
+step	downloadFile	file	https://github.com/NatTupper/Forecast/releases/download/v1.0.1/Forecast-1.0.1.zip	output	/Forecast-1.0.1.zip
+step	extractFile	file	/Forecast-1.0.1.zip	input	^Forecast.3dsx	output	%3DSX%/Forecast.3dsx
+step	deleteFile	file	/Forecast-1.0.1.zip
+script	Forecast.cia	size	808 KiB
+step	downloadFile	file	https://github.com/NatTupper/Forecast/releases/download/v1.0.1/Forecast-1.0.1.zip	output	/Forecast-1.0.1.zip
+step	extractFile	file	/Forecast-1.0.1.zip	input	^Forecast.cia	output	/Forecast.cia
+step	installCia	file	/Forecast.cia
+step	deleteFile	file	/Forecast.cia
+step	deleteFile	file	/Forecast-1.0.1.zip

@@ -1,0 +1,6 @@
+script	CosmicDrift.3dsx	size	167 KiB
+step	downloadFile	file	https://github.com/lartodor/CosmicDrift-for-the-Nintendo-3DS/releases/download/v1.0.0/CosmicDrift.3dsx	output	%3DSX%/CosmicDrift.3dsx
+script	CosmicDrift.cia	size	492 KiB
+step	downloadFile	file	https://github.com/lartodor/CosmicDrift-for-the-Nintendo-3DS/releases/download/v1.0.0/CosmicDrift.cia	output	/CosmicDrift.cia
+step	installCia	file	/CosmicDrift.cia
+step	deleteFile	file	/CosmicDrift.cia

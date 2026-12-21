@@ -1,0 +1,10 @@
+notes	- Improved Italian translation\n- Added a dirty workaround to avoid a memory leak\n- Renamed villageest.raw music file adding a startig capital letter to avoid the music module crash entering in Ruto Village
+save	any	sdmc:/3ds/ZeldaOLB/	olb*.dat|system.dat		saved games, and settings and records in system.dat	yes	source
+script	ZeldaOLB.3dsx	size	80 MiB
+step	downloadFile	file	https://github.com/nop90/ZeldaOLB/releases/download/v1%2C1/ZeldaOLB_3DSX_v1.1.zip	output	/ZeldaOLB_3DSX_v1.1.zip
+step	extractFile	file	/ZeldaOLB_3DSX_v1.1.zip	input	^ZeldaOLB/ZeldaOLB.3dsx	output	%3DSX%/ZeldaOLB.3dsx
+step	deleteFile	file	/ZeldaOLB_3DSX_v1.1.zip
+script	ZeldaOLB_v1.1.cia	size	98 MiB
+step	downloadFile	file	https://github.com/nop90/ZeldaOLB/releases/download/v1%2C1/ZeldaOLB_v1.1.cia	output	/ZeldaOLB_v1.1.cia
+step	installCia	file	/ZeldaOLB_v1.1.cia
+step	deleteFile	file	/ZeldaOLB_v1.1.cia

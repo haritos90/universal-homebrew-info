@@ -1,0 +1,2 @@
+script	GreenFlashTimer.3dsx	size	148 KiB
+step	downloadFile	file	https://github.com/DisLoPik/3DS-StreetPass-Light/releases/download/v1.%2C0/GreenFlashTimer.3dsx	output	%3DSX%/GreenFlashTimer.3dsx

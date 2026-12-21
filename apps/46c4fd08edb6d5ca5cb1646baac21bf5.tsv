@@ -1,0 +1,7 @@
+notes	I don't remember what changed, go read the diffs.\n\n\nLet's goooo! We're on Universal Updater!!!
+script	Better-NFCReader.3dsx	size	842 KiB
+step	downloadFile	file	https://github.com/cylin577/Better-NFCReader/releases/download/v2.3.0/Better-NFCReader.3dsx	output	%3DSX%/Better-NFCReader.3dsx
+script	Better-NFCReader.cia	size	593 KiB
+step	downloadFile	file	https://github.com/cylin577/Better-NFCReader/releases/download/v2.3.0/Better-NFCReader.cia	output	/Better-NFCReader.cia
+step	installCia	file	/Better-NFCReader.cia
+step	deleteFile	file	/Better-NFCReader.cia

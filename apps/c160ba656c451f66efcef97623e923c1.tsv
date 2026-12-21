@@ -1,0 +1,4 @@
+notes	### User-facing changes\n\n- New item\n- Improved loading error handling\n\n### Developer-facing changes\n\n- Item system refactor: separated definitions (ItemsTypes) from data/logic (ItemsData)\n- Save file versioning: added version writing and checking in save files\n- Networking layer: added miniCurl for network requests\n- JSON parsing: integrated cJSON\n- CI/CD: added 3dsx build via github Action\n- SSL script: added fetch-ssl.sh to fetch SSL certificates
+save	3dsx	./minicraft/	*.msv|*.plr	settings.bin	worlds and players	unknown	inferred
+script	Minicraft3DS.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/KaliLugu/Minicraft3DS/releases/download/2.1.0/Minicraft3DS.3dsx	output	%3DSX%/Minicraft3DS.3dsx

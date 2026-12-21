@@ -1,0 +1,7 @@
+notes	## Changes\n- [Use ARMv6 CPU Instructions][0] (Thanks @RetroGamer02)\n- Add left/right key modifiers to mapper\n- Add mouse / joystick axis mapping\n- Add reboot(cia only)/shutdown to settings\n- Add video scale to screen settings\n- Add ipx network support\n- Add .conf selection menu*\n- Fix cia build\n- Various fixes / cleanup\n\n\n## Note*\n- Place .conf files in: ```sdmc:/3ds/dosbox/config/``` to show the selection menu on launch.\n  Dosbox starts normally when no ```.conf``` is found.\n\n\n\n[0]: https://github.com/MrHuu/dosbox-3ds/commit/fe436eaa949c6a885ea3e9666ec5dd53697460e5
+script	dosbox-3ds.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/MrHuu/dosbox-3ds/releases/download/v0.0.3/dosbox-3ds.3dsx	output	%3DSX%/dosbox-3ds.3dsx
+script	dosbox-3ds.cia	size	4 MiB
+step	downloadFile	file	https://github.com/MrHuu/dosbox-3ds/releases/download/v0.0.3/dosbox-3ds.cia	output	/dosbox-3ds.cia
+step	installCia	file	/dosbox-3ds.cia
+step	deleteFile	file	/dosbox-3ds.cia

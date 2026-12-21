@@ -1,0 +1,9 @@
+shot	https://db.universal-team.net/assets/images/screenshots/crate-dock/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/crate-dock/rack-jam.png	Rack jam
+shot	https://db.universal-team.net/assets/images/screenshots/crate-dock/title-screen.png	Title screen
+script	crate_dock.3dsx	size	539 KiB
+step	downloadFile	file	https://zadenz.com/downloads/crate_dock.3dsx	output	%3DSX%/crate_dock.3dsx
+script	crate_dock.cia	size	711 KiB
+step	downloadFile	file	https://zadenz.com/downloads/crate_dock.cia	output	/crate_dock.cia
+step	installCia	file	/crate_dock.cia
+step	deleteFile	file	/crate_dock.cia

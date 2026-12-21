@@ -1,0 +1,6 @@
+before	Place encoded .mivf videos in sdmc:/mivf/ or sdmc:/3ds/mivf_player_3ds/. PC video encoding requires the separate encode_mivf tool from the GitHub release.
+notes	faster player while video playign for beta testing.
+script	mivf_player_3ds.cia	size	802 KiB
+step	downloadFile	file	https://github.com/Oldhimaster1/MIVF/releases/download/0.1.1_preview/mivf_player_3ds.cia	output	/mivf_player_3ds.cia
+step	installCia	file	/mivf_player_3ds.cia
+step	deleteFile	file	/mivf_player_3ds.cia

@@ -1,0 +1,12 @@
+notes	Welp I messed up after Love Potion updated.\n\nHere's a fix for it.\n\nIncluded are a 3dsx version _and_ cia version!\n\n![][0]\n\n\n[0]: http://tinyurl.com/Hax0rCIA
+script	Hax0r.3dsx
+step	downloadRelease	file	Hax0r.zip	output	/Hax0r.zip	repo	TurtleP/Hax0r
+step	extractFile	file	/Hax0r.zip	input		output	/3ds/Hax0r/
+step	move	new	%3DSX%/Hax0r.3dsx	old	/3ds/Hax0r/Hax0r.3dsx
+step	deleteFile	file	/Hax0r.zip
+script	Hax0r.cia
+step	downloadRelease	file	Hax0r.zip	output	/Hax0r.zip	repo	TurtleP/Hax0r
+step	extractFile	file	/Hax0r.zip	input		output	/3ds/Hax0r/
+step	installCia	file	/3ds/Hax0r/Hax0r.cia
+step	deleteFile	file	/3ds/Hax0r/Hax0r.cia
+step	deleteFile	file	/Hax0r.zip

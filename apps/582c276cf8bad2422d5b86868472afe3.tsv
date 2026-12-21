@@ -1,0 +1,25 @@
+notes	# Instructions for Quake 3:\n1. Extract quake3_data.zip to the root of your SD card.\n2. Install Quake3DS.cia and launch it.\n\n# Instructions for OpenArena:\n1. Extract openarena_data.zip to the root of your SD card.\n2. Install OpenArena.cia and launch it.\n\n# Changelog:\n* Multi-threaded rendering (N3DS only)\n* 800px (Wide) mode support (N3DS only)\n\n**WARNING:** Original 3DS support is very buggy and is not supported on the .3dsx version.
+script	OpenArena.3dsx
+step	downloadRelease	file	OpenArena.3dsx	output	%3DSX%/OpenArena.3dsx	repo	masterfeizz/ioQuake3DS
+step	downloadRelease	file	openarena_data.zip	output	/openarena_data.zip	repo	masterfeizz/ioQuake3DS
+step	extractFile	file	/openarena_data.zip	input		output	/
+step	deleteFile	file	/openarena_data.zip
+script	OpenArena.cia
+step	downloadRelease	file	OpenArena.cia	output	/OpenArena.cia	repo	masterfeizz/ioQuake3DS
+step	installCia	file	/OpenArena.cia
+step	deleteFile	file	/OpenArena.cia
+step	downloadRelease	file	openarena_data.zip	output	/openarena_data.zip	repo	masterfeizz/ioQuake3DS
+step	extractFile	file	/openarena_data.zip	input		output	/
+step	deleteFile	file	/openarena_data.zip
+script	Quake3DS.3dsx
+step	downloadRelease	file	Quake3DS.3dsx	output	%3DSX%/Quake3DS.3dsx	repo	masterfeizz/ioQuake3DS
+step	downloadRelease	file	quake3_data.zip	output	/quake3_data.zip	repo	masterfeizz/ioQuake3DS
+step	extractFile	file	/quake3_data.zip	input		output	/
+step	deleteFile	file	/quake3_data.zip
+script	Quake3DS.cia
+step	downloadRelease	file	Quake3DS.cia	output	/Quake3DS.cia	repo	masterfeizz/ioQuake3DS
+step	installCia	file	/Quake3DS.cia
+step	deleteFile	file	/Quake3DS.cia
+step	downloadRelease	file	quake3_data.zip	output	/quake3_data.zip	repo	masterfeizz/ioQuake3DS
+step	extractFile	file	/quake3_data.zip	input		output	/
+step	deleteFile	file	/quake3_data.zip

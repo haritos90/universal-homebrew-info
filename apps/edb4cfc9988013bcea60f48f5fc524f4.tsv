@@ -1,0 +1,15 @@
+wiki	https://github.com/Universal-Team/Relaunch/wiki
+notes	This makes Universal-Updater download the latest stable version
+shot	https://db.universal-team.net/assets/images/screenshots/relaunch/main.png	Main
+script	Relaunch.cia
+step	downloadRelease	file	Relaunch.7z	output	/Relaunch.7z	repo	Universal-Team/Relaunch
+step	extractFile	file	/Relaunch.7z	input	^Relaunch/Relaunch.cia	output	/Relaunch.cia
+step	extractFile	file	/Relaunch.7z	input	^Relaunch/_nds/Relaunch/menu.bin	output	/_nds/Relaunch/menu.bin
+step	installCia	file	/Relaunch.cia
+step	deleteFile	file	/Relaunch.cia
+step	deleteFile	file	/Relaunch.7z
+script	Relaunch.nds
+step	downloadRelease	file	Relaunch.7z	output	/Relaunch.7z	repo	Universal-Team/Relaunch
+step	extractFile	file	/Relaunch.7z	input	^Relaunch/Relaunch.nds	output	%NDS%/Relaunch.nds
+step	extractFile	file	/Relaunch.7z	input	^Relaunch/_nds/Relaunch/menu.bin	output	/_nds/Relaunch/menu.bin
+step	deleteFile	file	/Relaunch.7z

@@ -1,0 +1,3 @@
+notes	No real functionality changes but the code has been split into multiple files and is generally much cleaner than before. Still more work to be done but this paves the way to actually adding features and making functionality better.\n\n**Full Changelog**: https://github.com/Maxbrick/budgieSSH/compare/v0.0.1...v0.0.2a
+script	budgieSSH.3dsx	size	548 KiB
+step	downloadFile	file	https://github.com/Maxbrick/budgieSSH/releases/download/v0.0.2a/budgieSSH.3dsx	output	%3DSX%/budgieSSH.3dsx

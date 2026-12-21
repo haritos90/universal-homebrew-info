@@ -1,0 +1,6 @@
+notes	The initial release.\n\nDrop in 3ds folder on your SD card and launch through the Homebrew Launcher.
+shot	https://db.universal-team.net/assets/images/screenshots/dead-pixel-checker/_11.03.25_19.21.21.247.png	_11.03.25_19.21.21.247
+shot	https://db.universal-team.net/assets/images/screenshots/dead-pixel-checker/_11.03.25_19.22.00.812.png	_11.03.25_19.22.00.812
+shot	https://db.universal-team.net/assets/images/screenshots/dead-pixel-checker/_11.03.25_19.22.05.594.png	_11.03.25_19.22.05.594
+script	DeadPixelChecker.3dsx	size	114 KiB
+step	downloadFile	file	https://github.com/classyham/3DS_DeadPixelChecker/releases/download/1.0/DeadPixelChecker.3dsx	output	%3DSX%/DeadPixelChecker.3dsx

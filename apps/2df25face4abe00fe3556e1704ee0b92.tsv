@@ -1,0 +1,9 @@
+notes	3DSident has been re-written in C++ which makes use of the latest versions of devkitARM and libctru. This release will only be available with the slightly refreshed GUI version.\n\nChange-log:\n\n- Updated to the latest version of libctru and devkitARM.\n  - Now uses the ACT service implementation from libctru for NNID info.\n  - Only initialize MCU on BatteryInfoPage and system state info. (@R-YaTian)\n- Changes to button tester by @CatotheCat11\n  - Change circle pad and c stick representations using their analog values.\n  - Highlight segment of D-Pad instead of whole D-Pad when a D-Pad button is pressed.\n- Display SD cluster size in storage info page.
+shot	https://db.universal-team.net/assets/images/screenshots/3dsident/kernel.png	Kernel
+shot	https://db.universal-team.net/assets/images/screenshots/3dsident/storage.png	Storage
+script	3DSident.3dsx	size	259 KiB
+step	downloadFile	file	https://github.com/joel16/3DSident/releases/download/0.94/3DSident.3dsx	output	%3DSX%/3DSident.3dsx
+script	3DSident.cia	size	592 KiB
+step	downloadFile	file	https://github.com/joel16/3DSident/releases/download/0.94/3DSident.cia	output	/3DSident.cia
+step	installCia	file	/3DSident.cia
+step	deleteFile	file	/3DSident.cia

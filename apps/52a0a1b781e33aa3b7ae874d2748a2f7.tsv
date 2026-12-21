@@ -1,0 +1,3 @@
+notes	Initial release of GESF3.\n\nRemember that for this release, you are supposed to create manually 3 folders in your microSD card:\n- sdmc:/3ds/GESF3/\n- sdmc:/3ds/GESF3/input/\n- sdmc:/3ds/GESF3/output/
+script	GESF3.3dsx	size	144 KiB
+step	downloadFile	file	https://github.com/Foxy-no/GESF3/releases/download/v1.0/GESF3.3dsx	output	%3DSX%/GESF3.3dsx

@@ -1,0 +1,3 @@
+notes	I previously forgot to add the app name, app author and description to the makefile, i even updated the app name from roll-the-dice to RollTheDice-3DS
+script	RollTheDice-3DS.3dsx	size	119 KiB
+step	downloadFile	file	https://github.com/DefeatOf13/RollTheDice-3DS/releases/download/v1.0.1/RollTheDice-3DS.3dsx	output	%3DSX%/RollTheDice-3DS.3dsx

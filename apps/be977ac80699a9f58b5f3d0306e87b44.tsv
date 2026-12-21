@@ -1,0 +1,3 @@
+notes	First released version
+script	ollama3ds.3dsx	size	166 KiB
+step	downloadFile	file	https://github.com/Dzhmelyk135/Ollama3DS/releases/download/latest/ollama3ds.3dsx	output	%3DSX%/ollama3ds.3dsx

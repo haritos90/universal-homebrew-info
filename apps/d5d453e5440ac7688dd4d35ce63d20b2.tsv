@@ -1,0 +1,9 @@
+notes	* Added footer signing using the SHA1-HMAC algorithm\n* Fixed the crash that occurs when the "copy DAT contents" function is invoked on a file that doesn't evenly divide into the size of the data type
+script	sbfm.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Trinitro21/lpp-3ds/releases/download/sbfm1.7/sbfm.zip	output	/sbfm.zip
+step	extractFile	file	/sbfm.zip	input	^sbfm.3dsx	output	%3DSX%/sbfm.3dsx
+step	deleteFile	file	/sbfm.zip
+script	sbfm.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Trinitro21/lpp-3ds/releases/download/sbfm1.7/sbfm.cia	output	/sbfm.cia
+step	installCia	file	/sbfm.cia
+step	deleteFile	file	/sbfm.cia

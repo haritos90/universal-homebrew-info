@@ -1,0 +1,7 @@
+notes	Initial release
+script	cec-tool.3dsx	size	1 MiB
+step	downloadFile	file	https://gitlab.com/sorunome/cectool/-/raw/5617438366aeed3a85d51382152c7ca66b909835/cec-tool.3dsx?inline=false	output	%3DSX%/cec-tool.3dsx
+script	cec-tool.cia	size	1 MiB
+step	downloadFile	file	https://gitlab.com/sorunome/cectool/-/raw/5617438366aeed3a85d51382152c7ca66b909835/cec-tool.cia?inline=false	output	/cec-tool.cia
+step	installCia	file	/cec-tool.cia
+step	deleteFile	file	/cec-tool.cia

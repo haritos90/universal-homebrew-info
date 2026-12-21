@@ -1,0 +1,14 @@
+notes	# What's changed?\nMinor update from 1.2\n- Added helmet visual to Player Options\n- Reduce file size(s)\n- Update main menu\n- Clear console on boot; "Press Select"\n \n### Bugs\n\n> To close the game without crashing, exit the game from the "Quit Game" option in the main menu\n- May crash when exiting to the homescreen or turning off your 3DS\n- Additional cleanup needed\n\n\n# To Install\n> IF YOU HAVE AN OLD VERSION OF REVAMPED INSTALLED, MAKE SURE YOU DELETE IT IN THE 3DS SETTINGS!\n- Download the latest 'RenewedSolitude.zip' and 'RenewedSolitude.cia' below\n- Extract 'RenewedSolitude.zip'\n- Move "RenewedSolitude" folder into 3DS folder on your SD card\n- Install RenewedSolitude.cia using [FBI][0]\n\n\n[0]: https://github.com/Steveice10/FBI/releases
+save	any	sdmc:/3ds/RenewedSolitude/halo3ds/	*.sav	config.cfg|autoexec.cfg|default.cfg|*.dem	game progress (Quake save slots)	no	source
+script	Revamped.3dsx
+step	downloadRelease	file	RenewedSolitude.zip	output	/RenewedSolitude.zip	repo	ArcadeJumpers/RenewedSolitude3DS
+step	extractFile	file	/RenewedSolitude.zip	input	^RenewedSolitude	output	/3ds/RenewedSolitude
+step	move	new	%3DSX%/RenewedSolitude.3dsx	old	/3ds/RenewedSolitude/RenewedSolitude.3dsx
+step	deleteFile	file	/RenewedSolitude.zip
+script	Revamped.cia
+step	downloadRelease	file	RenewedSolitude.cia	output	/RenewedSolitude.cia	repo	ArcadeJumpers/RenewedSolitude3DS
+step	downloadRelease	file	RenewedSolitude.zip	output	/RenewedSolitude.zip	repo	ArcadeJumpers/RenewedSolitude3DS
+step	extractFile	file	/RenewedSolitude.zip	input	^RenewedSolitude	output	/3ds/RenewedSolitude
+step	installCia	file	/RenewedSolitude.cia
+step	deleteFile	file	/RenewedSolitude.cia
+step	deleteFile	file	/RenewedSolitude.zip

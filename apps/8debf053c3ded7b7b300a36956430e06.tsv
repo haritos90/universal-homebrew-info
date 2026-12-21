@@ -1,0 +1,11 @@
+notes	First of all a HUGE thank you to [Nutez][0], without whom I probably wouldn't even have been able to compile [That-Shortcut-Thingy][1]. Special thanks to derrek, profi200, d0k3 for their amazing work on [OPEN\\_AGB\\_FIRM][2] and Ordim3n for his payload shortcut.  \n\n  \n\nUsage:  \n\n- Follow [this guide][3].  \n\n- Set FastBoot3DS or GodMode9 as your Firm0, B9S won't do.\n- If using FastBoot3DS, enable FCRAM boot.\n- Download [the latest open\\_agb\\_firm][4], rename it to *"GBA.firm"*, and place it in the root of your SD card.\n\nIf there's no *"GBA.firm"*, it also looks for *"open\\_agb\\_firm.firm"* under *"/luma/payloads/".*\n\n[0]: https://gbatemp.net/members/nutez.439371/\n[1]: https://github.com/Ordim3n/That-Shortcut-Thingy\n[2]: https://github.com/profi200/open_agb_firm\n[3]: https://gbatemp.net/threads/open_agb_firm-discussion-thread.570844/#post-9149895\n[4]: https://github.com/profi200/open_agb_firm/releases/latest
+script	OpenAGBLauncher.3dsx
+step	downloadFile	file	https://gbatemp.net/download/36828/download	output	/Open AGB Launcher.zip
+step	extractFile	file	/Open AGB Launcher.zip	input	^OpenAGBLauncher.3dsx	output	%3DSX%/OpenAGBLauncher.3dsx
+step	deleteFile	file	/Open AGB Launcher.zip
+script	OpenAGBLauncher.cia
+step	downloadFile	file	https://gbatemp.net/download/36828/download	output	/Open AGB Launcher.zip
+step	extractFile	file	/Open AGB Launcher.zip	input	^OpenAGBLauncher.cia	output	/OpenAGBLauncher.cia
+step	installCia	file	/OpenAGBLauncher.cia
+step	deleteFile	file	/OpenAGBLauncher.cia
+step	deleteFile	file	/Open AGB Launcher.zip

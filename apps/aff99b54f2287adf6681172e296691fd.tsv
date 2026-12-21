@@ -1,0 +1,10 @@
+script	darksecchat.3dsx
+step	downloadFile	file	https://darksec.uk/3ds/darksec-chat.zip	output	/darksec-chat.zip
+step	extractFile	file	/darksec-chat.zip	input	^darksecchat.3dsx	output	%3DSX%/darksecchat.3dsx
+step	deleteFile	file	/darksec-chat.zip
+script	darksecchat.cia
+step	downloadFile	file	https://darksec.uk/3ds/darksec-chat.zip	output	/darksec-chat.zip
+step	extractFile	file	/darksec-chat.zip	input	^darksecchat.cia	output	/darksecchat.cia
+step	installCia	file	/darksecchat.cia
+step	deleteFile	file	/darksecchat.cia
+step	deleteFile	file	/darksec-chat.zip

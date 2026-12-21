@@ -1,0 +1,7 @@
+notes	New: added tappable "Alarm set" / "Timer" indicators on the main screen, shown stacked below the title whenever active — tap either one to jump straight to its settings screen\n\nNew: added stepper (+/−) buttons to all time-editing fields in the Alarm and Timer screens, alongside the existing tap-to-increment behavior — supports both single taps and press-and-hold for fast scrolling\n\nFixed: stopping the timer's ringing alarm would incorrectly also disable a separately configured wake-up alarm — the two are now tracked independently
+script	OceanClock.3dsx	size	247 KiB
+step	downloadFile	file	https://github.com/Michele-3ds/OceanClock/releases/download/OceanClock1.01/OceanClock.3dsx	output	%3DSX%/OceanClock.3dsx
+script	OceanClock.cia	size	238 KiB
+step	downloadFile	file	https://github.com/Michele-3ds/OceanClock/releases/download/OceanClock1.01/OceanClock.cia	output	/OceanClock.cia
+step	installCia	file	/OceanClock.cia
+step	deleteFile	file	/OceanClock.cia

@@ -1,0 +1,5 @@
+notes	miaou
+script	OFF.cia	size	87 MiB
+step	downloadFile	file	https://github.com/fauxfennec/OFF3DS/releases/download/v1.0/OFF.cia	output	/OFF.cia
+step	installCia	file	/OFF.cia
+step	deleteFile	file	/OFF.cia

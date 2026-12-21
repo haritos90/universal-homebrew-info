@@ -1,0 +1,6 @@
+wiki	https://wiki.bartbash.com/wiki/index.php?title=Main_Page
+notes	the file you are supposed to open on the 3ds to play the game
+shot	https://db.universal-team.net/assets/images/screenshots/bart-bash/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/bart-bash/title-screen.png	Title screen
+script	bartbash.3dsx	size	15 MiB
+step	downloadFile	file	https://github.com/Jermurder/BartBash3ds/releases/download/1.67/bartbash.3dsx	output	%3DSX%/bartbash.3dsx

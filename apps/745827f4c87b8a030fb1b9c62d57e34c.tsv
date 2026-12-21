@@ -1,0 +1,6 @@
+notes	Just one meteorite falls. Debug Mode activated by default
+save	cia	sdmc:/3ds/data/TRekt/	data.sav		best score	yes	source
+script	TRekt_3D.cia	size	5 MiB
+step	downloadFile	file	https://github.com/Manurocker95/TRekt_3D/releases/download/1.0/TRekt_3D.cia	output	/TRekt_3D.cia
+step	installCia	file	/TRekt_3D.cia
+step	deleteFile	file	/TRekt_3D.cia

@@ -1,0 +1,12 @@
+notes	- Updated header to show build date\n- Updated instructions window with new wording and capitalization\n- Added error handling for `errno` errors\n  - Starting the queue when it is empty now uses the new `errno` error handler\n- Code formatting is now much more consistent\n- CIA installation can now be canceled by pressing B\n- A prompt is now shown when a CIA installs or cancels successfully (not shown when installing from queue)\n- "Empty folder" screen has been updated\n- Red text is now brighter and easier to read\n- CIA download progress now works properly
+shot	https://db.universal-team.net/assets/images/screenshots/cia-installer/error-message.png	Error message
+shot	https://db.universal-team.net/assets/images/screenshots/cia-installer/file-list.png	File list
+shot	https://db.universal-team.net/assets/images/screenshots/cia-installer/install-menu.png	Install menu
+shot	https://db.universal-team.net/assets/images/screenshots/cia-installer/install-success.png	Install success
+shot	https://db.universal-team.net/assets/images/screenshots/cia-installer/installing.png	Installing
+script	CIA-Installer.3dsx	size	960 KiB
+step	downloadFile	file	https://github.com/Zachary-Rude/CIA-Installer/releases/download/v1.1.0/CIA-Installer.3dsx	output	%3DSX%/CIA-Installer.3dsx
+script	CIA-Installer.cia	size	1005 KiB
+step	downloadFile	file	https://github.com/Zachary-Rude/CIA-Installer/releases/download/v1.1.0/CIA-Installer.cia	output	/CIA-Installer.cia
+step	installCia	file	/CIA-Installer.cia
+step	deleteFile	file	/CIA-Installer.cia

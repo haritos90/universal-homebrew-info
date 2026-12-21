@@ -1,0 +1,7 @@
+notes	# Plustendo App\n\n**Configure and manage Plustendo on your 3DS**\n\nPlustendo App is a homebrew application that allows you to configure Plustendo on your Nintendo 3DS. It provides an easy to use interface for applying DNS settings, managing your display name; viewing active game lobbies and the games currently available to play with Plustendo.\n\n## Changelog\n- Fixed a bug where updating would reboot the console instead of returning to the console menu\n- Fixed connection issues\n- Improved connection stability\n\n## Disclaimer\n\nPlustendo is an independent, community-driven project and is **not affiliated with, endorsed by, or officially connected to Nintendo or Pretendo** in any way. All trademarks and registered trademarks are the property of their respective owners.\n\n## Credits and installation tutorial can be found at [Github Page][0] or [Plustendo.com][1]\n\n[0]: https://github.com/Plustendo/PlustendoApp/\n[1]: https://plustendo.com
+script	PlustendoApp.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Plustendo/PlustendoApp/releases/download/1.0.1/PlustendoApp.3dsx	output	%3DSX%/PlustendoApp.3dsx
+script	PlustendoApp.cia	size	900 KiB
+step	downloadFile	file	https://github.com/Plustendo/PlustendoApp/releases/download/1.0.1/PlustendoApp.cia	output	/PlustendoApp.cia
+step	installCia	file	/PlustendoApp.cia
+step	deleteFile	file	/PlustendoApp.cia

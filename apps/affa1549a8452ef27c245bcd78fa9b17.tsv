@@ -1,0 +1,10 @@
+notes	## What's Changed\n* Fixed vertically flipped PNG exports (#33, #37)\n* Switched brush size to diameter and fixed 1px pen drawing (#24, #35, #36)\n\n**Full Changelog**: https://github.com/natsuneco/magic-draw/compare/v2.1.0...v2.2.0
+shot	https://db.universal-team.net/assets/images/screenshots/magic-draw/color-palette.png	Color palette
+shot	https://db.universal-team.net/assets/images/screenshots/magic-draw/layer-menu.png	Layer menu
+shot	https://db.universal-team.net/assets/images/screenshots/magic-draw/title-menu.png	Title menu
+script	magic-draw.3dsx	size	541 KiB
+step	downloadFile	file	https://github.com/natsuneco/magic-draw/releases/download/v2.2.0/magic-draw.3dsx	output	%3DSX%/magic-draw.3dsx
+script	magic-draw.cia	size	616 KiB
+step	downloadFile	file	https://github.com/natsuneco/magic-draw/releases/download/v2.2.0/magic-draw.cia	output	/magic-draw.cia
+step	installCia	file	/magic-draw.cia
+step	deleteFile	file	/magic-draw.cia

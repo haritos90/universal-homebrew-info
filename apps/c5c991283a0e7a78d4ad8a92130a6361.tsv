@@ -1,0 +1,24 @@
+wiki	https://github.com/Universal-Team/3DEins/wiki
+notes	## DSEins, the NDS version of 3DEins is now included as well!\n\n## What's new?\n\n### DSEins\n- Add the initial release of DSEins, the NDS version of 3DEins! This is it's first release, so it could be buggy, feel free to report bugs, if there are any on the issue section or on the Universal-Server [here][0].\nNOTE: This release is NOT really much graphical, but the next version will be better for sure.\n\n### 3DEins\n- Add a draw and play animation (can be enabled / disabled in the Settings.)\n\n### 3DEins & DSEins\n- Use DSEins / 3DEins-Core which is made by me, StackZ. The core includes a proper cardset of 108 cards.. like the regular game! So that way.. you cannot have like 6 times Draw 4 which is a nice improvement to the old version!\n\n- Added Single Player mode with AI!\n\n- Full Translations of: Bruh, English, French, German, Italian, Japanese, Polish, Portuguese and Russian!\n\n## How to update\n### DSEins\n* Download `DSEins.nds` and put it to your SD Card.\n* Start it using Twilight Menu++ or whatever you like.\n**3DS User: You can install the CIA as well, but you need the NDS file as well into the root or at `sd:/_nds/DSEins/`.**\n\n### 3DEins\n* Download `3DEins.3dsx` or `3DEins.cia` and put it to your SD Card.\n* If downloading the CIA, install it using FBI. If 3dsx, open it using the Homebrew Launcher.\n\n### We hope you enjoy using DSEins & 3DEins v0.2.0! ~Universal-Team\n\n[0]: https://discord.gg/KDJCfGF
+shot	https://db.universal-team.net/assets/images/screenshots/3deins/char-selection.png	Char selection
+shot	https://db.universal-team.net/assets/images/screenshots/3deins/ingame.png	Ingame
+shot	https://db.universal-team.net/assets/images/screenshots/3deins/main-menu.png	Main menu
+save	any	sdmc:/3ds/3DEins/	Settings.json|SaveData.dat	sets/	settings and the player profile; no scores	yes	source
+script	3DEins.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Universal-Team/3DEins/releases/download/v0.2.0/3DEins.3dsx	output	%3DSX%/3DEins.3dsx
+script	3DEins.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Universal-Team/3DEins/releases/download/v0.2.0/3DEins.cia	output	/3DEins.cia
+step	installCia	file	/3DEins.cia
+step	deleteFile	file	/3DEins.cia
+script	DSEins.nds	size	907 KiB
+step	downloadFile	file	https://github.com/Universal-Team/3DEins/releases/download/v0.2.0/DSEins.nds	output	%NDS%/DSEins.nds
+script	DSEins.nds.cia	size	921 KiB
+step	downloadFile	file	https://github.com/Universal-Team/3DEins/releases/download/v0.2.0/DSEins.nds.cia	output	/DSEins.nds.cia
+step	installCia	file	/DSEins.nds.cia
+step	deleteFile	file	/DSEins.nds.cia
+script	[git] 3DEins.3dsx	size	1 MiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/3DEins/releases/download/git/3DEins.3dsx	output	%3DSX%/3DEins.3dsx
+script	[git] 3DEins.cia	size	1 MiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/3DEins/releases/download/git/3DEins.cia	output	/3DEins.cia
+step	installCia	file	/3DEins.cia
+step	deleteFile	file	/3DEins.cia

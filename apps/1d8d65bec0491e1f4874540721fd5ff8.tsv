@@ -1,0 +1,24 @@
+wiki	https://github.com/Epicpkmn11/WordleDS/wiki
+notes	This is a very minor release, but it does fix a rather important bug.\n\n- Fixes mods not being usable because the git release tag was included in the version number...\n- Adds support for melonDS without DLDI and I suppose dslink by downloading words to RAM if no SD is found\n- Updates bundled words to all include all currently available\n\n---\n\n`WordleDS.nds` and `WordleDS.dsi` are identical except that the `.dsi` build has a title ID so it can be installed using [NTM][0] while the `.nds` build doesn't so it works on flashcards. The `.cia` build can be used to install to the 3DS HOME Menu. Here's QRs for FBI and dsidl:\n\n| WordleDS.cia | WordleDS.dsi |\n| ------------ | ------------ |\n| ![QR for WordleDS.cia][cia-qr] | ![QR for WordleDS.dsi][dsi-qr] |\n\n[cia-qr]: https://github.com/user-attachments/assets/f486f652-d8c0-4f3b-8a50-9eeecd249aef\n[dsi-qr]: https://github.com/user-attachments/assets/ba7326f5-2140-40fc-bb0e-67ffbb23ff6a\n\n[0]: https://github.com/Epicpkmn11/NTM/releases
+shot	https://db.universal-team.net/assets/images/screenshots/wordle-ds/how-to-play.png	How to play
+shot	https://db.universal-team.net/assets/images/screenshots/wordle-ds/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/wordle-ds/settings.png	Settings
+shot	https://db.universal-team.net/assets/images/screenshots/wordle-ds/statistics.png	Statistics
+save	cia	sdmc:/_nds/WordleDS/Wordle DS/	stats.json|stats_infinite.json	share.txt|music.msl	statistics and streak	yes	source
+script	WordleDS.cia
+step	downloadRelease	file	WordleDS.cia	output	/WordleDS.cia	repo	Epicpkmn11/WordleDS
+step	downloadFile	file	https://wordle.xn--rck9c.xn--tckwe/words.php?mode=mod.json	output	/_nds/WordleDS/Wordle DS/mod.json
+step	installCia	file	/WordleDS.cia
+step	deleteFile	file	/WordleDS.cia
+script	WordleDS.dsi
+step	downloadRelease	file	WordleDS.dsi	output	%NDS%/WordleDS.dsi	repo	Epicpkmn11/WordleDS
+step	downloadFile	file	https://wordle.xn--rck9c.xn--tckwe/words.php?mode=mod.json	output	/_nds/WordleDS/Wordle DS/mod.json
+script	WordleDS.nds
+step	downloadRelease	file	WordleDS.nds	output	%NDS%/WordleDS.nds	repo	Epicpkmn11/WordleDS
+step	downloadFile	file	https://wordle.xn--rck9c.xn--tckwe/words.php?mode=mod.json	output	/_nds/WordleDS/Wordle DS/mod.json
+script	[extra] Update word list
+step	downloadFile	file	https://wordle.xn--rck9c.xn--tckwe/words.php?mode=mod.json	output	/_nds/WordleDS/Wordle DS/mod.json
+script	[twlmenu boxart] KWRA.png
+step	downloadFile	file	https://raw.githubusercontent.com/Epicpkmn11/WordleDS/main/resources/boxart/WordleDS.nds.png	output	/_nds/TWiLightMenu/boxart/KWRA.png
+script	[twlmenu boxart] WordleDS.nds.png
+step	downloadFile	file	https://raw.githubusercontent.com/Epicpkmn11/WordleDS/main/resources/boxart/WordleDS.nds.png	output	/_nds/TWiLightMenu/boxart/WordleDS.nds.png

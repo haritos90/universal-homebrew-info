@@ -1,0 +1,11 @@
+notes	forked to provide release for use in tinyDB\nThanks MrCheeze
+shot	https://db.universal-team.net/assets/images/screenshots/gytb/while-running.png	While running
+script	GYTB.3dsx
+step	downloadRelease	file	GYTB_hax.zip	output	/GYTB_hax.zip	repo	MechanicalDragon0687/GYTB
+step	extractFile	file	/GYTB_hax.zip	input		output	/
+step	move	new	%3DSX%/GYTB.3dsx	old	/3ds/GYTB/GYTB.3dsx
+step	deleteFile	file	/GYTB_hax.zip
+script	GYTB.cia	size	290 KiB
+step	downloadFile	file	https://github.com/MechanicalDragon0687/GYTB/releases/download/1.0/GYTB.cia	output	/GYTB.cia
+step	installCia	file	/GYTB.cia
+step	deleteFile	file	/GYTB.cia

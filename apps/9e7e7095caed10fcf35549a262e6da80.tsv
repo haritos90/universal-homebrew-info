@@ -1,0 +1,10 @@
+notes	+ Fixed minor sprite issue\n + Made a `.cia` for those that want a home menu shortcut\n\nsound used for the banner is: \nhttps://freesound.org/people/NXRT/sounds/648212/\n(yes ill credit even if its CC0)
+shot	https://db.universal-team.net/assets/images/screenshots/3diceroller/credits.png	Credits
+shot	https://db.universal-team.net/assets/images/screenshots/3diceroller/d12.png	D12
+shot	https://db.universal-team.net/assets/images/screenshots/3diceroller/d20.png	D20
+script	3DiceRoll.cia	size	8 MiB
+step	downloadFile	file	https://github.com/t0xid/3DiceRoller/releases/download/v1.1.1/3DiceRoll.cia	output	/3DiceRoll.cia
+step	installCia	file	/3DiceRoll.cia
+step	deleteFile	file	/3DiceRoll.cia
+script	3ds_d20_roll.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/t0xid/3DiceRoller/releases/download/v1.1.1/3ds_d20_roll.3dsx	output	%3DSX%/3ds_d20_roll.3dsx

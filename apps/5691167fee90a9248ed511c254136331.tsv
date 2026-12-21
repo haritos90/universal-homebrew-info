@@ -1,0 +1,8 @@
+notes	This update brings many improvements over the initial release, mostly:\n* Performance improvements\n* Fixed graphics issues relating to blending (particles look nice now)\n* Fixed main menu crash\n* Added minimap on lower screen\n* Many other fixes and improvements\n\n### Note:\nDSP firmware must be present at `sdmc:/3ds/dspfirm.cdc`. This can be obtained by using [Luma3DS][0] - select "Miscellaneous options..." in the Rosalina menu then "Dump DSP firmware" from there. If running on an emulator, you can simply copy an empty file named `dspfirm.cdc` to a folder named `3ds` on your virtual SD card.\n\n[0]: https://github.com/LumaTeam/Luma3DS
+shot	https://db.universal-team.net/assets/images/screenshots/cro-mag-rally/race-1.png	Race 1
+shot	https://db.universal-team.net/assets/images/screenshots/cro-mag-rally/race-2.png	Race 2
+shot	https://db.universal-team.net/assets/images/screenshots/cro-mag-rally/race-3.png	Race 3
+shot	https://db.universal-team.net/assets/images/screenshots/cro-mag-rally/race-4.png	Race 4
+save	3dsx	./CroMagRally/	Scoreboard	Prefs	scoreboard records	yes	source
+script	CroMagRally.3dsx	size	91 MiB
+step	downloadFile	file	https://github.com/carrotcreamsoup/CroMagRally/releases/download/3ds-v1.1.0/CroMagRally.3dsx	output	%3DSX%/CroMagRally.3dsx

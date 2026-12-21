@@ -1,0 +1,9 @@
+notes	- Opus support (by @l1npengtul)\n- Plugin system and offline [scrobbler.log][0] support\n\n[0]: https://web.archive.org/web/20161207115744/http://www.audioscrobbler.net/wiki/Portable_Player_Logging
+shot	https://db.universal-team.net/assets/images/screenshots/pomegranate/menu.png	Menu
+shot	https://db.universal-team.net/assets/images/screenshots/pomegranate/playing.png	Playing
+script	pomegranate.3dsx	size	5 MiB
+step	downloadFile	file	https://github.com/sheepy0125/pomegranate/releases/download/v1.1.5/pomegranate.3dsx	output	%3DSX%/pomegranate.3dsx
+script	pomegranate.cia	size	4 MiB
+step	downloadFile	file	https://github.com/sheepy0125/pomegranate/releases/download/v1.1.5/pomegranate.cia	output	/pomegranate.cia
+step	installCia	file	/pomegranate.cia
+step	deleteFile	file	/pomegranate.cia

@@ -1,0 +1,15 @@
+notes	## Install\n\n1. Download `3ds_cli.zip` below and extract it.\n2. Copy `Image` to the root of your SD card.\n3. Copy your console's file from the zip:\n\n| Console | Copy this | To here |\n|---|---|---|\n| 3DS | `3ds/3ds-cli.3dsx` | `sdmc:/3ds/3ds-cli/` |\n| Wii U | `wiiu/3ds-cli.wuhb` | `sd:/wiiu/apps/` |\n| Switch | `switch/3ds-cli.nro` | `sdmc:/switch/` |\n| Wii | `wii/3ds-cli.dol` | `sd:/apps/3ds-cli/boot.dol` |\n| PSP | `psp/EBOOT.PBP` | `ms0:/PSP/GAME/3ds-cli/` |\n| PS Vita | `vita/3ds-cli.vpk` | install with VitaShell |\n| GameCube | `gamecube/3ds-cli.dol` | anywhere Swiss can reach |\n| PS3 | `ps3/3ds-cli.pkg` | install it from the XMB |\n\nThat's it. The other zips below are for the Homebrew App Store\nto install from, not for copying by hand.
+script	3ds-cli.3dsx	size	60 MiB
+step	downloadFile	file	https://github.com/cmdada/3DS-CLI/releases/download/5.3.3/3ds_cli.zip	output	/3ds_cli.zip
+step	extractFile	file	/3ds_cli.zip	input	^3ds/3ds-cli.3dsx	output	%3DSX%/3ds-cli.3dsx
+step	extractFile	file	/3ds_cli.zip	input	^Image	output	/Image
+step	deleteFile	file	/3ds_cli.zip
+script	3ds-cli.cia	size	60 MiB
+step	downloadFile	file	https://github.com/cmdada/3DS-CLI/releases/download/5.3.3/3ds_cli.zip	output	/3ds_cli.zip
+step	extractFile	file	/3ds_cli.zip	input	^3ds/3ds-cli.cia	output	/3ds-cli.cia
+step	installCia	file	/3ds-cli.cia
+step	deleteFile	file	/3ds-cli.cia
+step	extractFile	file	/3ds_cli.zip	input	^Image	output	/Image
+step	deleteFile	file	/3ds_cli.zip
+script	Image	size	56 MiB
+step	downloadFile	file	https://github.com/cmdada/3DS-CLI/releases/download/5.3.3/Image	output	/Image

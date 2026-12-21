@@ -1,0 +1,8 @@
+notes	Now on PSVita!
+save	any	sdmc:/3ds/scratch-everywhere/	Settings.json|*.sb3.json|cloud-username.txt		runtime settings	yes	source
+script	tuxpaddle.3dsx	size	34 MiB
+step	downloadFile	file	https://github.com/git-effl/Tux-Paddle/releases/download/v1.3/tuxpaddle.3dsx	output	%3DSX%/tuxpaddle.3dsx
+script	tuxpaddle.cia	size	32 MiB
+step	downloadFile	file	https://github.com/git-effl/Tux-Paddle/releases/download/v1.3/tuxpaddle.cia	output	/tuxpaddle.cia
+step	installCia	file	/tuxpaddle.cia
+step	deleteFile	file	/tuxpaddle.cia

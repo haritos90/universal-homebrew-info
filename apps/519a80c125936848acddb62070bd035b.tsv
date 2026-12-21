@@ -1,0 +1,11 @@
+notes	[Bugs Fixed]\n- Shooting while using mega cannon\n\n![][0]\n\n\n[0]: https://chart.googleapis.com/chart?chs=250x250&cht=qr&chl=https%3A%2F%2Fdl.dropboxusercontent.com%2Fu%2F97639347%2FTurtleInvaders.cia
+script	TurtleInvaders.3dsx	size	5 MiB
+step	downloadFile	file	https://github.com/TurtleP/TurtleInvaders/releases/download/v1.0.2/TurtleInvaders.zip	output	/TurtleInvaders.zip
+step	extractFile	file	/TurtleInvaders.zip	input	^TurtleInvaders.3dsx	output	%3DSX%/TurtleInvaders.3dsx
+step	deleteFile	file	/TurtleInvaders.zip
+script	TurtleInvaders.cia	size	5 MiB
+step	downloadFile	file	https://github.com/TurtleP/TurtleInvaders/releases/download/v1.0.2/TurtleInvaders.zip	output	/TurtleInvaders.zip
+step	extractFile	file	/TurtleInvaders.zip	input	^TurtleInvaders.cia	output	/TurtleInvaders.cia
+step	installCia	file	/TurtleInvaders.cia
+step	deleteFile	file	/TurtleInvaders.cia
+step	deleteFile	file	/TurtleInvaders.zip

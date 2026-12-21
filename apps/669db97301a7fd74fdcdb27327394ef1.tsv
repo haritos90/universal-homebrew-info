@@ -1,0 +1,5 @@
+notes	-fixes some stuff\n-improved functionality\n-profile walls added\n-u can share music now
+script	ChatNow.cia	size	55 MiB
+step	downloadFile	file	https://github.com/jamesrhg/chatnow/releases/download/v1.0.4/ChatNow.cia	output	/ChatNow.cia
+step	installCia	file	/ChatNow.cia
+step	deleteFile	file	/ChatNow.cia

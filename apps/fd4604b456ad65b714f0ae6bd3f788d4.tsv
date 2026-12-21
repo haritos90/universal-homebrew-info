@@ -1,0 +1,4 @@
+notes	Patch for error 0xf9605002
+script	0004013000004202.ips
+step	promptMessage	count	1	message	This patch requires at least v13 of Luma3DS with\n"Enable loading external FIRMs and modules" enabled.\nDo you want to continue installation?
+step	downloadRelease	file	0004013000004202.ips	output	/luma/sysmodules/0004013000004202.ips	repo	SNBeast/qtmStub

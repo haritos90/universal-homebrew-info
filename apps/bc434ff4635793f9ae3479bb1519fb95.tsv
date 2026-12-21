@@ -1,0 +1,7 @@
+notes	This release is a backup of the original FBI repository's 2.6.1 release.
+script	FBI.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/nh-server/FBI-NH/releases/download/2.6.1/FBI.3dsx	output	%3DSX%/FBI.3dsx
+script	FBI.cia	size	1 MiB
+step	downloadFile	file	https://github.com/nh-server/FBI-NH/releases/download/2.6.1/FBI.cia	output	/FBI.cia
+step	installCia	file	/FBI.cia
+step	deleteFile	file	/FBI.cia

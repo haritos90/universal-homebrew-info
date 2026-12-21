@@ -1,0 +1,7 @@
+notes	# just changed the unique id to be unique as i left the test id in the rsf file .\n### if you want the changelog click on release 1.1 as it had real changes.
+script	gbemu-3ds.3dsx	size	432 KiB
+step	downloadFile	file	https://github.com/TS-DEV-DEBUG-V2/GBEMU43DS/releases/download/v1.2/gbemu-3ds.3dsx	output	%3DSX%/gbemu-3ds.3dsx
+script	gbemu-3ds.cia	size	368 KiB
+step	downloadFile	file	https://github.com/TS-DEV-DEBUG-V2/GBEMU43DS/releases/download/v1.2/gbemu-3ds.cia	output	/gbemu-3ds.cia
+step	installCia	file	/gbemu-3ds.cia
+step	deleteFile	file	/gbemu-3ds.cia

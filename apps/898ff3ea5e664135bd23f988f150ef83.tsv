@@ -1,0 +1,23 @@
+wiki	https://github.com/Universal-Team/3DVier/wiki
+notes	## Now it's time for [3DEins][0]'s good friend: 3DVier!**\n\n> 3DVier is a Connect Four clone for Nintendo 3DS.\n\n**What has been added?**\n- Game is fully playable. (Right now only Multiplayer on one console.)\n- Multi Language support. (Right now English & German only.)\n\nBasically.. this is the initial Release, so it doesn't have much to Mention on the first Release.\n\n[Stack-Store][1]'s UniStore will be updated in a bit, so you can download 3DVier by using [Universal-Updater][2]!\n\nIf you like to see Screenshots, take a look inside the Screenshots Directory of this repository or look at the ReadMe.\n\nI hope you have fun with 3DVier and enjoy using it! ~SuperSaiyajinStackZ\n\n[0]: https://github.com/Universal-Team/3DEins\n[1]: https://github.com/SuperSaiyajinStackZ/Stack-Store\n[2]: https://github.com/Universal-Team/Universal-Updater
+shot	https://db.universal-team.net/assets/images/screenshots/3dvier/char-selection.png	Char selection
+shot	https://db.universal-team.net/assets/images/screenshots/3dvier/color-settings.png	Color settings
+shot	https://db.universal-team.net/assets/images/screenshots/3dvier/credits.png	Credits
+shot	https://db.universal-team.net/assets/images/screenshots/3dvier/in-game.png	In game
+shot	https://db.universal-team.net/assets/images/screenshots/3dvier/keyboard.png	Keyboard
+shot	https://db.universal-team.net/assets/images/screenshots/3dvier/lang-selection.png	Lang selection
+shot	https://db.universal-team.net/assets/images/screenshots/3dvier/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/3dvier/ui-settings.png	Ui settings
+save	any	sdmc:/3ds/3DVier/	Settings.json		language and other settings	unknown	source
+script	3DVier.3dsx	size	903 KiB
+step	downloadFile	file	https://github.com/Universal-Team/3DVier/releases/download/v0.1.0/3DVier.3dsx	output	%3DSX%/3DVier.3dsx
+script	3DVier.cia	size	696 KiB
+step	downloadFile	file	https://github.com/Universal-Team/3DVier/releases/download/v0.1.0/3DVier.cia	output	/3DVier.cia
+step	installCia	file	/3DVier.cia
+step	deleteFile	file	/3DVier.cia
+script	[git] 3DVier.3dsx	size	687 KiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/3DVier/releases/download/git/3DVier.3dsx	output	%3DSX%/3DVier.3dsx
+script	[git] 3DVier.cia	size	656 KiB	type	git
+step	downloadFile	file	https://github.com/Universal-Team/3DVier/releases/download/git/3DVier.cia	output	/3DVier.cia
+step	installCia	file	/3DVier.cia
+step	deleteFile	file	/3DVier.cia

@@ -1,0 +1,4 @@
+notes	Initial release of the game! Create a github issue if you encounter issues or have suggestions! Please attach a picture of the error or crash if you get one!\n\nCIA files are not supported by Love Potion.\n\nSimply add the 3dsx file to your <code>3ds</code> folder on your sd card and open it from the Homebrew Launcher!\n\nThe game does not work on azahar, don't create issues about it, it was created for real hardware. If you want to play it on PC clone the repo and run love2d from the cloned directory.
+shot	https://db.universal-team.net/assets/images/screenshots/custom-yacht-3ds/screenshot1.png	Screenshot1
+script	Custom-Yacht-3ds.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/chalenged/custom-yacht-3ds/releases/download/v1.0.0/Custom-Yacht-3ds.3dsx	output	%3DSX%/Custom-Yacht-3ds.3dsx

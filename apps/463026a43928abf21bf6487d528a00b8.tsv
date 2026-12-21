@@ -1,0 +1,11 @@
+save	any	sdmc:/3ds/ZeldaPicross/save/	zpicross*.dat|system.dat		puzzle progress, and settings and records in system.dat	yes	source
+script	[prerelease] ZeldaPicross.3dsx	size	22 MiB	type	prerelease
+step	downloadFile	file	https://github.com/nop90/ZeldaPicross/releases/download/v1%2C0RC/ZeldaPicross.1.0RC.zip	output	/ZeldaPicross.1.0RC.zip
+step	extractFile	file	/ZeldaPicross.1.0RC.zip	input	^ZeldaPicross/ZeldaPicross.3dsx	output	%3DSX%/ZeldaPicross.3dsx
+step	deleteFile	file	/ZeldaPicross.1.0RC.zip
+script	[prerelease] ZeldaPicross.cia	size	22 MiB	type	prerelease
+step	downloadFile	file	https://github.com/nop90/ZeldaPicross/releases/download/v1%2C0RC/ZeldaPicross.1.0RC.zip	output	/ZeldaPicross.1.0RC.zip
+step	extractFile	file	/ZeldaPicross.1.0RC.zip	input	^ZeldaPicross.cia	output	/ZeldaPicross.cia
+step	installCia	file	/ZeldaPicross.cia
+step	deleteFile	file	/ZeldaPicross.cia
+step	deleteFile	file	/ZeldaPicross.1.0RC.zip

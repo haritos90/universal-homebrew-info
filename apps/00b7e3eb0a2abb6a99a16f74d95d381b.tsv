@@ -1,0 +1,11 @@
+notes	This fixes issues #2 and #3, thanks to @XT-8147 for reporting.
+script	SpecializeMii.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/phijor/SpecializeMii/releases/download/0.1.4/SpecializeMii.zip	output	/SpecializeMii.zip
+step	extractFile	file	/SpecializeMii.zip	input	^3ds-arm/3ds/SpecializeMii/SpecializeMii.3dsx	output	%3DSX%/SpecializeMii.3dsx
+step	deleteFile	file	/SpecializeMii.zip
+script	SpecializeMii.cia	size	1 MiB
+step	downloadFile	file	https://github.com/phijor/SpecializeMii/releases/download/0.1.4/SpecializeMii.zip	output	/SpecializeMii.zip
+step	extractFile	file	/SpecializeMii.zip	input	^3ds-arm/SpecializeMii.cia	output	/SpecializeMii.cia
+step	installCia	file	/SpecializeMii.cia
+step	deleteFile	file	/SpecializeMii.cia
+step	deleteFile	file	/SpecializeMii.zip

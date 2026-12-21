@@ -1,0 +1,21 @@
+notes	Changelog:\n- HUGE performance increase thanks to mipmapping\n- stereoscopic 3D rendering\n- initial CIA support\n- fixed graphics glitch that was caused by uninitialized GPU shadow state registers\n- fixed fog color\n- fixed hole in GFZ2\n- fixed crash when DSP firmware is missing\n- ... other miscellaneous fixes
+save	3dsx	./	gamedata.dat|srb2sav*.ssg|replay/	config.cfg|*.srb|*.pk3|DOWNLOAD/	unlocks, emblems and saved games	unknown	inferred
+save	cia	sdmc:/3ds/srb2_3ds/	gamedata.dat|srb2sav*.ssg|replay/	config.cfg|*.srb|*.pk3|DOWNLOAD/	unlocks, emblems and saved games	unknown	inferred
+script	[REQUIRED ONCE] assets
+step	mkdir	directory	/3ds/srb2_3ds/
+step	downloadFile	file	https://github.com/mazmazz/SRB2/releases/download/SRB2_assets/SRB2-v2122-assets.7z	output	/3ds/SRB2-v2122-assets.7z
+step	extractFile	file	/3ds/SRB2-v2122-assets.7z	input		output	/3ds/srb2_3ds/
+step	deleteFile	file	/3ds/SRB2-v2122-assets.7z
+step	downloadFile	file	https://github.com/mazmazz/SRB2/releases/download/SRB2_assets/SRB2-v2122-optional-assets.7z	output	/3ds/SRB2-v2122-optional-assets.7z
+step	extractFile	file	/3ds/SRB2-v2122-optional-assets.7z	input		output	/3ds/srb2_3ds/
+step	deleteFile	file	/3ds/SRB2-v2122-optional-assets.7z
+script	srb2_3ds.3dsx
+step	downloadRelease	file	srb2_3ds.*\\.zip	includePrereleases	false	output	/srb2_3ds.zip	repo	derrekr/srb2_3ds
+step	extractFile	file	/srb2_3ds.zip	input	^srb2_3ds.3dsx	output	%3DSX%/srb2_3ds.3dsx
+step	deleteFile	file	/srb2_3ds.zip
+script	srb2_3ds.cia
+step	downloadRelease	file	srb2_3ds.*\\.zip	includePrereleases	false	output	/srb2_3ds.zip	repo	derrekr/srb2_3ds
+step	extractFile	file	/srb2_3ds.zip	input	^srb2_3ds.cia	output	/srb2_3ds.cia
+step	installCia	file	/srb2_3ds.cia
+step	deleteFile	file	/srb2_3ds.zip
+step	deleteFile	file	/srb2_3ds.cia

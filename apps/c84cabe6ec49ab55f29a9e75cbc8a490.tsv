@@ -1,0 +1,8 @@
+wiki	https://github.com/Omega-Numworks/Omega/wiki
+notes	`NOTE`: The 3DS, Web and Android files are still on Omega 1.22.1.
+script	simulator.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Omega-Numworks/Omega/releases/download/O1.22.1-E15/simulator.3dsx	output	%3DSX%/simulator.3dsx
+script	simulator.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Omega-Numworks/Omega/releases/download/O1.22.1-E15/simulator.cia	output	/simulator.cia
+step	installCia	file	/simulator.cia
+step	deleteFile	file	/simulator.cia

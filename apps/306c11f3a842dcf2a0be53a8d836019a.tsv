@@ -1,0 +1,12 @@
+notes	- Used a bigger font\n- Fixed a bug typing on ther virtual keyboard in the Hall of Fame for tactica mode\n- Added a very simple AI to play vs CPU in multiplayer mode\n- Added CIA version
+save	any	sdmc:/3ds/Biniax2/	autosave.bnx2|hof.bnx2	config.bnx2	game in progress and high scores	yes	source
+script	[prerelease] Biniax2.3dsx	size	17 MiB	type	prerelease
+step	downloadFile	file	https://github.com/nop90/Biniax2-3DS/releases/download/V0.4alpha/Biniax2_3DSX.v0.4.zip	output	/Biniax2_3DSX.v0.4.zip
+step	extractFile	file	/Biniax2_3DSX.v0.4.zip	input	^Biniax2/Biniax2.3dsx	output	%3DSX%/Biniax2.3dsx
+step	deleteFile	file	/Biniax2_3DSX.v0.4.zip
+script	[prerelease] Biniax2.cia	size	17 MiB	type	prerelease
+step	downloadFile	file	https://github.com/nop90/Biniax2-3DS/releases/download/V0.4alpha/Biniax2_CIA.v0.4.zip	output	/Biniax2_CIA.v0.4.zip
+step	extractFile	file	/Biniax2_CIA.v0.4.zip	input	^Biniax2.cia	output	/Biniax2.cia
+step	installCia	file	/Biniax2.cia
+step	deleteFile	file	/Biniax2.cia
+step	deleteFile	file	/Biniax2_CIA.v0.4.zip

@@ -1,0 +1,6 @@
+notes	Play SNES SPC-dumped files on your 3DS
+shot	https://db.universal-team.net/assets/images/screenshots/blargspc/menu.png	Menu
+script	blargSpc.3dsx	size	99 KiB
+step	downloadFile	file	https://github.com/DiscostewSM/blargSpc/releases/download/v0.1/blargSpc.zip	output	/blargSpc.zip
+step	extractFile	file	/blargSpc.zip	input	^blargSpc.3dsx	output	%3DSX%/blargSpc.3dsx
+step	deleteFile	file	/blargSpc.zip

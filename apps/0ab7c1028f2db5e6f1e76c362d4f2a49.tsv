@@ -1,0 +1,5 @@
+notes	### Added:\n- 3099 words\n- Everything that makes the game run
+shot	https://db.universal-team.net/assets/images/screenshots/wordle-terminal-3ds/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/wordle-terminal-3ds/results.png	Results
+script	HTWordleTerminal.3dsx	size	162 KiB
+step	downloadFile	file	https://github.com/TheHighTide/WordleTerminal3DS/releases/download/1.0.0/HTWordleTerminal.3dsx	output	%3DSX%/HTWordleTerminal.3dsx

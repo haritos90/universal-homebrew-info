@@ -1,0 +1,3 @@
+notes	This is the initial release.\n\nWARNING: This is in development. It can go wrong. You are responsible for making backups. This does not make its own backup of the target save currently.
+script	save-data-copy-tool.3dsx	size	191 KiB
+step	downloadFile	file	https://github.com/ihaveamac/save-data-copy-tool/releases/download/v0.1.0/save-data-copy-tool.3dsx	output	%3DSX%/save-data-copy-tool.3dsx
