@@ -1,0 +1,87 @@
+# universal-homebrew-info
+
+This is a collection of 3DS homebrew available in Universal-Updater's main UniStore, with their versions, metadata, and save locations. It lets a 3DS or tool check for updates and browse, search, and sort apps without downloading the full UniStore every time.
+
+Configured for the main UniStore only, collected from [Universal-DB](https://db.universal-team.net) (`universal-db.unistore`).
+
+## Files
+
+| File | Contents |
+| --- | --- |
+| [`homebrew.tsv`](homebrew.tsv) | One sorted line per 3DS app (header on line 1) |
+| [`apps/<hash>.tsv`](apps/) | Per-app details (release notes, screenshots, save paths, install steps), named by the first 32 hex digits of its own SHA-256 |
+| [`homebrew.sha256`](homebrew.sha256) | SHA-256 of `homebrew.tsv` (65 bytes) — if unchanged, the table hasn't changed |
+| [`homebrew.sha256.sig`](homebrew.sha256.sig) | Ed25519 signature of `homebrew.sha256`, verified with [`table.pub`](table.pub) |
+
+## The table
+
+[`homebrew.tsv`](homebrew.tsv) has one line per app, sorted by name. First line names the columns. Every app of the store with a 3DS download is listed.
+
+| Column | Holds |
+| --- | --- |
+| `name` | App title in the store |
+| `version` | Latest version as listed (e.g. `v5.3.0`) |
+| `released` | Release date (`YYYY-MM-DD`) |
+| `ids` | Hex Title IDs joined by `\|` |
+| `files` | Installed file paths joined by `\|` |
+| `author` | Author as listed in the store |
+| `categories` | Store categories joined by `\|` |
+| `licence` | License as listed in the store |
+| `stars` | GitHub star count (empty if none) |
+| `description` | Store description with whitespace collapsed |
+| `app` | Matching details filename in `apps/` (without `.tsv`) |
+| `saves` | Save storage verdict for homebrew games (`card`, `settings-only`, `none`, `unknown`, or empty if not judged) |
+
+`%3DSX%`, `%NDS%`, and `%FIRM%` in `files` and `apps/` are Universal-Updater's folder tokens (`/3ds`, SD root, and `/luma/payloads` by default).
+
+<details>
+<summary><strong>Per-app details format (<code>apps/&lt;hash&gt;.tsv</code>)</strong></summary>
+
+Each file is content-addressed by its filename hash (so it needs no separate signature). Lines are tab-separated (`\t`, `\n`, `\r`, `\\` escaped) in this order:
+
+| Line | Holds |
+| --- | --- |
+| `wiki`, address | App wiki URL |
+| `before`, message | Pre-install notice |
+| `notes`, text | Full release notes |
+| `shot`, address, caption | One line per screenshot |
+| `save`, form, path, files, not_save, holds, makes_folder, trust | One line per SD save location (see Save locations below) |
+| `script`, name, field, value, ... | One line per download option (e.g. `size`) |
+| `step`, kind, field, value, ... | Install steps in order (`downloadFile`, `installCia`, `deleteFile`, ...) |
+
+</details>
+
+<details>
+<summary><strong>Save locations (<code>saves.tsv</code>)</strong></summary>
+
+Universal-DB does not track where homebrew games store SD saves, so curated entries in [`saves.tsv`](saves.tsv) are merged into `homebrew.tsv` and `apps/` during each build.
+
+| `saves` value | Meaning |
+| --- | --- |
+| `card` | Game stores saves on the SD card; `save` lines in `apps/` list exact paths and patterns |
+| `settings-only` | Writes settings/config only, no game progress |
+| `none` | Writes no persistent save data |
+| `unknown` | Save path could not be confirmed from source or docs |
+| *(empty)* | Not judged (only games are audited; tools and emulators stay empty) |
+
+Each `save` line specifies `form` (`cia`, `3dsx`, `any`), `path` (`sdmc:/.../` or `./.../`), `files` and `not_save` glob patterns (`*`, `?`, trailing `/` for folders, case-insensitive, joined by `|`), `holds`, `makes_folder` (`yes`/`no`/`unknown`), and `trust` (`source`/`documentation`/`inferred`).
+
+</details>
+
+## Verifying updates
+
+```sh
+openssl pkeyutl -verify -pubin -inkey table.pub -rawin -in homebrew.sha256 -sigfile homebrew.sha256.sig
+test "$(openssl dgst -sha256 -r homebrew.tsv | cut -d ' ' -f 1)" = "$(cat homebrew.sha256)" && echo hash ok
+```
+
+Details files in `apps/` verify directly against their own filename hash.
+
+## Updates & credits
+
+- [`update.yml`](.github/workflows/update.yml) rebuilds `homebrew.tsv` and `apps/` from [Universal-DB](https://db.universal-team.net) (`universal-db.unistore`) and commits & signs updates only when data changes (public key in [`table.pub`](table.pub)).
+- Data source: [Universal-DB](https://db.universal-team.net) by Universal-Team.
+
+## License
+
+Table and scripts are licensed under GPL-3.0 ([`LICENSE`](LICENSE)).

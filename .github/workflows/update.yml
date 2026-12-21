@@ -1,0 +1,52 @@
+name: Update the table
+
+on:
+  schedule:
+    - cron: '20 * * * *'
+  workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: Accept a table that lost more than a tenth of its apps
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-table
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run offline test suite
+        run: bash tests/run.sh
+      - name: Build the table from the UniStore
+        env:
+          ALLOW_SHRINK: ${{ inputs.allow_shrink }}
+        run: ./build.sh
+      - name: Sign and commit when the table changed
+        env:
+          SIGNING_KEY: ${{ secrets.TABLE_SIGNING_KEY }}
+        run: |
+          if [ -z "$(git status --porcelain -- homebrew.tsv apps)" ] && [ -f homebrew.sha256.sig ]; then
+            echo "The table is unchanged."
+            exit 0
+          fi
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::The TABLE_SIGNING_KEY secret is missing, and the table is published only with its signature."
+            exit 1
+          fi
+          key="$RUNNER_TEMP/signing.pem"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$SIGNING_KEY" > "$key")
+          openssl pkeyutl -sign -inkey "$key" -rawin -in homebrew.sha256 -out homebrew.sha256.sig
+          openssl pkeyutl -verify -pubin -inkey table.pub -rawin -in homebrew.sha256 -sigfile homebrew.sha256.sig
+          git add --all -- homebrew.tsv homebrew.sha256 homebrew.sha256.sig apps
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m 'chore(data): update the table from the UniStore'
+          git push

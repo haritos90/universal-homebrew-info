@@ -1,0 +1,437 @@
+{
+  "storeContent": [
+    {
+      "AlphaQuest.3dsx": {
+        "script": [
+          {
+            "file": "https://example.invalid/AlphaQuest.3dsx",
+            "output": "%3DSX%/AlphaQuest.3dsx",
+            "type": "downloadFile"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "AlphaQuest.cia": {
+        "script": [
+          {
+            "file": "https://example.invalid/AlphaQuest.cia",
+            "type": "installCia"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "game"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "description": "A made-up app, Alpha Quest.",
+        "installed_files": [
+          "%3DSX%/alphaquest.3dsx"
+        ],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Alpha Quest",
+        "title_ids": [
+          655361
+        ],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    },
+    {
+      "BrickSmash.3dsx": {
+        "script": [
+          {
+            "file": "https://example.invalid/BrickSmash.3dsx",
+            "output": "%3DSX%/BrickSmash.3dsx",
+            "type": "downloadFile"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "BrickSmash.cia": {
+        "script": [
+          {
+            "file": "https://example.invalid/BrickSmash.cia",
+            "type": "installCia"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "game"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "description": "A made-up app, Brick Smash.",
+        "installed_files": [
+          "%3DSX%/BrickSmash.3dsx"
+        ],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Brick Smash",
+        "title_ids": [],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    },
+    {
+      "CobaltRun.3dsx": {
+        "script": [
+          {
+            "file": "https://example.invalid/CobaltRun.3dsx",
+            "output": "%3DSX%/CobaltRun.3dsx",
+            "type": "downloadFile"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "CobaltRun.cia": {
+        "script": [
+          {
+            "file": "https://example.invalid/CobaltRun.cia",
+            "type": "installCia"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "game"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "description": "A made-up app, Cobalt Run.",
+        "installed_files": [],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Cobalt Run",
+        "title_ids": [],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    },
+    {
+      "DeltaPad.3dsx": {
+        "script": [
+          {
+            "file": "https://example.invalid/DeltaPad.3dsx",
+            "output": "%3DSX%/DeltaPad.3dsx",
+            "type": "downloadFile"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "DeltaPad.cia": {
+        "script": [
+          {
+            "file": "https://example.invalid/DeltaPad.cia",
+            "type": "installCia"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "utility"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "description": "A made-up app, Delta Pad.",
+        "installed_files": [
+          "%3DSX%/deltapad.3dsx"
+        ],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Delta Pad",
+        "title_ids": [
+          655363
+        ],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    },
+    {
+      "EchoMaze.3dsx": {
+        "script": [
+          {
+            "file": "https://example.invalid/EchoMaze.3dsx",
+            "output": "%3DSX%/EchoMaze.3dsx",
+            "type": "downloadFile"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "EchoMaze.cia": {
+        "script": [
+          {
+            "file": "https://example.invalid/EchoMaze.cia",
+            "type": "installCia"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "game"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "description": "A made-up app, Echo Maze.",
+        "installed_files": [
+          "%3DSX%/echomaze.3dsx"
+        ],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Echo Maze",
+        "title_ids": [
+          655364
+        ],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    },
+    {
+      "FoxtrotRacer.3dsx": {
+        "script": [
+          {
+            "file": "https://example.invalid/FoxtrotRacer.3dsx",
+            "output": "%3DSX%/FoxtrotRacer.3dsx",
+            "type": "downloadFile"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "FoxtrotRacer.cia": {
+        "script": [
+          {
+            "file": "https://example.invalid/FoxtrotRacer.cia",
+            "type": "installCia"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "game"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "description": "A made-up app, Foxtrot Racer.",
+        "installed_files": [
+          "%3DSX%/foxtrot.3dsx"
+        ],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Foxtrot Racer",
+        "title_ids": [
+          655365
+        ],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    },
+    {
+      "GolfTour.3dsx": {
+        "script": [
+          {
+            "file": "https://example.invalid/GolfTour.3dsx",
+            "output": "%3DSX%/GolfTour.3dsx",
+            "type": "downloadFile"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "GolfTour.cia": {
+        "script": [
+          {
+            "file": "https://example.invalid/GolfTour.cia",
+            "type": "installCia"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "game"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "description": "A made-up app, Golf Tour.",
+        "installed_files": [
+          "%3DSX%/GolfTour.3dsx"
+        ],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Golf Tour",
+        "title_ids": [],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    },
+    {
+      "IrisDuo.3dsx": {
+        "script": [
+          {
+            "file": "https://example.invalid/IrisDuo.3dsx",
+            "output": "%3DSX%/IrisDuo.3dsx",
+            "type": "downloadFile"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "IrisDuo.cia": {
+        "script": [
+          {
+            "file": "https://example.invalid/IrisDuo.cia",
+            "type": "installCia"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "game"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "description": "A made-up app, Iris Duo.",
+        "installed_files": [
+          "%3DSX%/irisduo.3dsx"
+        ],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Iris Duo",
+        "title_ids": [
+          655369
+        ],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    },
+    {
+      "IrisDuoPlus.3dsx": {
+        "script": [
+          {
+            "file": "https://example.invalid/IrisDuoPlus.3dsx",
+            "output": "%3DSX%/IrisDuoPlus.3dsx",
+            "type": "downloadFile"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "IrisDuoPlus.cia": {
+        "script": [
+          {
+            "file": "https://example.invalid/IrisDuoPlus.cia",
+            "type": "installCia"
+          }
+        ],
+        "size": "1 MiB"
+      },
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "game"
+        ],
+        "console": [
+          "3DS"
+        ],
+        "description": "A made-up app, Iris Duo Plus.",
+        "installed_files": [],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Iris Duo Plus",
+        "title_ids": [
+          655369
+        ],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    },
+    {
+      "info": {
+        "author": "Made Up",
+        "category": [
+          "game"
+        ],
+        "console": [
+          "NDS"
+        ],
+        "description": "A made-up app, Zulu Quest.",
+        "installed_files": [
+          "%NDS%/zulu.nds"
+        ],
+        "last_updated": "2026-01-02 at 10:00 (UTC)",
+        "license": "mit",
+        "preinstall_message": "",
+        "releasenotes": "",
+        "screenshots": [],
+        "stars": 1,
+        "title": "Zulu Quest",
+        "title_ids": [],
+        "version": "v1.0",
+        "wiki": ""
+      }
+    }
+  ],
+  "storeInfo": {
+    "title": "Made-up store",
+    "version": 3
+  }
+}

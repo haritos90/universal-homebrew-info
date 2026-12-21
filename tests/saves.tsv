@@ -1,0 +1,11 @@
+name	keys	verdict	form	path	files	not_save	holds	makes_folder	trust	source	commit
+Alpha Quest	id:A0001	card	any	sdmc:/3ds/AlphaQuest/	slot*.sav	config.ini	saved games	yes	source	https://example.invalid/alpha	0123456789abcdef0123456789abcdef01234567
+Brick Smash	file:bricksmash.3dsx	card	3dsx	./	smash.dat		high scores	no	source	https://example.invalid/brick	0123456789abcdef0123456789abcdef01234567
+Cobalt Run		settings-only	any	sdmc:/3ds/CobaltRun/	config.json		options	unknown	documentation		
+Echo Maze	id:A0004|file:echomaze.3dsx	card	3dsx	./	echo?.sav	echo.cfg	progress	yes	source		
+Echo Maze	id:A0004|file:echomaze.3dsx	card	cia	sdmc:/3ds/EchoMaze/	echo?.sav	echo.cfg	progress	yes	source		
+Foxtrot Racer	id:A0005	none							source		
+Golf Tour	file:golftour.3dsx	unknown							source		
+Gone Game	id:BEEF1	card	any	sdmc:/3ds/Gone/	gone.sav		progress	yes	source		
+Iris Duo	file:irisduo.3dsx	card	any	sdmc:/3ds/IrisDuo/	iris.sav		progress	yes	source		
+Iris Duo Plus		card	any	sdmc:/3ds/IrisDuoPlus/	plus.sav		progress	yes	source		

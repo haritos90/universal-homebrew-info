@@ -1,0 +1,145 @@
+name	keys	verdict	form	path	files	not_save	holds	makes_folder	trust	source	commit
+.hack//ez-i	id:88B962|file:hackezi.3dsx	unknown							source	https://github.com/CrackedPixel/hackezi-3ds	97f29b256080d360871fa51f35d74b6ca5f40a73
+2048 - 3DS Port	file:2048-port-3ds.3dsx	card	3dsx	sdmc:/3ds/2048-port-3ds/	leaderboard.sav		leaderboard high scores	yes	source	https://github.com/0rientd/2048-port-3ds	6d129bec88b315750b333ff966539b04dcc82025
+3D Pinball - Space Cadet	id:21A39	none							source	https://github.com/MaikelChan/SpaceCadetPinball	a6673ffca25a33bdd5a06f6b37fdcde559e5d215
+3DEins	id:43600|file:3deins.3dsx	settings-only	any	sdmc:/3ds/3DEins/	Settings.json|SaveData.dat	sets/	settings and the player profile; no scores	yes	source	https://github.com/Universal-Team/3DEins	280c0501243f361cf26923bb23d7ef537d2eef30
+3DElf	id:43593|file:3delf.3dsx	card	any	sdmc:/3ds/3DElf/	GameData.dat	Config.json	the running match	yes	source	https://github.com/SuperSaiyajinStackZ/3DElf	3d18aa9f363aa6a95dad7ab8d691fe3992d89617
+3DS Sorting	id:1DFC|file:3ds_sorting.3dsx	none							source	https://github.com/memeToasty/3ds_sorting	8b8503d4934440d7c0693c0a35964285c7e99a5d
+3DVier	id:43597|file:3dvier.3dsx	settings-only	any	sdmc:/3ds/3DVier/	Settings.json		language and other settings	unknown	source	https://github.com/Universal-Team/3DVier	7a059357bfb6576bb641c541eb025c969f5635ad
+3DZwei	id:43598|file:3dzwei.3dsx	settings-only	any	sdmc:/3ds/3DZwei/	Settings.json	sets/	language, card set and other settings	unknown	source	https://github.com/SuperSaiyajinStackZ/3DZwei	e04d5d6222c06977e8ec8b033106252f8dfc1e7b
+3d-platformer	file:3d-platformer.3dsx	none							source	https://github.com/Tikman420/3d-platformer	51f7ce6577377d0f5a92ce262cb1362ac99d04aa
+3ds1010	id:3D170	card	any	sdmc:/3ds/3ds1010/	save.bin		board state and high score	no	source	https://github.com/LiquidFenrir/3ds1010	0868c95fd4cdbf589c78cc9eae97bdc934b26f6b
+3dsCookieClicker	id:F23F	card	cia	sdmc:/	ccsave.sav		cookies, buildings, upgrades	yes	source	https://github.com/Creckeryop/3dsCookieClicker	107d4bfb6f27b6c4bc763001c1a614a98838cc32
+Anarch		card	3dsx	./	anarch.sav		highest level reached, saved position, play time, settings	yes	source	https://github.com/blitzdoughnuts/AnarchDEVKIT	b5bd91173c64602f8866bafbfd0a197e2c71a241
+Angband	id:616E6	card	any	sdmc:/angband/lib/	save/PLAYER|scores/scores.raw	user/|gamedata/|customize/	the character (one save file) and high scores	yes	source	https://github.com/angband/angband	f3082213b73f3e463e3d0d60bff4b00462beae6e
+Antibounce	id:A45E|file:antibounce.3dsx	unknown							source	https://github.com/TurtleP/Antibounce	eef550c00bf6ff43c348a128657aed2c924f1d62
+Apotris	id:A9715	card	any	sdmc:/3ds/Apotris/	Apotris.sav	assets/|license/	the game save image: settings, records and high scores	yes	source	https://gitea.com/akouzoukos/apotris	c0b7d1a5ca7475a429666632807d1e471b8d144b
+Bad3DSGame	file:bad3dsgame.3dsx	card	3dsx	sdmc:/	Bad3DSGame.bin	3ds/Bad3DSGame/	high score, achievements, progress	yes	source	https://github.com/Cracko298/Bad3DSGame	1fc5d896f6c2a7ef00d785eb74bd791136ddeede
+Balatro3DS	file:balatro3ds.3dsx	card	any	sdmc:/3ds/save/Balatro3DS/sdmc/	Balatro3DS_settings*.lua|Balatro3DS_run_save_*.lua|Balatro3DS_active_profile.lua	mods/|benchmark|perf_flags_applied.txt	run in progress, settings, unlocks and career stats, profile names	yes	source	https://github.com/idkhan/Balatro3DS	b3fabb8f54cbec50da9b2f59aec980a514416b7f
+Ballcopter!	file:ballcopter.3dsx	unknown							source	https://github.com/impi5h/Ballcopter3DS	adf104cf3a3f5b7a65d118134f4264a6b34094a2
+Banjo Tooie 3D	id:F5B7E|file:tooie3d.3dsx	card	any	sdmc:/3ds/Tooie3D/saves/	BanjoTooie.bin	settings.ini|log.txt|screenshots/|BanjoTooie.z64	Banjo-Tooie game progress	yes	documentation	https://github.com/oneup03/Tooie3D	8c296176b6c4caebe67dd55888a9daea51ca2469
+Banjo: Recompiled 3D	id:F5B4E|file:banjorecomp.3dsx	card	any	sdmc:/3ds/BanjoRecomp/saves/	BK.bin|BK.bin.bak|*/	settings.ini|screenshots/|mods/	Banjo-Kazooie game progress	yes	source	https://github.com/oneup03/BanjoRecomp3D	eaaf4e1d442e857c91772e2a951da9e333e01fb1
+Bart Bash	file:bartbash.3dsx	none							source	https://github.com/Jermurder/BartBash3ds	e9f3c6475a4e7100cd61aa34631c0b00ff233668
+Biniax2-3DS	id:9978	card	any	sdmc:/3ds/Biniax2/	autosave.bnx2|hof.bnx2	config.bnx2	game in progress and high scores	yes	source	https://github.com/nop90/Biniax2-3DS	8d26cc89e6859ba995caf957fe840b0de1b5a98c
+Block Blast 3DS	id:FFB1A|file:blockblast.3dsx	card	any	sdmc:/3ds/BlockBlast/	save.dat		best score, game in progress	yes	source	https://github.com/TheFilipcom4607/BlockBlast-3DS	2cb5e8a73ad2ea9cec31abe6d9201c984a3fa5e3
+Blockamok Remix	id:3F18B|file:blockamokremix.3dsx	card	3dsx	sdmc:/3ds/BlockamokRemix/	save.bin	config.ini	high score	yes	source	https://github.com/Mode8fx/blockamok	077fadb014d887937a6d71f6fda7ca1c5c810e49
+Bottomless Block Barrage	id:B0B1B	none							source	https://github.com/TricksterGuy/bottomless-block-barrage	9fa6180cf7f799775ab37b3b43924a8a5c7c06cd
+Breakup Simulator Portable	file:breakupsimulator.3dsx	none							source	https://github.com/Dangerbites/BreakupSimulator3DS	737315145cd7b8208ebd7ef1676a819ae2a18200
+Bugdom	file:bugdom.3dsx	card	3dsx	./Bugdom/	SaveA|SaveB|SaveC|HighScores	Prefs	game progress (3 slots) and high scores	yes	source	https://github.com/fordcars/Bugdom	9570d02e1206ced2a8f3606e24412ef9509a1618
+Bullets	file:bullets.3dsx	none							source	https://github.com/1Setherson1/Bullets	8d2dea668edc13873b6da8ec313f71da3ecac0c3
+ButtonPresser3DS	id:4630	none							source	https://github.com/trainboy2019/ButtonPresser3DS	421462fbae20a420cee3d959403f132da415ca12
+CS3DS	id:F1BAD|file:cspsp.3dsx	card	any	sdmc:/3ds/cspsp/	MEMSTICK_PRO.IND	data/config.txt	online account login key	no	source	https://github.com/machinamentum/CS3DS	4b1339a04b28dbf30bb32bafb8ae90ea34463e4b
+CTR-3D	id:FC73D|file:ctr_native-beta-1.1.3dsx	card	any	sdmc:/3ds/ctr_native/memcards/	slot*/BASCUS-94426*		Crash Team Racing progress and best time ghosts	unknown	source	https://github.com/zando95/CTR-3D	42c220a26a4e37976be219b80071a804e815e963
+ClassiCube	id:5115D|file:classicube-3ds.3dsx	card	any	sdmc:/3ds/ClassiCube/	maps/*.cw	options.txt|screenshots/|texpacks/|audio/|plugins/	saved worlds	yes	source	https://github.com/ClassiCube/ClassiCube	38206c309f759fb7cec126e0857682d56eabbb08
+Collab Doodle	file:collabdoodle-update.3dsx	settings-only	any	sdmc:/3ds/CollabDoodle/	settings.ini	identity.txt	controls, brush and palette settings	yes	source	https://github.com/ArmstrongThomas/Doodle	45a7d8aed768c0835e58733ec0609961b11c9530
+Conker: 3DS Recomp	id:E0CBF	card	any	sdmc:/3ds/ConkerRecomp/	saves/CBFD.bin|savestates/slot?.state|achievements.txt	settings.ini|log.txt|texpack.bin|launcher-update.cia	game progress, save states, achievements	yes	source	https://github.com/Raihwy3/Conker3DSRecomp	4db2f40c9dd44559a6405212e40172e3d7935fdf
+Cosmic Drift	id:F8000|file:cosmicdrift.3dsx	none							source	https://github.com/lartodor/CosmicDrift-for-the-Nintendo-3DS	bee01571dd79c5e9f01997b753cf0de3d13d860a
+Craftus Reloaded	id:FAB24|file:craftus_reloaded.3dsx	card	any	sdmc:/craftus/saves/	*/		worlds (blocks and player position)	yes	source	https://github.com/RSDuck/craftus_reloaded	dae6e3ecc22bdb69d0105d175225c229888636b0
+Crate Dock	id:56527|file:crate_dock.3dsx	unknown							documentation		
+Cro-Mag Rally	file:cromagrally.3dsx	card	3dsx	./CroMagRally/	Scoreboard	Prefs	scoreboard records	yes	source	https://github.com/fordcars/CroMagRally	77bee6c369775731ec6403f27fbbed3ab9923452
+CrossCraft Classic		card	3dsx	./CrossCraft-Classic/	save.ccc	config.cfg|options.txt|controls.txt	the world (blocks)	unknown	inferred	https://github.com/CrossCraft/CrossCraft-Classic	c5df15b6b2cb73ba6fa2325c169325fd2a1d0717
+Cube Adventures	file:cubeadventures.3dsx	card	3dsx	sdmc:/	cube_adventures_save.dat		coins collected	yes	source	https://github.com/TheHighTide/CubeAdventures	2552397c565d28faf5721e8a0687bc0444c2a0fa
+DDLC-LOVE	id:DDFC|file:ddlc-3ds.3dsx	card	any	sdmc:/3ds/data/DDLC-LOVE/	save*-*.sav|save*-*_data.sav|save-autoload.sav|monikatopics.sav	settings.sav	visual novel progress, slots, chapters cleared	yes	documentation	https://github.com/LukeZGD/DDLC-LOVE	61cf33c34b9ca0658e6b711f56a5d08a09ec096a
+DevilutionX	id:3F395|file:devilutionx-3ds.3dsx	card	any	sdmc:/3ds/devilutionx/	*.sv|*.hsv	diablo.ini	Diablo heroes and the shared stash	no	documentation	https://github.com/diasurgical/devilutionX	7223eeac9e8274fbf665b4de86fda26d3b22c52f
+Donkey Kong 64 3D	id:F534E|file:dk64.3dsx	card	any	sdmc:/3ds/DK64/saves/	DK64.bin	settings.ini|screenshots/|DK64.z64	Donkey Kong 64 game progress	yes	documentation	https://github.com/oneup03/Donkey-Kong-64-3D	639afd0827b5c0461642d4eccb3573f7194d2a43
+Doors-3DS	id:D0075|file:doors_3ds.3dsx	none							source	https://github.com/carmander152/Doors-3DS	b55df5370addab39e9dca4f7508a2f6a25aa0511
+DrawAttack	id:7718|file:drawattack.3dsx	none							source	https://github.com/Cruel/DrawAttack	4f90a7d9c7c2756c7cc916c1581ccc39012fe1fc
+Dungeons of Daggorath 3DS	id:3DD0D|file:3dsdod-1.1.3dsx	card	any	sdmc:/3ds/3dsdod/saved/	game.dod|game?.dod		Dungeons of Daggorath saved games	yes	source	https://github.com/pyroticinsanity/3dsdod	48b002fdc40772b3341efee21889a32905e306c0
+EDuke3D	id:FF124|file:eduke3d.3dsx	card	3dsx	./	dukesav*.esv	eduke32.cfg|DUKE3D.GRP	Duke Nukem 3D saved games	no	source	https://github.com/masterfeizz/EDuke3D	53e2145e17bb861b05cc0aaf4f43755655611b1a
+EDuke3D	id:FF124|file:eduke3d.3dsx	card	cia	sdmc:/3ds/eduke3d/	dukesav*.esv	eduke32.cfg|DUKE3D.GRP	Duke Nukem 3D saved games	no	source	https://github.com/masterfeizz/EDuke3D	53e2145e17bb861b05cc0aaf4f43755655611b1a
+Elli's House 3DS		card	any	sdmc:/3ds/EllisHouse3DS/	Save.sav		best time and game completed flag	yes	source	https://github.com/glacialmoongames/EllisHouseCpp	77ac65213e3169c352d53860db9bb2357de5773f
+Escape Jonnys Backrooms		unknown							source	https://github.com/Pixel6763/Escape-Jonny-s-Backrooms-3DS	243cc675862f252fa58513e18033b23ebcb75dbb
+Evolution_Sav3D_Me	id:FAC1C	card	cia	sdmc:/3ds/data/Evolution_Sav3D_Me/	ES3DM.sav		score	yes	source	https://github.com/Manurocker95/Evolution_Sav3D_Me	e9f2384b0006ee2391b06eeea2f51601fdd6eff7
+Falling Blocks Watch Out	id:FA65	card	any	sdmc:/fbwodata/	hiscore.bin	config.cfg|default/	high score for the current configuration	no	source	https://github.com/Spaqin/fbwo-3ds	ebace2e803a202a32a2f9ab40f04ed57b291887f
+Flappy-Bird	id:64D70|file:flappy-bird.3dsx	card	any	sdmc:/RenderD7/Apps/Flappy-Bird/	score.dat		best score	unknown	source	https://github.com/npid7/Flappy-Bird	eac8b8546da51f98a04c70a188795a6d9cbb876b
+Geometry Dash 3DS	id:BB41C|file:geometrydash3ds.3dsx	card	any	sdmc:/3ds/gd3ds/data/	*.d		per-level progress, attempts, stars, coins	yes	source	https://github.com/AleFunky/gd3ds	a613f45f550fca2d53e9ac80a4ea5be826e884cd
+Griffon-Legend-3DS	id:9980	card	any	sdmc:/3ds/GriffonLegend/data/	player*.sav		saved games	yes	source	https://github.com/nop90/Griffon-Legend-3DS	c21759c75d872808c29775b3b56bc3e9895a346c
+Halo Renewed Solitude	file:renewedsolitude.3dsx	card	any	sdmc:/3ds/RenewedSolitude/halo3ds/	*.sav	config.cfg|autoexec.cfg|default.cfg|*.dem	game progress (Quake save slots)	no	source	https://github.com/ArcadeJumpers/RenewedSolitude3DS	b35e34fa445c61232374ace62628d3ac8b31ae27
+Halo Revamped	file:revamped.3dsx	card	any	sdmc:/3ds/Revamped/Rev/	*.sav	config.cfg|autoexec.cfg|*.dem	game progress (Quake save slots)	no	source	https://github.com/CollinScripter/Revamped3DS	b792c6a42a699ca0359f5a590423a2a0fffd0287
+Hax0r	id:D39A|file:hax0r.3dsx	none							source	https://github.com/TurtleP/Hax0r	9d110193bb52c25433f55134f2f10caa9301397d
+HexIsoPath	id:58316|file:hexisopath.3dsx	none							source	https://github.com/LiquidFenrir/HexIsoPath	d4d51ad091e004b4c168691d7a2565d4caaa2f02
+Hive Strike	id:56526|file:hive_strike.3dsx	unknown							documentation	https://zadenz.com/savepoint/hive-strike	
+Icy Tower 3DS	id:D648|file:icytower.3dsx	none							source	https://github.com/breakgimme/icytower-3ds	c38e6c8654f4345cca237ab06d9f74b1b5f3f01d
+LEGO Island	id:76E7E|file:isle.3dsx	card	any	sdmc:/3ds/isle/	G*.GS|Players.gsi|History.gsi	LEGO/	game progress per player, scores	unknown	source	https://github.com/isledecomp/isle-portable	a50928315a563c9e0907f0e7bb2ce059d6c8152d
+Ludo3DS	id:43595|file:ludo3ds.3dsx	card	any	sdmc:/3ds/Ludo3DS/	GameData.dat	Config.json	the running match	yes	source	https://github.com/SuperSaiyajinStackZ/Ludo3DS	4c7adff4a42b75bb3af521553839350c622e2849
+Mars	id:2321|file:mars3d.3dsx	none							source	https://github.com/BotRandomness/Mars3DS	72167ab788a44bfc5c3042719364c7b93152cd65
+Minicraft3DS	file:minicraft3ds.3dsx	card	3dsx	./minicraft/	*.msv|*.plr	settings.bin	worlds and players	unknown	inferred	https://github.com/KaliLugu/Minicraft3DS	98213a0dadb911807581568bbc7a870c32d0797e
+Nazi Zombies: Portable	file:nzportable.3dsx	card	3dsx	sdmc:/3ds/nzportable/nzp/data/	bank/*.json|locker/*.json		bank balance and locker weapon	yes	source	https://github.com/nzp-team/vril-engine	ce712317450e60daec5bb8c1c400c43521bcb2ca
+Nintendo-3DS-SpeedMaze	id:FA123|file:speedmaze.3dsx	unknown							source	https://github.com/lartodor/Nintendo-3DS-SpeedMaze	0184828b11c3edeaa0d491241a8e46a44a7a225e
+OFF	id:F0F0F	unknown							source	https://github.com/fauxfennec/OFF3DS	2ea19f9ffa6eb89f765509b5d6fa18b58ecda06f
+OmniSpeak-3DS	id:3163E|file:omnispeak-3ds-v1.0.2.3dsx	card	3dsx	sdmc:/3ds/OmniSpeak/User/	SAVEGAM*.CK?|CONFIG.CK?		saved games and high scores	yes	source	https://github.com/RetroGamer02/omnispeak-3ds	bee57497bd5456271a809629e0735d0c5c439356
+OpenSyobon3DS	id:9971	card	any	sdmc:/3ds/OpenSyobon3DS/	OpenSyobon3DS.sav		highest unlocked level	yes	source	https://github.com/nop90/OpenSyobon3DS	52cbf4e9dead8ca486661a4ee9be752dca7192ad
+Opentyrian-3ds	id:997E	card	any	sdmc:/3ds/Opentyrian/	tyrian.sav	tyrian.cfg|tyrian.hdt|tyrian*.lvl	saved games and high scores	yes	source	https://github.com/nop90/Opentyrian-3ds	b91ec0560ece62c29a76200c9056d151240160ae
+Orchestrina	id:F1020|file:orchestrina.3dsx	none							source	https://github.com/EBLeifEricson/orchestrina	4a48b548d15b06a4f7b3e2880e7fa09514df2dfd
+POWDER-3DS	id:997B	card	any	sdmc:/3ds/Powder/	powder.sav		the whole game state (character and dungeon)	yes	source	https://github.com/nop90/POWDER-3DS	e71beaf2e099673dc55b654b7e3850dfc9fb59f6
+Papa's Pizzeria	file:papaspizzeria-n3ds.3dsx	card	any	sdmc:/3ds/PapasPizzeria/	save1.sav|save2.sav|save3.sav		day, rank, tips and star customer progress	yes	source	https://github.com/zylonity/PapasPizzeria-n3DS	329d0b5003bc69be11d0947e407bdcade1f07a61
+Parkour Labs	id:F7A31	none							source	https://github.com/soykhaler/ParkourLabs_godot	31c6640c1a0d7e0f7861a4f06a8fa31d6c53fc4b
+PetPal	id:F00D5|file:petpal.3dsx	card	any	sdmc:/3ds/PetPal/	save.bin|save.bak|backups/petpal_*_*.ppsav	save.bin.tmp	pet state and progress	yes	source	https://github.com/PetPal-Team/PetPal	c0f359cf14676d48776da729b7e8f475566b1317
+Pong Pokemon	id:E6527|file:pong_pokemon.3dsx	none							source	https://github.com/Sunrase/Pong-Pokemon-3ds	8c98dcccf135b1467ef20f2cddd74e4b40c1c8c9
+Postal 1 3DS	file:postal1-3ds.3dsx	unknown							source	https://github.com/Taifuoguru/Postal-1-3DS	f0aeb0ba888feb027e7a47eaa48deda01fcba557
+PrBoom+	id:5A9BB|file:prboom-plus.3dsx	card	any	sdmc:/3ds/PrBoom-Plus/	prboom-plus-savegame*.dsg	prboom-plus.cfg|*.lmp	Doom saved games	no	source	https://github.com/Voxel9/PrBoom-Plus-3DS	1fb3c56e082fa4d0697e8fc52a82b44f04e67191
+Quake2CTR		card	cia	sdmc:/3ds/quake2/baseq2/save/	dossv*/|doscursv/		Quake II saved games	yes	source	https://github.com/masterfeizz/Quake2CTR	993114e95e368f73b48ddf027dcf061067f97913
+Quick Burgar	file:quickburgar.3dsx	unknown							source	https://github.com/Oliwier098PL/Quick-Burgar	d0270bba7564df68a04110cb870db59c322b39f4
+RanGen-3DS	id:44444|file:rangen_3ds.3dsx	none							source	https://github.com/ashbit06/RanGen-3DS	8e6b3d5f8c53815da0cf13cc01d609340dc298ec
+Raptor DS/3DS	id:316A3	card	any	sdmc:/3ds/Raptor/	CHAR*.FIL	SETUP.INI	pilot profile and campaign progress	unknown	source	https://github.com/RetroGamer02/raptor-consoles	32a1b96c095591acf9d94282b38b1b27700cbdc1
+RollTheDice-3DS	file:rollthedice-3ds.3dsx	none							source	https://github.com/DefeatOf13/RollTheDice-3DS	ea99fbffa2644ae63b68dae62b90d57312447a4c
+Slider3DS	id:F51D3|file:slider3ds.3dsx	card	any	sdmc:/3ds/slider3ds/	profile1.txt|profile2.txt|profile3.txt	settings.txt	game progress in three profiles	yes	source	https://github.com/randomerz/Slider3DS	af5389b61c804b1cd9df459084c4b370bcafa8c1
+SliderPong	id:9824|file:sliderpong.3dsx	none							source	https://github.com/CacahueteSansSel/SliderPong	93a7b452475e33e86e5ae3969510f0ae59128d25
+Snake for 3DS	id:42690|file:snake.3dsx	none							source	https://github.com/Zachary-Rude/Snake-for-3DS	f7c2f5f854fa40a83aa41c5f14c200170c189c38
+Snake2DS	id:1043	none							source	https://github.com/Jacudibu/Snake2DS	a5f60558fb2123d0de59b762a7be51e0b634e669
+Snakes	id:90342|file:snakes.3dsx	card	any	sdmc:/	snakes.dat		player name, high score	yes	source	https://github.com/DDews/Snakes	0bc8a2570e5fdfcda66fe2860f5918ad84be7792
+Sonic 1 / 2	id:479B|id:479C|file:sonic1.3dsx|file:sonic1_rev01.3dsx|file:sonic2.3dsx|file:sonic2_rev01.3dsx	card	any	sdmc:/3ds/Sonic1/	SData.bin|SGame.bin	Data.rsdk|settings.ini	game progress (save slots, emerald and zone state)	no	source	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation	4dce084a7587e61849604b370222dd0641da54ee
+Sonic 1 / 2	id:479B|id:479C|file:sonic1.3dsx|file:sonic1_rev01.3dsx|file:sonic2.3dsx|file:sonic2_rev01.3dsx	card	any	sdmc:/3ds/Sonic2/	SData.bin|SGame.bin	Data.rsdk|settings.ini	game progress (save slots, emerald and zone state)	no	source	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation	4dce084a7587e61849604b370222dd0641da54ee
+Sonic CD	id:72F03|file:soniccd.3dsx	card	any	sdmc:/3ds/SonicCD/	SData.bin|SGame.bin	settings.ini|Data.rsdk|Data/	game progress (time attack, save slots)	no	source	https://github.com/Voxel9/Sonic-CD-11-3DS-Redux	5da2157424e08c70ce5d62a3f22b55bed445e90f
+Sonic Mania	id:308200|file:sonicmania.3dsx	card	any	sdmc:/3ds/SonicMania/	SaveData.bin|TimeAttackDB.bin|ReplayDB.bin|Replay_*.bin	Settings.ini|Options.bin|Data.rsdk	game progress, time attack records, replays	unknown	source	https://github.com/SaturnSH2x2/RSDKv5-Decompilation	0ff51228ac0445fc468a69e2517fdc3fa8732540
+Sonic Robo Blast 2	id:F0042|file:srb2_3ds.3dsx	card	3dsx	./	gamedata.dat|srb2sav*.ssg|replay/	config.cfg|*.srb|*.pk3|DOWNLOAD/	unlocks, emblems and saved games	unknown	inferred	https://github.com/derrekr/srb2_3ds	c24bd83fcbe57b6bdcae41f24070e03b8c60d170
+Sonic Robo Blast 2	id:F0042|file:srb2_3ds.3dsx	card	cia	sdmc:/3ds/srb2_3ds/	gamedata.dat|srb2sav*.ssg|replay/	config.cfg|*.srb|*.pk3|DOWNLOAD/	unlocks, emblems and saved games	unknown	inferred	https://github.com/derrekr/srb2_3ds	c24bd83fcbe57b6bdcae41f24070e03b8c60d170
+Space Invaders	file:space_invaders.3dsx	none							source	https://github.com/ConstantinZpher/Space-Invaders-3DS	5a27ccb7b5fe43973e265d507fec03554705d050
+StackMill	id:43509|file:stackmill.3dsx	card	any	sdmc:/3ds/StackMill/	GameData.dat	Config.bin	the running match	unknown	source	https://github.com/SuperSaiyajinStackZ/StackMill	ebf4f1da938c84a1c8b71971f9d34a39e78954cf
+Star Haven	id:92B99|file:starhaven.3dsx	card	any	sdmc:/3ds/StarHaven/	save*.fla|*.ach|*.badges	port.cfg|log.txt|screenshots/|lang/|spoiler_*.txt	game progress (3 file slots), achievements, badge loadouts	yes	source	https://github.com/SecondaryLifer/StarHaven	e7416149e3c798953877b3c80a05b76d4ef02110
+StarCruiser7	file:starcruiser7.3dsx	none							source	https://github.com/dotMizi/StarCruiser7	a9e6aa0b64e51d659dd3e4b6ae5346ebe7556379
+SuDokuL	id:E3942|file:sudokul.3dsx	card	any	sdmc:/3ds/SuDokuL/	save.bin	settings.bin	puzzle progress and records	yes	source	https://github.com/Mode8fx/SuDokuL	f5993339c0e245c3cf52a26ac614309b199eb8c6
+Super Photo Studio	id:52504	settings-only	cia	sdmc:/3ds/SuperPhotoStudio/	settings.ini	photos/Screenshot_*.bmp|characters/	music and display settings	yes	source	https://github.com/RocketRobz/SuperPhotoStudio	cc43122185b83610024d52b3400685a5f9235ff5
+Super-Haxagon	id:99AA	card	any	sdmc:/3ds/data/haxagon/	scores.db	*.txt	best times per level	yes	source	https://github.com/RedTopper/Super-Haxagon	f1fea354e0de8b122528cf2b35eaff8816f88de8
+Supertux	id:9982	card	any	sdmc:/	highscore		saved games and the high score	yes	source	https://github.com/nop90/Supertux-Milestone1-3ds	706bbaeb24b188ba319ddbfe3f2f322d2911235c
+Supertux	id:9982	card	any	sdmc:/3ds/Supertux/	save/slot*.stsg	config|levels/	saved games and the high score	yes	source	https://github.com/nop90/Supertux-Milestone1-3ds	706bbaeb24b188ba319ddbfe3f2f322d2911235c
+Supra Mayro Bross 3DS	file:mayro.3dsx	none							source	https://github.com/Misakii-P/supra-mayro-bross-3ds	fa039abc7eed3c988c8a21cf48deaf7783a127a3
+TJAP_3DS	id:B7655|file:tjap_3ds.3dsx	settings-only	any	sdmc:/	TJAPlayerfor3ds_setting.json	tjafiles/	options, key mapping, speed	unknown	source	https://github.com/LuMariGames/TJAP_3DS	8c68472d332be25c64b8f9ea53f7e653f84b8391
+TRekt_3D	id:FAC4C	card	cia	sdmc:/3ds/data/TRekt/	data.sav		best score	yes	source	https://github.com/Manurocker95/TRekt_3D	25b54888181bcfd10b72d7c0da098f23d075abc0
+TSSM Dehydrated	id:F7553	unknown							documentation	https://github.com/aidp2/tssm-ports	23ff390374cb2350488d430e58054ef6d44b70d4
+TasmanQuest	file:tasmanquest.3dsx	unknown							documentation	https://nawias.itch.io/tasmanquest	
+Terminal Clicker	file:terminalclicker.3dsx	card	3dsx	sdmc:/	termiclicker.dat		clicker counts and upgrades	yes	source	https://github.com/PyJulian/termiclicker3ds	fa6dc7e28d4abbbc9c7ae9062d3e460f47863ad5
+Touch Keys	id:544B|file:touch-keys.3dsx	settings-only	any	sdmc:/	TouchKeys_config.json	tkjfiles/	note speed and auto-play setting	unknown	source	https://github.com/LuMariGames/Touch-Keys	6008dfe2223d6b11287a71c505312e1d51b82805
+Tougelike	id:F7A3C|file:tougelike.3dsx	unknown							documentation	https://github.com/njlent/tougelike-3ds-pub	4b0c43a9eadce694ec953fe4f601db747881d11c
+Trogdor: Reburninated	id:CB52C|file:trogdor-reburninated.3dsx	card	any	sdmc:/3ds/Trogdor-RB/	save.bin		high scores, unlocks, mid-game progress	no	source	https://github.com/Mode8fx/Trogdor-Reburninated	3900e51c0b7762173ee147ee784bbb8ab030cbb1
+TurtleInvaders	id:F5ACD	unknown							source	https://github.com/TurtleP/TurtleInvaders	6cd4dad1f40c9cb462624026978553a9113fff53
+Tux Paddle!	id:3258|file:tuxpaddle.3dsx	settings-only	any	sdmc:/3ds/scratch-everywhere/	Settings.json|*.sb3.json|cloud-username.txt		runtime settings	yes	source	https://github.com/git-effl/Tux-Paddle	0f1af8243a6d40e5ed134a4628d11f03e37cb6c2
+WITB_3D	id:FAC2C	card	cia	sdmc:/3ds/data/WITB/	witbdata.sav		tap counter	yes	source	https://github.com/Manurocker95/WITB_3D	c6c88576413ec11352b0902a4e15e1ae7486e6a3
+Wordle DS		card	cia	sdmc:/_nds/WordleDS/Wordle DS/	stats.json|stats_infinite.json	share.txt|music.msl	statistics and streak	yes	source	https://github.com/Epicpkmn11/WordleDS	490042dc5054fcd057c45ff759f3879aca7e30c5
+Wordle Terminal 3DS	file:htwordleterminal.3dsx	none							source	https://github.com/TheHighTide/WordleTerminal3DS	1b4bb9558a9b99af5ef010acc230062ef0d82490
+Xrick-3ds	id:997D	none							source	https://github.com/nop90/Xrick-3ds	866b1cc3c88e1b28d8be4b7c00aca455665f32fe
+Yahtzee3DS	id:14733|file:yahtzee3ds.3dsx	none							source	https://github.com/LiquidFenrir/Yahtzee3DS	de842dfcab3c6a6ebfeb7cb7684ab1e5ed619057
+Yet Another Flappy Bird	id:711AB|file:flappy.3dsx	card	any	sdmc:/config/millkeny/	flappy.dat		best score, medals unlocked by score	unknown	source	https://github.com/MillKeny/flappy	ae950dc211c23632dc15c57ad8b5a9fcb5283386
+Yet Another Mario Kart Clone 3DS	file:yamkc_3ds.3dsx	none							source	https://github.com/mariohackandglitch/YAMKC_3DS	d07411be3301c986ccf3885e85cd4aa800b9711b
+Zelda3T	id:9974	card	any	sdmc:/3ds/Zelda3T/	3t*.dat|system.dat		saved games, and records in system.dat	yes	source	https://github.com/nop90/Zelda3T	d9b20052aed4e83e4fe27bfba30e7dbe156ef2fe
+ZeldaOLB	id:9973	card	any	sdmc:/3ds/ZeldaOLB/	olb*.dat|system.dat		saved games, and settings and records in system.dat	yes	source	https://github.com/nop90/ZeldaOLB	adb13eec2d09741004bb09e9c13e7f819cbfa928
+ZeldaPicross	id:9981	card	any	sdmc:/3ds/ZeldaPicross/save/	zpicross*.dat|system.dat		puzzle progress, and settings and records in system.dat	yes	source	https://github.com/nop90/ZeldaPicross	94c1225816309244bee808013a84734af2399dce
+ZeldaROTH		card	any	sdmc:/3ds/ZeldaROTH/	roth*.dat|system.dat		saved games, and settings and records in system.dat	yes	source	https://github.com/nop90/ZeldaROTH	25250fe58bfb7f66278d99aa957ea0606b98a82c
+ZeldaROTH 1.0.3 beta		card	cia	sdmc:/3ds/ZeldaROTH/	roth*.dat|system.dat		saved games, and settings and records in system.dat	yes	source	https://github.com/vargaviktor/ZeldaROTH	71694301551a416142e998af7e1d84a94d57dc2d
+cart ridge	id:CA271|file:cart-ridge.3dsx	none							source	https://github.com/bigtuna824/cart-ridge	547f72673cf41165706d492889e5a790898f4d3c
+ctrQuake	id:FF123|file:ctrquake.3dsx	card	3dsx	./id1/	s?.sav|s10.sav|s11.sav	config.cfg|pak0.pak|pak1.pak	Quake saved games	no	source	https://github.com/masterfeizz/ctrQuake	32bdbb0ed7d88a84b02468749b9c0090ece6501f
+ctrQuake	id:FF123|file:ctrquake.3dsx	card	cia	sdmc:/3ds/ctrQuake/id1/	s?.sav|s10.sav|s11.sav	config.cfg|pak0.pak|pak1.pak	Quake saved games	no	source	https://github.com/masterfeizz/ctrQuake	32bdbb0ed7d88a84b02468749b9c0090ece6501f
+custom-yacht-3ds	file:custom-yacht-3ds.3dsx	none							source	https://github.com/chalenged/custom-yacht-3ds	c1ef3e7360dfb0ea02f612cbb1812230e589d9db
+freeciv3ds	file:3ds_port.3dsx	card	3dsx	sdmc:/3ds/freeciv/saves/	freeciv-T*-auto.sav.gz|3ds-T*.sav.gz|.saveindex		Freeciv games in progress	yes	source	https://github.com/xPsycho999/freeciv3ds	406267e9b1f029ec8822fdaa35a41665b610d3f1
+hrt3DS	id:FF80|file:hrt3ds.3dsx	none							source	https://github.com/vinegar77/hrt-3ds	f339824ab785d48c151317a719c3703e26c38d64
+ioQuake3DS	file:openarena.3dsx|file:quake3ds.3dsx	settings-only					settings and archived variables	unknown	inferred	https://github.com/masterfeizz/ioQuake3DS	6e8f20d926d48d780ad24ff21876e392dcd22bfa
+mario-kart-64-3ds	id:5A270|file:mk64-3ds-v2.0.3dsx|file:mk64-3ds-v2.1-e2.3dsx	card	any	sdmc:/3ds/MK64/	eeprom.bin|controller-pak.bin	mk64-3ds.cfg*|mk64.o2r|dump/|.mk64-3ds-installer/	race records and progress (EEPROM), controller pak data	yes	source	https://github.com/EstebanPdN/mario-kart-64-3ds	e94835e89d978c05eab956fc82f9e16c6f1c434f
+opentitus-3ds	id:FF340|id:FF341|file:opentitus.3dsx	none							source	https://github.com/MrHuu/opentitus-3ds	58d693232a44a6474ff381308053cf8037973b9d
+prboom3ds	id:F0032|file:prboom3ds.3dsx	card	3dsx	./	prbmsav*.dsg	*.wad	Doom saved games	no	inferred	https://github.com/elhobbs/prboom3ds	c89e4cc5248b0c49ee33cf5ccd327bbd85876df6
+prboom3ds	id:F0032|file:prboom3ds.3dsx	card	cia	sdmc:/3ds/prboom3ds/	prbmsav*.dsg	*.wad	Doom saved games	no	inferred	https://github.com/elhobbs/prboom3ds	c89e4cc5248b0c49ee33cf5ccd327bbd85876df6
+ravimid	id:A55C1	unknown							source	https://github.com/Hoksy/ravimid	66da5081d13597c40c009f25854af1db5d04fa54
+smw3ds	id:F53D0|file:smw3ds.3dsx	card	any	sdmc:/3ds/smw3ds/saves/	smw.srm|state*.sav|hacks/	smw.ini|smw_assets.dat|compare/	game progress and save states	yes	source	https://github.com/VibeMonkey999/smw3ds	65b7116bcdbac8fd6b7b820a18a4ac01fea2907c
+talk with okelote	file:talk with okelote!.3dsx	none							source	https://codeberg.org/igor360/talk-with-okelote	97ed4d895bac113a779b0e2b0c452c7fee8cec56
+th06-3ds-native	id:AFFF|file:th06-3ds-native.3dsx	card	any	sdmc:/th06/	score.dat|replay/th6_*.rpy	*.cfg|th06.log	high scores, replays	no	source	https://github.com/Faveing2/th06-3ds-native	04776d75289dc3475ebb6f23f63c5df3577bf05b
+zelda-alttp-3ds	id:5A20D|file:zelda3-3ds-v4.1.3dsx|file:zelda3-3ds-v4.2-e2.3dsx	card	any	sdmc:/3ds/Zelda 3DS/	saves/	zelda3.ini|zelda3.user.ini|mods/|select-rom.flag	game progress (SRAM) and save states	yes	source	https://github.com/EstebanPdN/zelda-alttp-3ds	eafcb85eb1d366e3224797c1049a3e69425e6f60
+zelda-tmc-3ds	id:5A22D|file:tmc-3ds-v2.2.3dsx	card	any	sdmc:/3ds/The Minish Cap 3DS/	tmc.sav|tmc_eu.sav|tmc_jp.sav|tmc.softslots|*_rando.sav	tmc3ds.ini|config.json|tmc3ds.log	game progress (3 file slots)	yes	source	https://github.com/EstebanPdN/zelda-tmc-3ds	998519a4654032c9ffbf63d6fb10eb119d2f29e3
