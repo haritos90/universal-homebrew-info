@@ -10,7 +10,7 @@ Configured for the main UniStore only, collected from [Universal-DB](https://db.
 | --- | --- |
 | [`homebrew.tsv`](homebrew.tsv) | One sorted line per 3DS app (header on line 1) |
 | [`apps/<hash>.tsv`](apps/) | Per-app details (release notes, screenshots, save paths, install steps), named by the first 32 hex digits of its own SHA-256 |
-| [`homebrew.sha256`](homebrew.sha256) | SHA-256 of `homebrew.tsv` (65 bytes) — if unchanged, the table hasn't changed |
+| [`homebrew.sha256`](homebrew.sha256) | Line 1: SHA-256 of `homebrew.tsv` — if unchanged, the table hasn't changed. Line 2: `signed`, a tab, and the time the table was made, in seconds since `1970-01-01` UTC |
 | [`homebrew.sha256.sig`](homebrew.sha256.sig) | Ed25519 signature of `homebrew.sha256`, verified with [`table.pub`](table.pub) |
 
 ## The table
@@ -72,7 +72,7 @@ Each `save` line specifies `form` (`cia`, `3dsx`, `any`), `path` (`sdmc:/.../` o
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey table.pub -rawin -in homebrew.sha256 -sigfile homebrew.sha256.sig
-test "$(openssl dgst -sha256 -r homebrew.tsv | cut -d ' ' -f 1)" = "$(cat homebrew.sha256)" && echo hash ok
+test "$(openssl dgst -sha256 -r homebrew.tsv | cut -d ' ' -f 1)" = "$(head -n 1 homebrew.sha256)" && echo hash ok
 ```
 
 Details files in `apps/` verify directly against their own filename hash.

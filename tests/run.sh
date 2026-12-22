@@ -126,6 +126,12 @@ check "six apps get another details file" 6 \
 unchanged=$(for n in "Delta Pad" "Foxtrot Racer" "Golf Tour"; do cmp "$(details without "$n")" "$(details with "$n")" 2>&1; done)
 check "the other apps keep their details files" "" "$unchanged"
 
+# The hash file: the table's hash, then the time to sign.
+SOURCE_DATE_EPOCH=1700000000 build timed "$store" "$saves"
+check "the hash file's first line is the table's hash" \
+  "$(openssl dgst -sha256 -r "$work/timed/homebrew.tsv" | cut -d ' ' -f 1)" "$(head -n 1 "$work/timed/homebrew.sha256")"
+check "the hash file's second line is the time" "$(printf 'signed\t1700000000')" "$(tail -n +2 "$work/timed/homebrew.sha256")"
+
 # The file in the repository is read by the build, and is sorted.
 build real "$store" "$root/saves.tsv"
 check "the repository's saves.tsv is accepted by the build" 0 "$(status real)"

@@ -64,5 +64,8 @@ fi
 rm -rf "$here/apps"
 mv "$work/apps" "$here/apps"
 cp "$new" "$table"
-openssl dgst -sha256 -r "$table" | cut -d ' ' -f 1 > "$here/homebrew.sha256"
+{
+  openssl dgst -sha256 -r "$table" | cut -d ' ' -f 1
+  printf 'signed\t%s\n' "${SOURCE_DATE_EPOCH:-$(date +%s)}"
+} > "$here/homebrew.sha256"
 echo "$count apps"
