@@ -184,7 +184,7 @@ InPost3DS	v1.1.0	2026-10-16	39057	%3DSX%/InPost3DS.3dsx	TehFridge	app	gpl-3.0	75
 Indigo	v0.21.0	2026-11-28		%3DSX%/indigo.3dsx	Ewan Croft	app	gpl-3.0	0	A native Bluesky client for the Nintendo 3DS.	adf246d1ec2b52fa52ab39b3964e4915	
 J's Numeric Calculator	v1.1.0	2026-12-22	F4A1C	%3DSX%/3ds-Jnumcalc-1.1.0-3ds.3dsx	Jaludex	app	mit	2	Scientific calculator, interactive Desmos-style grapher, and numerical methods suite for Nintendo 3DS	3f5b1ee81145549296b88ebb4819b464	
 JKSM	05.08.2020	2020-05-09	2C232	%3DSX%/JKSM.3dsx	JK	utility|save-tool	gpl-3.0	401	JK's Save Manager for 3DS	6d10b904c8ee68eb4792eb9b463be19f	
-LEGO Island	continuous	2026-12-22	76E7E	%3DSX%/isle.3dsx	isledecomp	game	lgpl-3.0	1119	A portable version of LEGO Island (1997)	60a31448d8b47eb1eaeb035c3875444c	card
+LEGO Island	continuous	2026-12-22	76E7E	%3DSX%/isle.3dsx	isledecomp	game	lgpl-3.0	1119	A portable version of LEGO Island (1997)	837514e35dfecc5cfcf709d1381a5391	card
 LeafEdit	v0.2.1	2020-09-05	43921	%3DSX%/LeafEdit.3dsx	Universal-Team	utility|save-tool	gpl-3.0	85	Work in progress Animal Crossing: New Leaf save manager & editor for the Nintendo 3DS!	5d23c908dbca83161b6d977d4dededbc	
 LeafEdit-Pattern-Editor	v0.4.0	2020-08-29	43421	%3DSX%/LeafEdit-Pattern-Editor.3dsx	StackZ	utility|save-tool	gpl-3.0	3	This is LeafEdit's Pattern Editor as a separate app as well!	1dccfe115ff17a26c5b49ec3fd808eb5	
 Level256 Installer	v2.0.0	2026-10-17	25602		Tekito_256	game	other	3		d44b8b55318a5922984de061da8b3ca4	
