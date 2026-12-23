@@ -1,0 +1,9 @@
+3ds-hbmenu
+Anemone3DS
+Checkpoint
+FBI-NH
+GodMode9
+Luma3DS
+Universal-Updater
+ftpd
+homebrew_launcher_dummy

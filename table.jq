@@ -2,6 +2,7 @@
 # A line starting with "@" is an app's name, the number of the sheet with its icon and its number there.
 # A line starting with "!" is a warning for the person running the build.
 # $saves is the text of the hand-kept save places, saves.tsv.
+# $essential is the text of essential.txt: the names of the apps that get this category too, one on each line.
 
 def text: if type == "string" then . else "" end;
 
@@ -37,10 +38,15 @@ def stars: if type == "number" and . == floor and . >= 0 then floor | tostring e
 
 def description: text | gsub(":[a-z0-9_+-]+:"; " ") | line;
 
+def essentials: $essential | split("\n") | map(select(. != ""));
+
+# The store's categories, and the one of the hand-kept list.
+def categories: (.title | cell) as $name | (.category | list) + (essentials | map(select(. == $name) | "essential")) | joined;
+
 def row:
   .info
   | [(.title | cell), (.version | cell), (.last_updated | day), (.title_ids | ids), (.installed_files | joined),
-     (.author | line), (.category | joined), (.license | line), (.stars | stars), (.description | description)]
+     (.author | line), categories, (.license | line), (.stars | stars), (.description | description)]
   | join("\t");
 
 def icon:
@@ -141,5 +147,6 @@ def own_files: (.info.installed_files | joined) | patterns | map(select(test("\\
    + [$matched[] | select(.hits | length > 1) | "saves.tsv line \(.line) (\(.name)) matches \(.hits | length) apps: \([.hits[] | $apps[.].name] | join(", "))"]
    + [$full[] | select((.mine | map(.verdict) | unique | length) > 1) | "saves.tsv: the lines for \(.name) give different verdicts"]) as $errors
 | if ($errors | length) > 0 then error($errors | join("\n")) else . end
-| ($matched[] | select(.hits | length == 0) | "!saves.tsv line \(.line) (\(.name)) matches no app of the table"),
+| (essentials - ($apps | map(.name)) | .[] | "!essential.txt: \(.) matches no app of the table"),
+  ($matched[] | select(.hits | length == 0) | "!saves.tsv line \(.line) (\(.name)) matches no app of the table"),
   ($full[] | ("=" + (.entry | row) + "\t" + (.mine[0].verdict // "")), (.entry | icon), (. as $a | $a.entry | lines($a.mine) | map(scalar) | @tsv))

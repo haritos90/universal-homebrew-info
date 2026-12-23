@@ -11,12 +11,14 @@ Configured for the main UniStore only, collected from [Universal-DB](https://db.
 | [`homebrew.tsv`](homebrew.tsv) | One sorted line per 3DS app (header on line 1) |
 | [`apps/<hash>.tsv`](apps/) | Per-app details (release notes, screenshots, save paths, install steps), named by the first 32 hex digits of its own SHA-256 |
 | [`homebrew.icons`](homebrew.icons) | The apps' icons, all in one file |
+| [`added.tsv`](added.tsv) | The day each app joined the store, kept by the build |
+| [`essential.txt`](essential.txt) | The names of the essential apps, kept by hand |
 | [`homebrew.sha256`](homebrew.sha256) | Line 1: SHA-256 of `homebrew.tsv` — if unchanged, the table hasn't changed. Line 2: `signed`, a tab, and the time the table was made, in seconds since `1970-01-01` UTC. Line 3: `icons`, a tab, and the first 32 hex digits of the SHA-256 of `homebrew.icons` |
 | [`homebrew.sha256.sig`](homebrew.sha256.sig) | Ed25519 signature of `homebrew.sha256`, verified with [`table.pub`](table.pub) |
 
 ## The table
 
-[`homebrew.tsv`](homebrew.tsv) has one line per app, sorted by name. First line names the columns. Every app of the store with a 3DS download is listed.
+[`homebrew.tsv`](homebrew.tsv) has one line per app, sorted by name. First line names the columns. Every app of the store with a 3DS download is listed, and Universal-Updater, which the store leaves out of its own file; that row is made from [the data of the store's web site](https://db.universal-team.net/data/full.json). Find a column by its name: new ones are added at the end.
 
 | Column | Holds |
 | --- | --- |
@@ -26,12 +28,15 @@ Configured for the main UniStore only, collected from [Universal-DB](https://db.
 | `ids` | Hex Title IDs joined by `\|`; when the store lists none, the ID in the app's CIA, unless another app has it too |
 | `files` | Installed file paths joined by `\|` |
 | `author` | Author as listed in the store |
-| `categories` | Store categories joined by `\|` |
+| `categories` | Store categories joined by `\|`, and `essential` for the apps of [`essential.txt`](essential.txt) |
 | `licence` | License as listed in the store |
 | `stars` | GitHub star count (empty if none) |
 | `description` | Store description with whitespace collapsed |
 | `app` | Matching details filename in `apps/` (without `.tsv`) |
 | `saves` | Save storage verdict for homebrew games (`card`, `settings-only`, `none`, `unknown`, or empty if not judged) |
+| `added` | Day the app joined the store (`YYYY-MM-DD`), empty when unknown |
+| `packed` | Version number inside the release's CIA, as a decimal: what an installed title states. Empty when it is 0, when the CIA comes in an archive or has another ID than the row, and when there is none |
+| `launcher` | For an app that installs itself as `/boot.3dsx`: the first 32 hex digits of the SHA-256 of the file its script puts there now, which can differ from the listed version |
 
 `%3DSX%`, `%NDS%`, and `%FIRM%` in `files` and `apps/` are Universal-Updater's folder tokens (`/3ds`, SD root, and `/luma/payloads` by default).
 
@@ -69,6 +74,13 @@ Each `save` line specifies `form` (`cia`, `3dsx`, `any`), `path` (`sdmc:/.../` o
 
 </details>
 
+<details>
+<summary><strong>Joining days (<code>added.tsv</code>)</strong></summary>
+
+The store does not say when an app joined it. The days up to December 2026 are from the history of [Universal-DB](https://github.com/Universal-Team/db); after that an app that the build never saw gets the day of the build. An app that changed its name keeps its day: it is known by its title ID or its repository, when the name that had them is gone from the store. A line stays when its app leaves the store, and a wrong day can be corrected by hand.
+
+</details>
+
 ## The icons
 
 [`homebrew.icons`](homebrew.icons) holds a 48x48 PNG for each app of the table that has an icon in the store: a smaller icon is centred, colours are cut to RGB565, and see-through parts stay. Numbers are little endian, 4 bytes each.
@@ -93,7 +105,7 @@ Details files in `apps/` verify directly against their own filename hash.
 
 ## Updates & credits
 
-- [`update.yml`](.github/workflows/update.yml) rebuilds `homebrew.tsv`, `homebrew.icons` and `apps/` from [Universal-DB](https://db.universal-team.net) (`universal-db.unistore`) and commits & signs updates only when data changes (public key in [`table.pub`](table.pub)).
+- [`update.yml`](.github/workflows/update.yml) rebuilds `homebrew.tsv`, `homebrew.icons`, `added.tsv` and `apps/` from [Universal-DB](https://db.universal-team.net) (`universal-db.unistore`), the first bytes of the apps' CIA files and the launchers' own files, and commits & signs updates only when data changes (public key in [`table.pub`](table.pub)).
 - Data source: [Universal-DB](https://db.universal-team.net) by Universal-Team.
 
 ## License

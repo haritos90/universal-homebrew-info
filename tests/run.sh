@@ -56,6 +56,7 @@ build() {
   mkdir "$work/$1"
   cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$root/icons.py" "$root/facts.py" "$root/updater.jq" "$work/$1/"
   printf "$days" > "$work/$1/added.tsv"
+  printf 'Alpha Quest\nUniversal-Updater\n' > "$work/$1/essential.txt"
   again "$@"
 }
 
@@ -370,10 +371,19 @@ starters v2
 again starters "$work/starters.unistore" "$work/empty.tsv"
 check "a fetch that fails leaves a new release without a hash" "0 " "$(status starters) $(cell starters "In a ZIP" $launcher)"
 
+# The hand-kept list of essential apps.
+check "an app of the list is essential, beside the store's categories" "game|essential" "$(cell with "Alpha Quest" 7)"
+check "the other apps are not" 2 "$(cut -f 7 "$work/with/homebrew.tsv" | grep -c essential)"
+printf 'Alpha\nBrick Smash\n' > "$work/without/essential.txt"
+again without "$store" "$work/empty.tsv"
+check "a name of the list that matches no app is a warning" "warning: essential.txt: Alpha matches no app of the table" "$(cat "$work/without/err")"
+check "the others of the list are essential all the same" 1 "$(cell without "Brick Smash" 7 | grep -c essential)"
+check "the repository's essential.txt is sorted, each name once" 0 "$(LC_ALL=C sort -cu "$root/essential.txt" 2> /dev/null; echo $?)"
+
 # The app that the store leaves out of its own file.
-row='Universal-Updater|v3|2026-01-03|43917|%3DSX%/Updater.3dsx|Universal-Team|utility||5|Shows the store'
+row='Universal-Updater|v3|2026-01-03|43917|%3DSX%/Updater.3dsx|Universal-Team|utility,essential||5|Shows the store'
 # updater_row NAME: the first ten cells of its row in the build NAME
-updater_row() { grep '^Universal-Updater' "$work/$1/homebrew.tsv" | cut -f 1-10 | tr '\t' '|' || true; }
+updater_row() { grep '^Universal-Updater' "$work/$1/homebrew.tsv" | cut -f 1-10 | tr '|\t' ',|' || true; }
 check "Universal-Updater has a row of its own" "$row" "$(updater_row with)"
 check "its scripts are for the package and the program only" "script|Updater.3dsx|size|9 B
 step|downloadFile|file|https://sample.example/Updater.3dsx|output|%3DSX%/Updater.3dsx
@@ -414,7 +424,7 @@ save_days() {
 }
 
 mkdir "$work/days"
-cp "$work/with/"*.{sh,py,jq} "$work/days/"
+cp "$work/with/"*.{sh,py,jq,txt} "$work/days/"
 { printf "$days"; printf '%s\t%s\t%s\t%s\n' "By ID" 2021-02-03 A00F1 "" "By repository" 2021-02-04 "" github.com/sample/one \
   "Template one" 2021-02-05 FF3FF "" "Template two" 2021-02-06 FF3FF "" "Old friend" "" "" ""; } > "$work/days/added.tsv"
 save_days 1700000000 "$(app "Newcomer" v1 "" "$(from sample/new)")" "$(app "ID renamed" v1 655601 "$(from sample/moved)")" \

@@ -38,7 +38,7 @@ fi
 
 # table.jq prints each app's row after "=", then the lines of its file; awk puts each file in raw/<n>.
 # A line after "!" is a warning, which awk passes on. One after "@" says where an app's icon is.
-jq -r --rawfile saves "$saves" -f "$here/table.jq" "$work/store" \
+jq -r --rawfile saves "$saves" --rawfile essential "$here/essential.txt" -f "$here/table.jq" "$work/store" \
   | awk -v dir="$work/raw" -v rows="$work/rows" -v icons="$work/icons" '
       /^!/ { print "warning: " substr($0, 2) > "/dev/stderr"; next }
       /^@/ { print substr($0, 2) > icons; next }
