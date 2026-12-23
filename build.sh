@@ -56,26 +56,10 @@ if [ -f "$table" ]; then
     FNR > 1 && $5 == "" && ($1 in had) { $5 = had[$1] }
     { print }' "$table" "$new" > "$new.kept"
   mv "$new.kept" "$new"
-  # A title ID read before stays, so each package is asked once.
-  awk -F '\t' -v OFS='\t' '
-    NR == FNR { if ($4 != "") had[$1] = $4; next }
-    FNR > 1 && $4 == "" && ($1 in had) { $4 = had[$1] }
-    { print }' "$table" "$new" > "$new.kept"
-  mv "$new.kept" "$new"
 fi
 
-# The store gives some apps no title ID; their package's first bytes do.
-awk -F '\t' 'FNR > 1 && $4 == "" { print $1 "\t" $11 }' "$new" | while IFS=$'\t' read -r name app; do
-  url=$(awk -F '\t' '$1 == "step" && $2 == "downloadFile" && tolower($4) ~ /\.cia$/ { print $4; exit }' "$work/apps/$app.tsv")
-  if [ -n "$url" ]; then printf '%s\0%s\0' "$name" "$url"; fi
-done | xargs -0 -r -n 2 -P 8 "$here/title-id.sh" > "$work/ids"
-# An ID that two apps share names neither.
-awk -F '\t' -v OFS='\t' '
-  pass == 1 { id[$1] = $2; seen[$2]++; next }
-  pass == 2 { n = split($4, own, "|"); for (i = 1; i <= n; i++) seen[own[i]]++; next }
-  FNR > 1 && $4 == "" && ($1 in id) && seen[id[$1]] == 1 { $4 = id[$1] }
-  { print }' pass=1 "$work/ids" pass=2 "$new" pass=3 "$new" > "$new.ids"
-mv "$new.ids" "$new"
+# What the store does not say is found out or comes from the last table.
+python3 -I "$here/facts.py" "$new" "$work/apps" "$here"
 
 count=$(($(wc -l < "$new") - 1))
 # An empty table, or one a tenth shorter, means the store was read wrong.

@@ -8,7 +8,23 @@ saves=$here/saves.tsv
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 failed=0
+packed=13
 columns='name\tkeys\tverdict\tform\tpath\tfiles\tnot_save\tholds\tmakes_folder\ttrust\tsource\tcommit\n'
+
+# A made-up web: https://HOST/PATH is the file web/HOST/PATH, and every address asked for is noted in web.log.
+mkdir "$work/bin" "$work/web"
+: > "$work/web.log"
+cat > "$work/bin/curl" << EOF
+#!/usr/bin/env bash
+args=()
+for arg in "\$@"; do
+  case \$arg in *://*) echo "\$arg" >> "$work/web.log" ;; esac
+  args+=("\${arg/#https:\/\//file://$work/web/}")
+done
+exec "$(command -v curl)" "\${args[@]}"
+EOF
+chmod +x "$work/bin/curl"
+export PATH="$work/bin:$PATH"
 
 # check DESCRIPTION EXPECTED ACTUAL
 check() {
@@ -23,7 +39,7 @@ check() {
 # build NAME STORE SAVES: builds in work/NAME from copies of the scripts and keeps the status, stdout and stderr there.
 build() {
   mkdir "$work/$1"
-  cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$root/icons.py" "$work/$1/"
+  cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$root/icons.py" "$root/facts.py" "$work/$1/"
   local status=0
   (cd "$work/$1" && ./build.sh "$2" "$3" > out 2> err) || status=$?
   echo "$status" > "$work/$1/status"
@@ -71,7 +87,7 @@ build without "$store" "$work/empty.tsv"
 
 check "the build with the save places succeeds" 0 "$(status with)"
 check "the build without them succeeds" 0 "$(status without)"
-check "the last two columns are app and saves" "app saves" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11-12 | tr '\t' ' ')"
+check "the columns after the store's own are the build's" "app saves packed" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
 check "the table has nine apps" 9 "$(($(wc -l < "$work/with/homebrew.tsv") - 1))"
 
 # The words, and the empty cell of an app that was not judged.
@@ -80,7 +96,7 @@ check "a game that keeps only settings says settings-only" settings-only "$(cell
 check "a game without a save says none" none "$(cell with "Foxtrot Racer" 12)"
 check "a game nobody could read says unknown" unknown "$(cell with "Golf Tour" 12)"
 check "an app that was not judged has an empty cell" "" "$(cell with "Delta Pad" 12)"
-check "that row still has twelve cells" 12 "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
+check "that row still has every cell" 13 "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
 check "without the save places no app has a word" "" "$(tail -n +2 "$work/without/homebrew.tsv" | cut -f 12 | sort -u)"
 
 # A match by id, by file name whatever its case, by name.
@@ -195,16 +211,16 @@ for bad in cut wild page gone odd-address no-sheets; do
     "$(cmp -s "$work/with/homebrew.icons" "$work/$bad/homebrew.icons" && echo same || echo different) $(sed -n 3p "$work/$bad/homebrew.sha256")"
 done
 
-# The title ID of an app that the store gives none, read from its package.
+# The title ID of an app that the store gives none, and its package's number, both read from its package.
 zeros() { head -c "$1" /dev/zero; }
 
-# package FILE ID: the first bytes of a package, its title ID given as \x bytes
+# package FILE ID [NUMBER]: the first bytes of a package, its title ID and its number given as \x bytes
 package() {
   { printf '\x20\x20\x00\x00\x00\x00\x00\x00\x00\x0a\x00\x00\x50\x03\x00\x00'; zeros $((8256 - 16 + 2560 + 896))
-    printf '\x00\x01\x00\x04'; zeros $((320 + 76 - 4)); printf '%b' "$2"; zeros 4096; } > "$1"
+    printf '\x00\x01\x00\x04'; zeros $((320 + 76 - 4)); printf '%b' "$2"; zeros $((156 - 76 - 8)); printf '%b' "${3:-\x00\x00}"; zeros 4096; } > "$1"
 }
 
-package "$work/own.cia" '\x00\x04\x00\x00\x0b\xa1\xa7\x00'
+package "$work/own.cia" '\x00\x04\x00\x00\x0b\xa1\xa7\x00' '\x0c\x42'
 package "$work/one.cia" '\x00\x04\x00\x00\x0f\xf3\xfe\x00'
 package "$work/two.cia" '\x00\x04\x00\x00\x0f\xf3\xfe\x00'
 package "$work/dsi.cia" '\x00\x04\x80\x04\x4b\x57\x52\x44'
@@ -212,6 +228,12 @@ echo "not found" > "$work/page.cia"
 taken=$(jq '[.storeContent[].info.title_ids[]?][0]' "$store")
 printf -v taken_bytes '\\x00\\x04\\x00\\x00\\x%02x\\x%02x\\x%02x\\x00' $((taken >> 16)) $((taken >> 8 & 255)) $((taken & 255))
 package "$work/taken.cia" "$taken_bytes"
+package "$work/listed.cia" '\x00\x04\x00\x00\x0a\x00\xf1\x00' '\x00\x07'
+package "$work/another.cia" '\x00\x04\x00\x00\x0a\x00\xf2\x00' '\x00\x08'
+package "$work/newer.cia" '\x00\x04\x00\x00\x0a\x00\xf1\x00' '\x00\x09'
+latest=$work/web/github.com/sample/app/releases/latest/download
+mkdir -p "$latest"
+cp "$work/listed.cia" "$latest/listed.cia"
 packages='own taken one two dsi page gone'
 # shellcheck disable=SC2016
 jq --arg at "file://$work" --arg names "$packages" '.storeContent += [$names | split(" ")[] | {
@@ -231,6 +253,56 @@ check "the store's own rows stay as they are" same \
 rm "$work/own.cia"
 (cd "$work/packages" && ./build.sh "$work/packages.unistore" "$work/empty.tsv" > out 2> err)
 check "an ID read before stays when the package is gone" BA1A7 "$(cell packages "Package own" 4)"
+
+# The number of a package.
+check "an app gets its package's number" 3138 "$(cell packages "Package own" $packed)"
+check "a package whose number is 0 gives none" "" "$(cell packages "Package two" $packed)"
+check "a file that is no package gives no number" "" "$(cell packages "Package page" $packed)"
+
+# script FILE...: the script that brings each file to the card and installs it, as JSON
+script() {
+  local file steps=()
+  for file in "$@"; do
+    steps+=("{\"type\": \"downloadFile\", \"file\": \"$file\", \"output\": \"/${file##*/}\"}" "{\"type\": \"installCia\", \"file\": \"/${file##*/}\"}")
+  done
+  (IFS=,; echo "[${steps[*]}]")
+}
+
+# app NAME VERSION ID SCRIPT: one app of a store, its ID as a decimal or empty
+app() {
+  jq -n --arg name "$1" --arg version "$2" --argjson ids "[$3]" --argjson script "$4" '{"app.cia": {script: $script},
+    info: {title: $name, version: $version, title_ids: $ids, console: ["3DS"], category: ["game"], last_updated: "2026-01-02 at 10:00 (UTC)"}}'
+}
+
+# number NAME APP: an app's cell packed
+number() { cell "$1" "$2" $packed; }
+
+# store_of VERSION: the made-up apps that differ in their packages
+store_of() {
+  { app "Same ID" "$1" 655601 "$(script "file://$work/listed.cia")"
+    app "Other ID" "$1" 655601 "$(script "file://$work/another.cia")"
+    app "Second package" "$1" 655601 "$(script "file://$work/another.cia" "file://$work/listed.cia")"
+    app "Two numbers" "$1" 655601 "$(script "file://$work/listed.cia" "file://$work/newer.cia")"
+    app "Latest release" "$1" 655601 '[{"type": "downloadRelease", "repo": "sample/app", "file": "listed.cia", "output": "/a"}, {"type": "installCia", "file": "/a"}]'
+    app "By pattern" "$1" 655601 '[{"type": "downloadRelease", "repo": "sample/app", "file": "listed.*", "output": "/a.cia"}, {"type": "installCia", "file": "/a.cia"}]'
+  } | jq -s '{storeInfo: {}, storeContent: .}'
+}
+
+store_of v1 > "$work/numbers.unistore"
+build numbers "$work/numbers.unistore" "$work/empty.tsv"
+check "a package with the listed ID gives its number" 7 "$(number numbers "Same ID")"
+check "a package with another ID gives none" "" "$(number numbers "Other ID")"
+check "the package with the listed ID counts, wherever it is" 7 "$(number numbers "Second package")"
+check "two packages of one ID and two numbers give none" "" "$(number numbers "Two numbers")"
+check "the latest release's package gives its number" 7 "$(number numbers "Latest release")"
+check "a release whose file is a pattern gives none" "" "$(number numbers "By pattern")"
+mv "$work/listed.cia" "$work/kept.cia"
+(cd "$work/numbers" && ./build.sh "$work/numbers.unistore" "$work/empty.tsv" > out 2> err)
+check "a number read before stays with its release" 7 "$(number numbers "Same ID")"
+store_of v2 > "$work/later.unistore"
+(cd "$work/numbers" && ./build.sh "$work/later.unistore" "$work/empty.tsv" > out 2> err; echo $? > status)
+check "a new release whose package is gone has no number" "" "$(number numbers "Same ID")"
+check "that stops nothing" 0 "$(status numbers)"
 
 # The file in the repository is read by the build, and is sorted.
 build real "$store" "$root/saves.tsv"
