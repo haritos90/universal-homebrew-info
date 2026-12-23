@@ -28,7 +28,7 @@ if [ -f "$store" ]; then cat "$store"; else curl -fsSL --retry 3 --max-time 120 
 
 # The store does not list the app that shows it; the web site's data does.
 stays=
-if curl -fsSL --retry 2 --max-time 60 -o "$work/all.json" https://db.universal-team.net/data/full.json \
+if curl -fsSL --retry 2 --retry-max-time 20 --max-time 20 -o "$work/all.json" https://db.universal-team.net/data/full.json \
   && jq --slurpfile all "$work/all.json" -f "$here/updater.jq" "$work/store" > "$work/store.whole"; then
   mv "$work/store.whole" "$work/store"
 else
