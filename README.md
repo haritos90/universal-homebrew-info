@@ -35,7 +35,7 @@ Configured for the main UniStore only, collected from [Universal-DB](https://db.
 | `app` | Matching details filename in `apps/` (without `.tsv`) |
 | `saves` | Save storage verdict for homebrew games (`card`, `settings-only`, `none`, `unknown`, or empty if not judged) |
 | `added` | Day the app joined the store (`YYYY-MM-DD`), empty when unknown |
-| `packed` | Version number inside the release's CIA, as a decimal: what an installed title states. Empty when it is 0, when the CIA comes in an archive or has another ID than the row, and when there is none |
+| `packed` | Version number inside the release's CIA, as a decimal: what an installed title states. `0` when the CIA states none. Empty when the number is not known: the CIA was not read, comes in an archive or has another ID than the row, or there is none |
 | `launcher` | For an app that installs itself as `/boot.3dsx`: the first 32 hex digits of the SHA-256 of the file its script puts there now, which can differ from the listed version |
 
 `%3DSX%`, `%NDS%`, and `%FIRM%` in `files` and `apps/` are Universal-Updater's folder tokens (`/3ds`, SD root, and `/luma/payloads` by default).

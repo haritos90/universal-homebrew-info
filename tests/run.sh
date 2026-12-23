@@ -273,13 +273,31 @@ check "a package that is gone gives no ID" "" "$(cell packages "Package gone" 4)
 check "the store's own rows stay as they are" same \
   "$(cmp -s "$work/without/homebrew.tsv" <(grep -v '^Package ' "$work/packages/homebrew.tsv") && echo same || echo different)"
 rm "$work/own.cia"
+# asked FILE: how often the last build asked for a package
+asked() { grep -c "/$1.cia$" "$work/web.log" || true; }
+: > "$work/web.log"
 again packages "$work/packages.unistore" "$work/empty.tsv"
+check "a package that stated no number is not asked again" "0 0" "$(asked two) $(cell packages "Package two" $packed)"
+check "a package that did not read is asked again" 1 "$(asked gone)"
 check "an ID read before stays when the package is gone" BA1A7 "$(cell packages "Package own" 4)"
 
 # The number of a package.
 check "an app gets its package's number" 3138 "$(cell packages "Package own" $packed)"
-check "a package whose number is 0 gives none" "" "$(cell packages "Package two" $packed)"
+check "a package that states no number has a 0" 0 "$(cell packages "Package two" $packed)"
 check "a file that is no package gives no number" "" "$(cell packages "Package page" $packed)"
+
+# The 0 is for one release: another version, day or package is asked again.
+changed() {
+  jq "(.storeContent[] | select(.info.title == \"Package two\")) |= ($1)" "$work/packages.unistore" > "$work/changed.unistore"
+  : > "$work/web.log"
+  again packages "$work/changed.unistore" "$work/empty.tsv"
+}
+changed '.info.version = "v2"'
+check "another version is asked" 1 "$(asked two)"
+changed '.info.version = "v2" | .info.last_updated = "2026-01-05 at 10:00 (UTC)"'
+check "another day is asked" 1 "$(asked two)"
+changed '.info.version = "v2" | .info.last_updated = "2026-01-05 at 10:00 (UTC)" | ."app.cia".script[0].file |= sub("two"; "one")'
+check "another package is asked" "0 1" "$(asked two) $(asked one)"
 
 # script FILE...: the script that brings each file to the card and installs it, as JSON
 script() {

@@ -140,7 +140,7 @@ def add_numbers(rows, apps, before, old, until):
         ids = ids_of(row["ids"])
         numbers = {number for app, number in answers.get(row["name"], []) if not ids or app in ids}
         if len(numbers) == 1:
-            row["packed"] = numbers.pop().lstrip("0")
+            row["packed"] = numbers.pop()
 
 
 def repository(scripts):
