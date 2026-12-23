@@ -24,7 +24,7 @@ check() {
 # build NAME STORE SAVES: builds in work/NAME from copies of the scripts and keeps the status, stdout and stderr there.
 build() {
   mkdir "$work/$1"
-  cp "$root/build.sh" "$root/table.jq" "$work/$1/"
+  cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$work/$1/"
   local status=0
   (cd "$work/$1" && ./build.sh "$2" "$3" > out 2> err) || status=$?
   echo "$status" > "$work/$1/status"
@@ -131,6 +131,43 @@ SOURCE_DATE_EPOCH=1700000000 build timed "$store" "$saves"
 check "the hash file's first line is the table's hash" \
   "$(openssl dgst -sha256 -r "$work/timed/homebrew.tsv" | cut -d ' ' -f 1)" "$(head -n 1 "$work/timed/homebrew.sha256")"
 check "the hash file's second line is the time" "$(printf 'signed\t1700000000')" "$(tail -n +2 "$work/timed/homebrew.sha256")"
+
+# The title ID of an app that the store gives none, read from its package.
+zeros() { head -c "$1" /dev/zero; }
+
+# package FILE ID: the first bytes of a package, its title ID given as \x bytes
+package() {
+  { printf '\x20\x20\x00\x00\x00\x00\x00\x00\x00\x0a\x00\x00\x50\x03\x00\x00'; zeros $((8256 - 16 + 2560 + 896))
+    printf '\x00\x01\x00\x04'; zeros $((320 + 76 - 4)); printf '%b' "$2"; zeros 4096; } > "$1"
+}
+
+package "$work/own.cia" '\x00\x04\x00\x00\x0b\xa1\xa7\x00'
+package "$work/one.cia" '\x00\x04\x00\x00\x0f\xf3\xfe\x00'
+package "$work/two.cia" '\x00\x04\x00\x00\x0f\xf3\xfe\x00'
+package "$work/dsi.cia" '\x00\x04\x80\x04\x4b\x57\x52\x44'
+echo "not found" > "$work/page.cia"
+taken=$(jq '[.storeContent[].info.title_ids[]?][0]' "$store")
+printf -v taken_bytes '\\x00\\x04\\x00\\x00\\x%02x\\x%02x\\x%02x\\x00' $((taken >> 16)) $((taken >> 8 & 255)) $((taken & 255))
+package "$work/taken.cia" "$taken_bytes"
+packages='own taken one two dsi page gone'
+# shellcheck disable=SC2016
+jq --arg at "file://$work" --arg names "$packages" '.storeContent += [$names | split(" ")[] | {
+  info: {title: ("Package " + .), version: "v1", console: ["3DS"], category: ["game"], last_updated: "2026-01-02 at 10:00 (UTC)"},
+  "app.cia": {script: [{type: "downloadFile", file: ($at + "/" + . + ".cia"), output: "/app.cia"}]}}]' "$store" > "$work/packages.unistore"
+build packages "$work/packages.unistore" "$work/empty.tsv"
+check "the build with the packages succeeds" 0 "$(status packages)"
+check "the packages are seven rows more" 16 "$(($(wc -l < "$work/packages/homebrew.tsv") - 1))"
+check "an app without an ID gets its package's" BA1A7 "$(cell packages "Package own" 4)"
+check "an ID that another app lists is not taken" "" "$(cell packages "Package taken" 4)"
+check "an ID that two packages share names neither" "" "$(cell packages "Package one" 4)$(cell packages "Package two" 4)"
+check "a DSi package gives no ID" "" "$(cell packages "Package dsi" 4)"
+check "a file that is no package gives no ID" "" "$(cell packages "Package page" 4)"
+check "a package that is gone gives no ID" "" "$(cell packages "Package gone" 4)"
+check "the store's own rows stay as they are" same \
+  "$(cmp -s "$work/without/homebrew.tsv" <(grep -v '^Package ' "$work/packages/homebrew.tsv") && echo same || echo different)"
+rm "$work/own.cia"
+(cd "$work/packages" && ./build.sh "$work/packages.unistore" "$work/empty.tsv" > out 2> err)
+check "an ID read before stays when the package is gone" BA1A7 "$(cell packages "Package own" 4)"
 
 # The file in the repository is read by the build, and is sorted.
 build real "$store" "$root/saves.tsv"
