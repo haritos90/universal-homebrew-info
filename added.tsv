@@ -30,7 +30,7 @@ name	added	ids	repository
 3DShell	2020-06-28	16200	github.com/joel16/3dshell
 3DSident	2020-06-28	16000|16100	github.com/joel16/3dsident
 3DSoundShell	2026-06-25	FF3D5	github.com/adritrain09/3dsoundshell
-3DSoundboard	2025-07-21	65280	github.com/sunrase/3dsoundboard
+3DSoundboard	2025-07-21	65280|E6528	github.com/sunrase/3dsoundboard
 3DSpotify	2026-12-17	F2A9F	github.com/davidabejon/3dspotify
 3DSx Play Coin Setter Mod	2025-12-14		github.com/fthomys/3ds-playcoin-tool
 3DVier	2020-06-17	43597	github.com/universal-team/3dvier
@@ -109,7 +109,7 @@ ChatNow	2026-09-30	BA436	github.com/jamesrhg/chatnow
 Checkpoint	2025-04-18	BCFFF	github.com/bernardogiordano/checkpoint
 Cirrus	2026-09-27	D40D3	github.com/samtendonetwork/cirrus
 Citrahold-3DS	2024-08-18	FF3FE	github.com/regimensocial/citrahold-3ds
-ClassiCube	2024-12-09	5115D	
+ClassiCube	2024-12-09	5115D|CCBE	
 Cloudpoint	2026-05-27	FF001	github.com/dwalker109/cloudpoint
 Collab Doodle	2025-12-14	CE475	github.com/armstrongthomas/doodle
 Comet	2026-09-25	FF3AA	github.com/verypedro/comet
@@ -160,7 +160,7 @@ GESF3	2026-05-19		github.com/foxy-no/gesf3
 GYTB	2020-06-28	1DDB	github.com/mechanicaldragon0687/gytb
 Game Tipper	2024-07-19		github.com/thehightide/gametipper3ds
 GameYob	2020-06-19		github.com/stewmath/gameyob
-GameYob (3DS)	2020-11-03	1927	github.com/sombrabsol/gameyob-3ds
+GameYob (3DS)	2020-11-03	1927|F8003	github.com/sombrabsol/gameyob-3ds
 Gemini3DS	2025-12-17		github.com/stefanoborra20/gemini3ds
 Gen 6 CTRPluginFramework	2026-06-25		github.com/biometrix76/gen6ctrpluginframework
 Geometry Dash 3DS	2026-06-22	BB41C	github.com/alefunky/gd3ds
@@ -222,7 +222,7 @@ NetPass	2024-04-21	F6574
 Nexus3DS	2025-12-09		github.com/2b-zipper/nexus3ds
 NightClock	2026-06-22	F8C10	github.com/michele-3ds/nightclock
 Nimbus	2023-09-26	D40D2	github.com/pretendonetwork/nimbus
-Nintendo-3DS-SpeedMaze	2026-05-12	FA123	github.com/lartodor/nintendo-3ds-speedmaze
+Nintendo-3DS-SpeedMaze	2026-05-12	FA123|F2345	github.com/lartodor/nintendo-3ds-speedmaze
 NitroHax3DS	2021-01-11		github.com/epicpkmn11/nitrohax3ds
 NitrousTracker	2026-08-09		codeberg.org/nitroustracker/nitroustracker
 Noise Commander 3DS (Demo)	2025-01-10	BEE96	github.com/gearmo3ds/noisecommander3dsdemo
@@ -231,7 +231,7 @@ Notebook3DS	2025-12-14	ECA00	github.com/milk-cool/notebook3ds
 Notepad3DS	2020-06-28	FD3FF	github.com/maevemct/notepad3ds
 NotifyMii	2020-06-28	ED990	github.com/ryuzaki-mrl/notifymii
 OFF	2024-07-19	F0F0F	github.com/fauxfennec/off3ds
-OceanClock	2026-08-05	F8C10	github.com/michele-3ds/oceanclock
+OceanClock	2026-08-05	F8C10|F8C20	github.com/michele-3ds/oceanclock
 Ollama3DS	2026-02-28		github.com/dzhmelyk135/ollama3ds
 Omega	2021-10-09	69420	github.com/omega-numworks/omega
 Omni10-3DS	2026-09-25	F010B	github.com/omni-3ds/omni10-3ds
@@ -252,7 +252,7 @@ PetPal	2026-07-04	F00D5	github.com/petpal-team/petpal
 PicoDrive	2020-06-28	384C	github.com/bubble2k16/picodrive_3ds
 PictoRelay	2026-11-18	F7A3E	github.com/shinmikite/pictorelay-3ds
 Pie3DS	2024-08-18		github.com/amedeo463/pie3ds
-Pixel Doodle	2026-10-29	CE678	github.com/armstrongthomas/pixeldoodle
+Pixel Doodle	2026-10-29	CE678|CE478	github.com/armstrongthomas/pixeldoodle
 Pixelnaute	2026-11-26	FF6A6	github.com/dodosiiii/pixelnaute
 PlustendoApp	2026-09-30	3B9C5	github.com/plustendo/plustendoapp
 Pocket-Compiler	2026-06-04		github.com/planetdogecodes/pocket-compiler
@@ -294,7 +294,7 @@ Snes9x	2020-06-28	3849	github.com/bubble2k16/snes9x_3ds
 Snes9x (updated fork)	2022-12-16	3849	github.com/matbo87/snes9x_3ds
 Sonic 1 / 2	2021-03-13	479B|479C	github.com/jeffrulz/sonic-1-2-2013-decompilation
 Sonic CD	2021-02-16	72F03	github.com/voxel9/sonic-cd-11-3ds-redux
-Sonic Mania	2022-11-13	308200	github.com/saturnsh2x2/rsdkv5-decompilation
+Sonic Mania	2022-11-13	308200|3082	github.com/saturnsh2x2/rsdkv5-decompilation
 Sonic Robo Blast 2	2023-11-20	F0042	github.com/mazmazz/srb2
 Space Invaders	2025-12-14		github.com/constantinzpher/space-invaders-3ds
 SpecializeMii	2020-06-28	F3D99	github.com/phijor/specializemii
@@ -333,7 +333,7 @@ Trogdor: Reburninated	2022-11-02	CB52C	github.com/mode8fx/trogdor-reburninated
 Tunez3DS	2026-05-07	F1234	github.com/hatenbz/tunez-3ds
 TurtleInvaders	2020-06-28	F5ACD	github.com/turtlep/turtleinvaders
 Tux Paddle!	2026-09-25	3258	github.com/git-effl/tux-paddle
-UC2	2026-05-19	1BF52	github.com/cylin577/uc2
+UC2	2026-05-19	1BF52|38B2	github.com/cylin577/uc2
 Universal-Edit	2020-06-17	43915	github.com/universal-team/universal-edit
 Universal-Updater	2020-06-17	43917	github.com/universal-team/universal-updater
 UpdateSuppressor	2020-06-28	1F504	github.com/giantblargg/updatesuppressor
@@ -383,7 +383,7 @@ fsv3ds	2026-08-20		github.com/bruce303lee/fsv3ds
 ftpd	2020-06-28	BEEF5	github.com/mtheall/ftpd
 homebrew_launcher_dummy	2020-06-28	D921E	github.com/pablomk7/homebrew_launcher_dummy
 hrt3DS	2025-08-25	FF80	github.com/vinegar77/hrt-3ds
-ioQuake3DS	2022-11-02	FF125	github.com/masterfeizz/ioquake3ds
+ioQuake3DS	2022-11-02	FF125|FF130|FF126	github.com/masterfeizz/ioquake3ds
 kartdlphax	2022-09-16		github.com/pablomk7/kartdlphax
 kavita-3ds	2026-04-12	F8C31	github.com/ellio86/kavita-3ds
 lynx3ds	2026-08-06	30C1C	github.com/peterwarrington/lynx3ds
@@ -417,7 +417,7 @@ uxnds	2023-07-05		github.com/asiekierka/uxnds
 vibe-machine	2026-12-20	FB5E1	github.com/noble1911/vibe-machine
 vice3DS	2022-04-13	FF4BA	github.com/badda71/vice3ds
 wumiibo	2020-09-07	DF11	github.com/hax0kartik/wumiibo
-zelda-alttp-3ds	2026-08-05	5A20D	github.com/estebanpdn/zelda-alttp-3ds
+zelda-alttp-3ds	2026-08-05	5A20D|5A13E	github.com/estebanpdn/zelda-alttp-3ds
 zelda-tmc-3ds	2026-09-25	5A22D	github.com/estebanpdn/zelda-tmc-3ds
 Żappka3DS	2025-12-12	EC900	github.com/tehfridge/zappka3ds
 Українізатор 3DS/2DS	2026-09-25		github.com/bolgarmaxym97/3ds-ua

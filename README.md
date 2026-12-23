@@ -25,7 +25,7 @@ Configured for the main UniStore only, collected from [Universal-DB](https://db.
 | `name` | App title in the store |
 | `version` | Latest version as listed (e.g. `v5.3.0`) |
 | `released` | Release date (`YYYY-MM-DD`) |
-| `ids` | Hex Title IDs joined by `\|`; when the store lists none, the ID in the app's CIA, unless another app has it too |
+| `ids` | Hex Title IDs joined by `\|`: those the store lists, then the ID in the app's own CIA when it is another one, unless another app has it too |
 | `files` | Installed file paths joined by `\|` |
 | `author` | Author as listed in the store |
 | `categories` | Store categories joined by `\|`, and `essential` for the apps of [`essential.txt`](essential.txt) |

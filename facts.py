@@ -9,6 +9,7 @@ ADDED is written: the added.tsv of BEFORE with the apps that are new in TABLE.
 A fetch that fails leaves its cell empty, or as BEFORE has it for the same release.
 """
 
+import collections
 import hashlib
 import io
 import json
@@ -53,6 +54,10 @@ def unescape(cell):
     return re.sub(r"\\([tnr\\])", lambda at: {"t": "\t", "n": "\n", "r": "\r", "\\": "\\"}[at[1]], cell)
 
 
+def ids_of(cell):
+    return cell.split("|") if cell else []
+
+
 def scripts_of(folder, row):
     """The scripts of an app's details file: a list of steps for each, a step as a dictionary."""
     scripts = []
@@ -94,7 +99,7 @@ def packages(scripts):
 
 
 def add_numbers(rows, apps, before, old, until):
-    """The IDs that the store does not give, and the version number inside each app's package."""
+    """The IDs of the packages that the store does not list, and the version number inside each app's package."""
 
     def read(at):
         left = until - time.monotonic()
@@ -107,15 +112,16 @@ def add_numbers(rows, apps, before, old, until):
         found = re.fullmatch(r"([0-9A-F]+)\t([0-9]+)\n", done.stdout)
         return found and found.groups()
 
-    asked = {}
+    asked, more = {}, {}
     for row in rows:
         had = old.get(row["name"], {})
-        # An ID read before stays, also when its package is gone.
-        row["ids"] = row["ids"] or had.get("ids", "")
+        listed, before_ids = ids_of(row["ids"]), ids_of(had.get("ids", ""))
+        # An ID read before stays while the store lists the same, also when its package is gone.
+        more[row["name"]] = before_ids[len(listed):] if before_ids[:len(listed)] == listed else []
         row["packed"] = ""
         wanted = packages(scripts_of(apps, row))
         is_same = all(row[cell] == had.get(cell) for cell in ("version", "released"))
-        if row["ids"] and had.get("packed") and is_same and wanted == packages(scripts_of(before, had)):
+        if had.get("packed") and is_same and wanted == packages(scripts_of(before, had)):
             row["packed"] = had["packed"]
         elif wanted:
             asked[row["name"]] = wanted
@@ -124,15 +130,15 @@ def add_numbers(rows, apps, before, old, until):
         jobs = {name: [pool.submit(read, at) for at in wanted] for name, wanted in asked.items()}
     answers = {name: [job.result() for job in told if job.result()] for name, told in jobs.items()}
 
-    listed = [own for row in rows for own in row["ids"].split("|")]
-    first = {row["name"]: answers[row["name"]][0][0] for row in rows if not row["ids"] and answers.get(row["name"])}
     for row in rows:
-        own = first.get(row["name"])
-        # An ID that two apps share names neither.
-        if own and own not in listed and list(first.values()).count(own) == 1:
-            row["ids"] = own
-        ids = row["ids"].split("|") if row["ids"] else None
-        numbers = {number for app, number in answers.get(row["name"], []) if ids is None or app in ids}
+        read_now = [app for app, _ in answers.get(row["name"], [])]
+        more[row["name"]] = [app for app in dict.fromkeys(more[row["name"]] + read_now) if app not in ids_of(row["ids"])]
+    # An ID that two apps share is added to neither.
+    apps_of = collections.Counter(app for row in rows for app in {*ids_of(row["ids"]), *more[row["name"]]})
+    for row in rows:
+        row["ids"] = "|".join(ids_of(row["ids"]) + [app for app in more[row["name"]] if apps_of[app] == 1])
+        ids = ids_of(row["ids"])
+        numbers = {number for app, number in answers.get(row["name"], []) if not ids or app in ids}
         if len(numbers) == 1:
             row["packed"] = numbers.pop().lstrip("0")
 
@@ -229,7 +235,7 @@ def add_days(rows, apps, known, today):
     """The day each app joined the store. An app that only changed its name keeps its day."""
 
     def marks(line):
-        return set(filter(None, line["ids"].split("|") + [line["repository"]]))
+        return set(filter(None, ids_of(line["ids"]) + [line["repository"]]))
 
     days_of = {}
     for line in known.values():

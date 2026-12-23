@@ -296,6 +296,33 @@ app() {
     info: {title: $name, version: $version, title_ids: $ids, console: ["3DS"], category: ["game"], last_updated: "2026-01-02 at 10:00 (UTC)"}}'
 }
 
+# The ID of a package that is not the listed one.
+package "$work/wrong.cia" '\x00\x04\x00\x00\x0a\x01\xf1\x00' '\x00\x0a'
+package "$work/double.cia" '\x00\x04\x00\x00\x0a\x01\xf2\x00' '\x00\x0b'
+cp "$work/wrong.cia" "$work/copy.cia"
+# wrongs ID: the made-up apps whose packages have other IDs than the store lists, the first one's as given
+wrongs() {
+  { app "Wrong ID" v1 "$1" "$(script "file://$work/wrong.cia" "file://$work/copy.cia")"
+    app "Has another's" v1 655602 "$(script "file://$work/listed.cia")"
+    app "Its owner" v1 655601 '[]'
+    app "Double one" v1 655603 "$(script "file://$work/double.cia")"
+    app "Double two" v1 655604 "$(script "file://$work/double.cia")"
+  } | jq -s '{storeInfo: {}, storeContent: .}' > "$work/wrongs.unistore"
+}
+wrongs 655600
+build wrongs "$work/wrongs.unistore" "$work/empty.tsv"
+check "a package's own ID follows the listed one, once" "A00F0|A01F1" "$(cell wrongs "Wrong ID" 4)"
+check "its number is that package's" 10 "$(cell wrongs "Wrong ID" $packed)"
+check "an ID that another app lists is not added" "A00F2 A00F1" "$(cell wrongs "Has another's" 4) $(cell wrongs "Its owner" 4)"
+check "its number is not told" "" "$(cell wrongs "Has another's" $packed)"
+check "an ID that two packages would add is added to neither" "A00F3 A00F4" "$(cell wrongs "Double one" 4) $(cell wrongs "Double two" 4)"
+rm "$work/wrong.cia" "$work/copy.cia"
+again wrongs "$work/wrongs.unistore" "$work/empty.tsv"
+check "an added ID stays when the package is gone" "A00F0|A01F1" "$(cell wrongs "Wrong ID" 4)"
+wrongs 655605
+again wrongs "$work/wrongs.unistore" "$work/empty.tsv"
+check "it goes with the listed ID it was added to" A00F5 "$(cell wrongs "Wrong ID" 4)"
+
 # number NAME APP: an app's cell packed
 number() { cell "$1" "$2" $packed; }
 
