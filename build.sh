@@ -64,7 +64,7 @@ fi
 awk -F '\t' 'FNR > 1 && $4 == "" { print $1 "\t" $11 }' "$new" | while IFS=$'\t' read -r name app; do
   url=$(awk -F '\t' '$1 == "step" && $2 == "downloadFile" && tolower($4) ~ /\.cia$/ { print $4; exit }' "$work/apps/$app.tsv")
   if [ -n "$url" ]; then printf '%s\0%s\0' "$name" "$url"; fi
-done | xargs -0 -n 2 -P 8 "$here/title-id.sh" > "$work/ids"
+done | xargs -0 -r -n 2 -P 8 "$here/title-id.sh" > "$work/ids"
 # An ID that two apps share names neither.
 awk -F '\t' -v OFS='\t' '
   pass == 1 { id[$1] = $2; seen[$2]++; next }
