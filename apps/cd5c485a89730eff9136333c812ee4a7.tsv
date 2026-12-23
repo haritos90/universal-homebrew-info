@@ -1,0 +1,5 @@
+notes	﻿**What's New?**\n\n- Save up to 20 pads, on pages A to D\n- Bugfixes
+script	PictoRelay.cia	size	7 MiB
+step	downloadFile	file	https://github.com/ShinMikite/PictoRelay-3DS/releases/download/v1.7.9/PictoRelay.cia	output	/PictoRelay.cia
+step	installCia	file	/PictoRelay.cia
+step	deleteFile	file	/PictoRelay.cia
