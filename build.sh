@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Writes homebrew.tsv, homebrew.sha256 and apps/ from the main UniStore, or from a store file given as $1.
+# Writes homebrew.tsv, homebrew.icons, homebrew.sha256 and apps/ from the main UniStore, or from a store file given as $1.
 # The hand-kept save places are read from saves.tsv, or from the file given as $2.
 set -euo pipefail
 
@@ -11,18 +11,22 @@ if [ ! -f "$saves" ]; then
   exit 1
 fi
 table=$here/homebrew.tsv
+icons=$here/homebrew.icons
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 new=$work/table
-mkdir "$work/raw" "$work/apps"
+mkdir "$work/raw" "$work/apps" "$work/sheets"
 : > "$work/rows"
+: > "$work/icons"
+
+if [ -f "$store" ]; then cat "$store"; else curl -fsSL --retry 3 --max-time 120 "$store"; fi > "$work/store"
 
 # table.jq prints each app's row after "=", then the lines of its file; awk puts each file in raw/<n>.
-# A line after "!" is a warning, which awk passes on.
-if [ -f "$store" ]; then cat "$store"; else curl -fsSL --retry 3 --max-time 120 "$store"; fi \
-  | jq -r --rawfile saves "$saves" -f "$here/table.jq" \
-  | awk -v dir="$work/raw" -v rows="$work/rows" '
+# A line after "!" is a warning, which awk passes on. One after "@" says where an app's icon is.
+jq -r --rawfile saves "$saves" -f "$here/table.jq" "$work/store" \
+  | awk -v dir="$work/raw" -v rows="$work/rows" -v icons="$work/icons" '
       /^!/ { print "warning: " substr($0, 2) > "/dev/stderr"; next }
+      /^@/ { print substr($0, 2) > icons; next }
       /^=/ { if (out != "") close(out); out = dir "/" ++n; printf "" > out; print n "\t" substr($0, 2) > rows; next }
       { print > out }'
 
@@ -80,11 +84,30 @@ if [ "$count" -lt 1 ] || { [ "${ALLOW_SHRINK:-}" != true ] && [ $((count * 10)) 
   exit 1
 fi
 
+# Each sheet of icons is kept under its number.
+jq -r '.storeInfo.sheetURL? // [] | if type == "array" then .[] else . end | tostring | gsub("\\p{Cc}"; "")' "$work/store" > "$work/urls"
+sheet=0
+while IFS= read -r url; do
+  # Few tries: a slow sheet must leave time to publish the table.
+  if ! curl -fsSL --globoff --retry 2 --max-time 60 -o "$work/sheets/$sheet" --url "$url"; then
+    rm -f "$work/sheets/$sheet"
+    break
+  fi
+  sheet=$((sheet + 1))
+done < "$work/urls"
+if python3 -I "$here/icons.py" "$work/icons" "$work/sheets" "$work/homebrew.icons"; then
+  cp "$work/homebrew.icons" "$icons"
+else
+  echo "warning: the icons stay as they were" >&2
+fi
+
 rm -rf "$here/apps"
 mv "$work/apps" "$here/apps"
 cp "$new" "$table"
 {
   openssl dgst -sha256 -r "$table" | cut -d ' ' -f 1
   printf 'signed\t%s\n' "${SOURCE_DATE_EPOCH:-$(date +%s)}"
+  # Half the hash: KGB 0.39 and older refuse this file when it is over 128 bytes.
+  if [ -f "$icons" ]; then printf 'icons\t%s\n' "$(openssl dgst -sha256 -r "$icons" | cut -c 1-32)"; fi
 } > "$here/homebrew.sha256"
 echo "$count apps"

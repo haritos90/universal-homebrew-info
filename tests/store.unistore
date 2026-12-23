@@ -43,7 +43,9 @@
           655361
         ],
         "version": "v1.0",
-        "wiki": ""
+        "wiki": "",
+        "sheet_index": 1,
+        "icon_index": 0
       }
     },
     {
@@ -87,7 +89,9 @@
         "title": "Brick Smash",
         "title_ids": [],
         "version": "v1.0",
-        "wiki": ""
+        "wiki": "",
+        "sheet_index": 1,
+        "icon_index": 1
       }
     },
     {
@@ -129,7 +133,9 @@
         "title": "Cobalt Run",
         "title_ids": [],
         "version": "v1.0",
-        "wiki": ""
+        "wiki": "",
+        "sheet_index": 1,
+        "icon_index": 2
       }
     },
     {
@@ -175,7 +181,9 @@
           655363
         ],
         "version": "v1.0",
-        "wiki": ""
+        "wiki": "",
+        "sheet_index": 1,
+        "icon_index": -1
       }
     },
     {
@@ -426,7 +434,9 @@
         "title": "Zulu Quest",
         "title_ids": [],
         "version": "v1.0",
-        "wiki": ""
+        "wiki": "",
+        "sheet_index": 1,
+        "icon_index": 0
       }
     }
   ],

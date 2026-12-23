@@ -4,7 +4,6 @@ set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(dirname "$here")
-store=$here/store.unistore
 saves=$here/saves.tsv
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -24,7 +23,7 @@ check() {
 # build NAME STORE SAVES: builds in work/NAME from copies of the scripts and keeps the status, stdout and stderr there.
 build() {
   mkdir "$work/$1"
-  cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$work/$1/"
+  cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$root/icons.py" "$work/$1/"
   local status=0
   (cd "$work/$1" && ./build.sh "$2" "$3" > out 2> err) || status=$?
   echo "$status" > "$work/$1/status"
@@ -47,12 +46,24 @@ save_lines() { grep '^save' "$(details "$1" "$2")" | tr '\t' '|' || true; }
 # has_error NAME TEXT: 1 when the error output holds the text
 has_error() { grep -c -F -- "$2" "$work/$1/err" || true; }
 
+# icon NAME APP X,Y...: the size and kind of an app's icon, and its colours at those places
+icon() { python3 -I "$here/icons.py" show "$work/$1/homebrew.icons" "${@:2}"; }
+
+# sheets JSON FILE: the store with those addresses of its sheets, as FILE
+sheets() { jq --argjson at "$1" '.storeInfo.sheetURL = $at' "$here/store.unistore" > "$work/$2"; }
+
 # rejects NAME LINE DESCRIPTION: a hand-kept line the build must refuse
 rejects() {
   { printf "$columns"; printf '%b' "$2"; } > "$work/$1.tsv"
   build "$1" "$store" "$work/$1.tsv"
   check "$3" stopped "$(stopped "$1")"
 }
+
+# The store's first sheet has no icon of an app.
+python3 -I "$here/icons.py" sheet lz11 "$work/sheet.t3x"
+: > "$work/none.t3x"
+sheets "[\"file://$work/none.t3x\", \"file://$work/sheet.t3x\"]" store.unistore
+store=$work/store.unistore
 
 printf "$columns" > "$work/empty.tsv"
 build with "$store" "$saves"
@@ -130,7 +141,59 @@ check "the other apps keep their details files" "" "$unchanged"
 SOURCE_DATE_EPOCH=1700000000 build timed "$store" "$saves"
 check "the hash file's first line is the table's hash" \
   "$(openssl dgst -sha256 -r "$work/timed/homebrew.tsv" | cut -d ' ' -f 1)" "$(head -n 1 "$work/timed/homebrew.sha256")"
-check "the hash file's second line is the time" "$(printf 'signed\t1700000000')" "$(tail -n +2 "$work/timed/homebrew.sha256")"
+check "the hash file's second line is the time" "$(printf 'signed\t1700000000')" "$(sed -n 2p "$work/timed/homebrew.sha256")"
+
+# The icons: one for each app of the table that the store has one for.
+third=$(sed -n 3p "$work/timed/homebrew.sha256")
+check "the third line is the first half of the icons' hash" \
+  "$(printf 'icons\t%s' "$(openssl dgst -sha256 -r "$work/timed/homebrew.icons" | cut -c 1-32)")" "$third"
+check "there is no fourth line" 3 "$(wc -l < "$work/timed/homebrew.sha256" | tr -d ' ')"
+# KGB 0.39 and older read no more.
+check "the hash file is 128 bytes at most" yes "$([ "$(wc -c < "$work/timed/homebrew.sha256")" -le 128 ] && echo yes || echo no)"
+check "the store's three icons of 3DS apps are there" 3 "$(python3 -I "$here/icons.py" count "$work/with/homebrew.icons")"
+check "an icon of four colours has a palette, and is upright" \
+  "48x48 palette 255,0,0 0,255,0 0,0,255 255,255,255" "$(icon with "Alpha Quest" 0,0 47,0 0,47 47,47)"
+check "a smaller icon is centred, its see-through parts kept" \
+  "48x48 palette 0,0,0,0 255,0,0,128 0,255,0 0,0,0,0" "$(icon with "Brick Smash" 7,7 8,8 39,39 40,40)"
+check "an icon of many colours has them cut to 5-6-5 bits" \
+  "48x48 colours 0,0,132 239,235,132" "$(icon with "Cobalt Run" 0,0 47,47)"
+check "an app that has no icon in the store is left out" none "$(icon with "Delta Pad" 0,0)"
+check "an app that is not in the table is left out" none "$(icon with "Zulu Quest" 0,0)"
+check "the same store gives the same icons" same \
+  "$(cmp -s "$work/with/homebrew.icons" "$work/without/homebrew.icons" && echo same || echo different)"
+for kind in stored lz10; do
+  python3 -I "$here/icons.py" sheet "$kind" "$work/$kind.t3x"
+  sheets "[\"file://$work/none.t3x\", \"file://$work/$kind.t3x\"]" "$kind.unistore"
+  build "$kind" "$work/$kind.unistore" "$saves"
+  check "a sheet packed as $kind gives the same icons" same \
+    "$(cmp -s "$work/with/homebrew.icons" "$work/$kind/homebrew.icons" && echo same || echo different)"
+done
+
+# An icon that does not read is left out alone.
+jq '(.storeContent[].info | select(.title == "Alpha Quest")).icon_index = 3
+  | (.storeContent[].info | select(.title == "Cobalt Run")).icon_index = 4' "$store" > "$work/odd.unistore"
+build odd "$work/odd.unistore" "$saves"
+check "an icon that is too large, and one past the sheet's end, are left out" 1 "$(python3 -I "$here/icons.py" count "$work/odd/homebrew.icons")"
+check "each is a warning" 2 "$(has_error odd 'has no icon')"
+
+# A sheet that does not read changes neither the icons nor their hash, and the table is made.
+head -c 200 "$work/sheet.t3x" > "$work/cut.t3x"
+{ head -c 53 "$work/sheet.t3x"; printf '\x11\x00\x80\x00\xff'; head -c 40000 /dev/zero | LC_ALL=C tr '\0' '\377'; } > "$work/wild.t3x"
+echo "not found" > "$work/page.t3x"
+sheets '"nothing"' odd-address.unistore
+sheets null no-sheets.unistore
+for bad in cut wild page gone; do sheets "[\"file://$work/none.t3x\", \"file://$work/$bad.t3x\"]" "$bad.unistore"; done
+for bad in cut wild page gone odd-address no-sheets; do
+  build "$bad" "$work/$bad.unistore" "$saves"
+  check "without its icons ($bad) the first build has a table" "0 9" "$(status "$bad") $(($(wc -l < "$work/$bad/homebrew.tsv") - 1))"
+  check "it has no icons and names none" "none 2" \
+    "$([ -e "$work/$bad/homebrew.icons" ] && echo some || echo none) $(wc -l < "$work/$bad/homebrew.sha256" | tr -d ' ')"
+  check "it says so" 1 "$(has_error "$bad" "warning: the icons stay as they were")"
+  cp "$work/with/homebrew.icons" "$work/$bad/"
+  (cd "$work/$bad" && ./build.sh "$work/$bad.unistore" "$saves" > out 2> err)
+  check "the next build keeps the icons there are, and names them" "same $third" \
+    "$(cmp -s "$work/with/homebrew.icons" "$work/$bad/homebrew.icons" && echo same || echo different) $(sed -n 3p "$work/$bad/homebrew.sha256")"
+done
 
 # The title ID of an app that the store gives none, read from its package.
 zeros() { head -c "$1" /dev/zero; }

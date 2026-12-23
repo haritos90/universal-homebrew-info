@@ -1,4 +1,5 @@
 # For each 3DS app of a UniStore: its table row after "=", then the lines of its own file.
+# A line starting with "@" is an app's name, the number of the sheet with its icon and its number there.
 # A line starting with "!" is a warning for the person running the build.
 # $saves is the text of the hand-kept save places, saves.tsv.
 
@@ -41,6 +42,11 @@ def row:
   | [(.title | cell), (.version | cell), (.last_updated | day), (.title_ids | ids), (.installed_files | joined),
      (.author | line), (.category | joined), (.license | line), (.stars | stars), (.description | description)]
   | join("\t");
+
+def icon:
+  .info
+  | select([.sheet_index, .icon_index] | all(type == "number" and . == floor and . >= 0 and . < 65536))
+  | "@\(.title | cell)\t\(.sheet_index | floor)\t\(.icon_index | floor)";
 
 # A value that is not a scalar becomes compact JSON text.
 def scalar: if type == "object" or type == "array" then tojson else . end;
@@ -136,4 +142,4 @@ def own_files: (.info.installed_files | joined) | patterns | map(select(test("\\
    + [$full[] | select((.mine | map(.verdict) | unique | length) > 1) | "saves.tsv: the lines for \(.name) give different verdicts"]) as $errors
 | if ($errors | length) > 0 then error($errors | join("\n")) else . end
 | ($matched[] | select(.hits | length == 0) | "!saves.tsv line \(.line) (\(.name)) matches no app of the table"),
-  ($full[] | ("=" + (.entry | row) + "\t" + (.mine[0].verdict // "")), (. as $a | $a.entry | lines($a.mine) | map(scalar) | @tsv))
+  ($full[] | ("=" + (.entry | row) + "\t" + (.mine[0].verdict // "")), (.entry | icon), (. as $a | $a.entry | lines($a.mine) | map(scalar) | @tsv))
