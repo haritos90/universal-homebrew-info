@@ -31,8 +31,8 @@ AT_ONCE = 8
 LAUNCHER = "/boot.3dsx"
 # The largest download, and the largest file of an archive, that is read for it.
 MAX_BYTES = 16 << 20
-# The first bytes of a package, which hold its title data.
-HEAD_BYTES = 20480
+# The first bytes of a package, which hold its title data. A longer answer can stall over HTTP/2.
+HEAD_BYTES = 16384
 # How long a signature of each kind is, with its kind and the space after it.
 SIGNATURES = {b"\0\1\0\3": 576, b"\0\1\0\4": 320, b"\0\1\0\5": 128}
 # The upper half of a 3DS app's title ID; a DSi app has another.
