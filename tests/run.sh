@@ -12,6 +12,9 @@ added=13
 packed=14
 launcher=15
 called=16
+consoles=17
+ai=18
+width=18
 days='name\tadded\tids\trepository\n'
 columns='name\tkeys\tverdict\tform\tpath\tfiles\tnot_save\tholds\tmakes_folder\ttrust\tsource\tcommit\n'
 
@@ -38,7 +41,7 @@ mkdir -p "$(dirname "$data")"
 updater() {
   jq -n --arg version "$1" '[{title: "Alpha Quest", github: "sample/alpha"},
     {title: "Universal-Updater", github: "Universal-Team/Universal-Updater", author: "Universal-Team", version: $version, updated: "2026-01-03T10:00:00Z",
-     description: "Shows the store", categories: ["utility"], systems: ["3DS"], unique_ids: [276759], stars: 5, icon_index: -1, update_notes_md: "Better",
+     description: "Shows the store", categories: ["utility"], systems: ["DS", "3DS"], llm_generation: "minor", unique_ids: [276759], stars: 5, icon_index: -1, update_notes_md: "Better",
      downloads: {"Updater.3dsx": {size: 9, size_str: "9 B", url: "https://sample.example/Updater.3dsx"},
        "Updater.cia": {size: 8, size_str: "8 B", url: "https://sample.example/Updater.cia"}, "Notes.txt": {size: 1, size_str: "1 B", url: "https://sample.example/Notes.txt"}}}]' > "$data"
 }
@@ -112,7 +115,7 @@ build without "$store" "$work/empty.tsv"
 
 check "the build with the save places succeeds" 0 "$(status with)"
 check "the build without them succeeds" 0 "$(status without)"
-check "the columns after the store's own are the build's" "app saves added packed launcher called" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
+check "the columns after the store's own are the build's" "app saves added packed launcher called consoles ai" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
 check "the table has ten apps" 10 "$(($(wc -l < "$work/with/homebrew.tsv") - 1))"
 
 # The words, and the empty cell of an app that was not judged.
@@ -121,7 +124,7 @@ check "a game that keeps only settings says settings-only" settings-only "$(cell
 check "a game without a save says none" none "$(cell with "Foxtrot Racer" 12)"
 check "a game nobody could read says unknown" unknown "$(cell with "Golf Tour" 12)"
 check "an app that was not judged has an empty cell" "" "$(cell with "Delta Pad" 12)"
-check "that row still has every cell" $called "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
+check "that row still has every cell" $width "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
 check "without the save places no app has a word" "" "$(tail -n +2 "$work/without/homebrew.tsv" | cut -f 12 | sort -u)"
 
 # A match by id, by file name whatever its case, by name.
@@ -405,7 +408,7 @@ build named "$work/named.unistore" "$work/empty.tsv"
 check "an app has its package's English name" "Paddle Ball" "$(name "English")"
 check "without an English one it has the first there is" "Balle" "$(name "French")"
 check "a name keeps to its cell and its line" "Tab and break bar" "$(name "Odd")"
-check "every row is as wide as the header" $called "$(widths named)"
+check "every row is as wide as the header" $width "$(widths named)"
 check "a name ends where its place does" "$long" "$(name "Long")"
 check "each name is told once, in the packages' order, without another app's" "First|Second" "$(name "Three")"
 check "a package without names gives none, but its number" " 1" "$(name "Nameless") $(cell named "Nameless" $packed)"
@@ -423,7 +426,7 @@ forget
 sed 's/^SECONDS = .*/SECONDS = 0/' "$root/facts.py" > "$work/named/facts.py"
 again named "$work/named.unistore" "$work/empty.tsv"
 check "an app that there is no time to ask keeps its number and has no name" "1 " "$(cell named "English" $packed) $(name "English")"
-check "its row is as wide as the header all the same" $called "$(widths named)"
+check "its row is as wide as the header all the same" $width "$(widths named)"
 cp "$root/facts.py" "$work/named/"
 : > "$work/web.log"
 again named "$work/named.unistore" "$work/empty.tsv"
@@ -510,13 +513,22 @@ script|Updater.cia|size|8 B
 step|downloadFile|file|https://sample.example/Updater.cia|output|/Updater.cia
 step|installCia|file|/Updater.cia
 step|deleteFile|file|/Updater.cia" "$(grep '^s[ct]' "$(details with Universal-Updater)" | tr '\t' '|')"
+# said NAME APP: an app's consoles and its AI word
+said() { echo "$(cell "$1" "$2" $consoles) $(cell "$1" "$2" $ai)"; }
+check "its consoles and its AI word are the web site's" "3DS|DS minor" "$(said with Universal-Updater)"
 updater v4
 mv "$data" "$data.gone"
 again with "$store" "$saves"
 check "without the web site's data its row stays" "$row" "$(updater_row with)"
+check "its consoles and its AI word stay" "3DS|DS minor" "$(said with Universal-Updater)"
 check "its details file stays too" yes "$([ -s "$(details with Universal-Updater)" ] && echo yes || echo no)"
 check "the build goes on and says so" "0 1" "$(status with) $(has_error with "warning: Universal-Updater stays as it was")"
 check "the table is still sorted" 0 "$(tail -n +2 "$work/with/homebrew.tsv" | LC_ALL=C sort -c 2> /dev/null; echo $?)"
+cut -f 1-$launcher "$work/with/homebrew.tsv" > "$work/short.tsv"
+cp "$work/short.tsv" "$work/with/homebrew.tsv"
+again with "$store" "$saves"
+check "a row from a table without the newer columns has their cells empty" "$row $width" "$(updater_row with) $(widths with)"
+check "that app has no word for them" " " "$(said with Universal-Updater)"
 build alone "$store" "$saves"
 check "the first build without that data has no such row" "0 9" "$(status alone) $(($(wc -l < "$work/alone/homebrew.tsv") - 1))"
 echo '[]' > "$data"
@@ -528,6 +540,26 @@ check "its next version is listed" v4 "$(cell with Universal-Updater 2)"
 jq --argjson own "$(app Universal-Updater v5 276759 '[]')" '.storeContent += [$own]' "$store" > "$work/lists.unistore"
 build lists "$work/lists.unistore" "$saves"
 check "a row of the store's own is the only one" v5 "$(cell lists Universal-Updater 2)"
+
+# The consoles and the AI word of the other apps.
+# other NAME CONSOLES WORD: an app of a store with these two values, given as JSON
+other() { app "$1" v1 "" "[]" | jq -c --argjson consoles "$2" --argjson word "$3" '.info += {console: $consoles, llm_generation: $word}'; }
+{ other "Both" '["NDS", "3ds"]' '"yes"'
+  other "Small" '["3ds"]' '"no"'
+  other "Twice" '["3DS", "3ds"]' '"minor"'
+  other "DS alone" '["NDS"]' '"unknown"'
+  other "Another word" '["3DS"]' '"Yes|no\tminor"'
+  other "No word" '["3DS"]' 'null'
+  other "Odd" '["3DS", 5, "", "A|B\tC"]' '["yes"]'
+} | jq -s '{storeInfo: {}, storeContent: .}' > "$work/said.unistore"
+build said "$work/said.unistore" "$work/empty.tsv"
+check "an app of both consoles has the 3DS first" "3DS|DS yes" "$(said said "Both")"
+check "a console has one spelling" "3DS no" "$(said said "Small")"
+check "a console is told once" "3DS minor" "$(said said "Twice")"
+check "a DS app with a CIA is for the DS, and an unknown word is none" "DS " "$(said said "DS alone")"
+check "any other word is none" "3DS  3DS " "$(said said "Another word") $(said said "No word")"
+check "a console keeps to its cell, and a list is no word" "3DS|A B C " "$(said said "Odd")"
+check "those rows are as wide as the header" $width "$(widths said)"
 
 # The day an app joined the store.
 # from REPOSITORY: the script that downloads a file of a repository's release, as JSON

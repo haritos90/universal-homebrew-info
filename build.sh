@@ -53,14 +53,11 @@ jq -r --rawfile saves "$saves" --rawfile essential "$here/essential.txt" -f "$he
       printf '%s\t%s\n' "$n" "${sum:0:32}"
     done > "$work/hashes"
 
-printf 'name\tversion\treleased\tids\tfiles\tauthor\tcategories\tlicence\tstars\tdescription\tapp\tsaves\n' > "$new"
-# The row ends with its saves cell; the app cell goes before it.
+printf 'name\tversion\treleased\tids\tfiles\tauthor\tcategories\tlicence\tstars\tdescription\tapp\tsaves\tconsoles\tai\n' > "$new"
+# The app cell goes after the tenth.
 awk -F '\t' -v OFS='\t' '
   NR == FNR { app[$1] = $2; next }
-  { n = $1; sub(/^[^\t]*\t/, "")
-    out = $1
-    for (i = 2; i < NF; i++) out = out OFS $i
-    print out, app[n], $NF }' "$work/hashes" "$work/rows" | LC_ALL=C sort -u >> "$new"
+  { n = $1; sub(/^[^\t]*\t/, ""); $10 = $10 OFS app[n]; print }' "$work/hashes" "$work/rows" | LC_ALL=C sort -u >> "$new"
 
 before=0
 if [ -f "$table" ]; then
@@ -71,11 +68,13 @@ if [ -f "$table" ]; then
     FNR > 1 && $5 == "" && ($1 in had) { $5 = had[$1] }
     { print }' "$table" "$new" > "$new.kept"
   mv "$new.kept" "$new"
-  # The row that could not be made anew, and its details file.
-  row=$(awk -F '\t' -v name="$stays" 'FNR > 1 && $1 == name' "$table")
+  # The row that could not be made anew, its cells for the columns there are now, and its details file.
+  row=$(awk -F '\t' -v name="$stays" -v columns="$(head -n 1 "$new")" '
+    NR == 1 { count = split(columns, now, FS); for (i = 1; i <= NF; i++) at[$i] = i; next }
+    $1 == name { for (i = 1; i <= count; i++) printf "%s%s", (now[i] in at ? $at[now[i]] : ""), (i < count ? FS : "\n") }' "$table")
   if [ -n "$row" ] && ! cut -f 1 "$new" | grep -qxF -- "$stays"; then
     cp "$here/apps/$(cut -f 11 <<< "$row").tsv" "$work/apps/"
-    { head -n 1 "$new"; { tail -n +2 "$new"; cut -f 1-12 <<< "$row"; } | LC_ALL=C sort -u; } > "$new.kept"
+    { head -n 1 "$new"; { tail -n +2 "$new"; printf '%s\n' "$row"; } | LC_ALL=C sort -u; } > "$new.kept"
     mv "$new.kept" "$new"
   fi
 fi

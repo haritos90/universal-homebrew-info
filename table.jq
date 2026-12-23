@@ -36,6 +36,14 @@ def joined: list | map(cell | select(length > 0)) | once | join("|");
 
 def stars: if type == "number" and . == floor and . >= 0 then floor | tostring else "" end;
 
+# The consoles an app is for, the 3DS first. The store writes NDS, its web site DS.
+def consoles:
+  list | map(cell | ascii_upcase | if . == "NDS" then "DS" else . end | select(length > 0)) | once
+  | map(select(. == "3DS")) + map(select(. != "3DS")) | join("|");
+
+# Whether an app has content that AI made; empty where that is not disclosed.
+def ai: if . == "yes" or . == "no" or . == "minor" then . else "" end;
+
 def description: text | gsub(":[a-z0-9_+-]+:"; " ") | line;
 
 def essentials: $essential | split("\n") | map(select(. != ""));
@@ -149,4 +157,4 @@ def own_files: (.info.installed_files | joined) | patterns | map(select(test("\\
 | if ($errors | length) > 0 then error($errors | join("\n")) else . end
 | (essentials - ($apps | map(.name)) | .[] | "!essential.txt: \(.) matches no app of the table"),
   ($matched[] | select(.hits | length == 0) | "!saves.tsv line \(.line) (\(.name)) matches no app of the table"),
-  ($full[] | ("=" + (.entry | row) + "\t" + (.mine[0].verdict // "")), (.entry | icon), (. as $a | $a.entry | lines($a.mine) | map(scalar) | @tsv))
+  ($full[] | ("=" + ([(.entry | row), .mine[0].verdict // "", (.entry.info | (.console | consoles), (.llm_generation | ai))] | join("\t"))), (.entry | icon), (. as $a | $a.entry | lines($a.mine) | map(scalar) | @tsv))

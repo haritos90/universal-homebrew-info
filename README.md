@@ -38,6 +38,8 @@ Configured for the main UniStore only, collected from [Universal-DB](https://db.
 | `packed` | Version number inside the release's CIA, as a decimal: what an installed title states. `0` when the CIA states none. Empty when the number is not known: the CIA was not read, comes in an archive or has another ID than the row, or there is none |
 | `launcher` | For an app that installs itself as `/boot.3dsx`: the first 32 hex digits of the SHA-256 of the file its script puts there now, which can differ from the listed version |
 | `called` | Names that the release's CIAs show on the console, joined by `\|` in the order of the install steps, each once: the English short title, or that of the first language that has one. `\|` and control characters in a name are spaces. Only CIAs whose ID is in `ids` count. Empty when no name is known: not every CIA of the app was read yet, they come in archives, have other IDs than the row or hold no name, or there is none. The number in `packed` can be known all the same |
+| `consoles` | Consoles the app is for as the store says, joined by `\|`, the 3DS first: `3DS`, `DS`. A DS app is in the table when it has a CIA or 3DSX to download |
+| `ai` | Whether the app has content that AI made, as the store says: `yes`, `no` or `minor`. Empty when that is not disclosed; for an app last updated before 2023 the store then says `no` |
 
 `%3DSX%`, `%NDS%`, and `%FIRM%` in `files` and `apps/` are Universal-Updater's folder tokens (`/3ds`, SD root, and `/luma/payloads` by default).
 

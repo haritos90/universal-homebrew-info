@@ -3,7 +3,7 @@
 
 Usage: facts.py TABLE APPS BEFORE ADDED
 
-TABLE is rewritten, with the columns of FACTS at its end. APPS holds the details files that TABLE names.
+TABLE is rewritten, with the columns of FACTS before those of LAST. APPS holds the details files that TABLE names.
 BEFORE is the folder of the table published last; what is known from it is not fetched again.
 ADDED is written: the added.tsv of BEFORE with the apps that are new in TABLE.
 A fetch that fails leaves its cell empty, or as BEFORE has it for the same release.
@@ -23,6 +23,8 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 FACTS = ["added", "packed", "launcher", "called"]
+# The store's own columns that came after those.
+LAST = ["consoles", "ai"]
 ADDED = ["name", "added", "ids", "repository"]
 # All fetches together; what is not asked by then is asked by the next build.
 SECONDS = 60
@@ -327,7 +329,7 @@ def main():
     today = time.strftime("%Y-%m-%d", time.gmtime(int(os.environ.get("SOURCE_DATE_EPOCH") or time.time())))
     add_days(rows, apps, known, today)
     write_table(added, ADDED, [known[name] for name in sorted(known, key=str.encode)])
-    write_table(table, columns + FACTS, rows)
+    write_table(table, [column for column in columns if column not in LAST] + FACTS + LAST, rows)
 
 
 main()

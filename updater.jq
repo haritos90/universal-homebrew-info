@@ -15,7 +15,7 @@ def entry:
   | $scripts + {info: {
       title, author, version, description, license, stars, wiki,
       last_updated: .updated, category: .categories, console: .systems, title_ids: .unique_ids, releasenotes: .update_notes_md,
-      preinstall_message, screenshots: (.screenshots // [] | map(select(.url | endswith(".png")))),
+      preinstall_message, llm_generation, screenshots: (.screenshots // [] | map(select(.url | endswith(".png")))),
       installed_files: [$scripts[].script[].output | select(. != null and startswith("%3DSX%"))],
       icon_index: (if $icon < 0 then -1 else $icon % sheet_size end), sheet_index: ($icon / sheet_size | floor)}};
 
