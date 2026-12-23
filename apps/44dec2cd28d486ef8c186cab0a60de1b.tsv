@@ -1,9 +1,0 @@
-notes	## Changes\n\n- Enhance README with installation and usage details (02f9239)\n- add 3d cool banner and that funny whistle sound (1202d81)\n\n## Install or update with FBI\n\nOpen **FBI → Remote Install → Scan QR Code** and scan the code below.\n\nThis QR code always installs the latest stable release.\n\n![FBI installation QR code][0]\n\n[Download the latest CIA][1]\n\n[Full changelog][2]\n\n\n[0]: https://raw.githubusercontent.com/KaykCaputo/Whats3DS/master/assets/whats3ds-fbi-qr.png\n[1]: https://github.com/KaykCaputo/Whats3DS/releases/latest/download/whats3ds.cia\n[2]: https://github.com/KaykCaputo/Whats3DS/compare/v0.2.0...v0.2.2
-script	whats3ds-fbi-qr.png	size	925 Bytes
-step	downloadFile	file	https://github.com/KaykCaputo/Whats3DS/releases/download/v0.2.2/whats3ds-fbi-qr.png	output	/whats3ds-fbi-qr.png
-script	whats3ds.3dsx	size	42 MiB
-step	downloadFile	file	https://github.com/KaykCaputo/Whats3DS/releases/download/v0.2.2/whats3ds.3dsx	output	%3DSX%/whats3ds.3dsx
-script	whats3ds.cia	size	43 MiB
-step	downloadFile	file	https://github.com/KaykCaputo/Whats3DS/releases/download/v0.2.2/whats3ds.cia	output	/whats3ds.cia
-step	installCia	file	/whats3ds.cia
-step	deleteFile	file	/whats3ds.cia
