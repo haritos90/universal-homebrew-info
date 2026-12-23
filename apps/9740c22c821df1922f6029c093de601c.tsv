@@ -1,0 +1,26 @@
+wiki	https://github.com/Universal-Team/Universal-Updater/wiki
+notes	This release fixes an odd bug from v3.4.0 where the metadata file (containing marks and the update status of apps) stopped saving, thanks @syndenbock for the report! I also fixed a bug I'd noticed where Universal-Updater could crash if you exited while a thread was running. Italian and Russian translations have also been updated, thanks to everyone who's helped with translations!\n\nSee [v3.4.0's Release notes][v340] for full details on recent changes, the highlights were:\n\n- Universal-Updater now tracks installed apps (displayed by an SD card icon) and this can be used for filtering!\n- Added a "NOT" filtering option to invert the filter, most useful for filtering to only apps not installed\n- The search menu now includes all app names in the word completion dictionary!\n- Proxies are now properly supported!\n- The SSL CA certificate bundle is now be loaded from the SD card instead of RomFS\n\n[v340]: https://github.com/Universal-Team/Universal-Updater/releases/tag/v3.4.0
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/auto-update-settings.png	Auto update settings
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/credits.png	Credits
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/directory-selection.png	Directory selection
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/directory-settings.png	Directory settings
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/download-list.png	Download list
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/entry-info.png	Entry info
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/gui-settings.png	Gui settings
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/language-selection.png	Language selection
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/list-style.png	List style
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/mark-menu.png	Mark menu
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/queue-menu.png	Queue menu
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/recommended-unistores.png	Recommended unistores
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/release-notes.png	Release notes
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/screenshot.png	Screenshot
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/search-menu.png	Search menu
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/settings-menu.png	Settings menu
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/sort-menu.png	Sort menu
+shot	https://db.universal-team.net/assets/images/screenshots/universal-updater/store-selection.png	Store selection
+script	Universal-Updater.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/Universal-Team/Universal-Updater/releases/download/v3.4.1/Universal-Updater.3dsx	output	%3DSX%/Universal-Updater.3dsx
+script	Universal-Updater.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Universal-Team/Universal-Updater/releases/download/v3.4.1/Universal-Updater.cia	output	/Universal-Updater.cia
+step	installCia	file	/Universal-Updater.cia
+step	deleteFile	file	/Universal-Updater.cia
