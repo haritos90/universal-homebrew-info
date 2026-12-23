@@ -15,13 +15,13 @@ import io
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 FACTS = ["added", "packed", "launcher"]
 ADDED = ["name", "added", "ids", "repository"]
 # All fetches together; what is not asked by then is asked by the next build.
@@ -31,6 +31,12 @@ AT_ONCE = 8
 LAUNCHER = "/boot.3dsx"
 # The largest download, and the largest file of an archive, that is read for it.
 MAX_BYTES = 16 << 20
+# The first bytes of a package, which hold its title data.
+HEAD_BYTES = 20480
+# How long a signature of each kind is, with its kind and the space after it.
+SIGNATURES = {b"\0\1\0\3": 576, b"\0\1\0\4": 320, b"\0\1\0\5": 128}
+# The upper half of a 3DS app's title ID; a DSi app has another.
+APP_KIND = 0x00040000
 
 
 def read_table(path):
@@ -98,20 +104,44 @@ def packages(scripts):
     return found
 
 
-def add_numbers(rows, apps, before, old, until):
+def read_part(at, first, length, until):
+    """`length` bytes of the file at an address, from `first` on; fewer when they do not come in time."""
+    left = until - time.monotonic()
+    if left <= 0:
+        return b""
+    ask = ["curl", "-fsSL", "--globoff", "--retry", "2", "--retry-max-time", "9", "--max-time", f"{min(10, left):.3f}"]
+    ask += ["--range", f"{first}-{first + length - 1}", "--url", at]
+    with subprocess.Popen(ask, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as curl:
+        # A host that ignores the range sends the whole file; the rest of it is not waited for.
+        data = curl.stdout.read(length)
+        curl.kill()
+    return data
+
+
+def aligned(size):
+    return (size + 63) // 64 * 64
+
+
+def read_package(at, until):
+    """The title ID of a package, as the store writes IDs, and its version number.
+
+    None when it did not read. The ID is empty when it is not a 3DS app's."""
+    head = read_part(at, 0, HEAD_BYTES, until)
+    try:
+        header, certificates, ticket = struct.unpack_from("<I4xII", head)
+        if header != 0x2020:
+            return None
+        start = aligned(header) + aligned(certificates) + aligned(ticket)
+        title = start + SIGNATURES[head[start:start + 4]]
+        kind, app = struct.unpack_from(">II", head, title + 76)
+        number, = struct.unpack_from(">H", head, title + 156)
+    except (struct.error, KeyError):
+        return None
+    return (f"{app >> 8 & 0xFFFFF:X}", str(number)) if kind == APP_KIND else ("", "")
+
+
+def add_packages(rows, apps, before, old, until):
     """The IDs of the packages that the store does not list, and the version number inside each app's package."""
-
-    def read(at):
-        left = until - time.monotonic()
-        if left <= 0:
-            return None
-        try:
-            done = subprocess.run([os.path.join(HERE, "title-id.sh"), at], capture_output=True, text=True, timeout=left)
-        except subprocess.TimeoutExpired:
-            return None
-        found = re.fullmatch(r"([0-9A-F]+)\t([0-9]+)\n", done.stdout)
-        return found and found.groups()
-
     asked, more = {}, {}
     for row in rows:
         had = old.get(row["name"], {})
@@ -127,8 +157,8 @@ def add_numbers(rows, apps, before, old, until):
             asked[row["name"]] = wanted
 
     with ThreadPoolExecutor(AT_ONCE) as pool:
-        jobs = {name: [pool.submit(read, at) for at in wanted] for name, wanted in asked.items()}
-    answers = {name: [job.result() for job in told if job.result()] for name, told in jobs.items()}
+        jobs = {name: [pool.submit(read_package, at, until) for at in wanted] for name, wanted in asked.items()}
+    answers = {name: [job.result() for job in told if job.result() and job.result()[0]] for name, told in jobs.items()}
 
     for row in rows:
         read_now = [app for app, _ in answers.get(row["name"], [])]
@@ -262,7 +292,7 @@ def main():
     old = {row["name"]: row for row in read_table(os.path.join(before, "homebrew.tsv"))[1]}
     until = time.monotonic() + SECONDS
     add_launchers(rows, apps, os.path.join(before, "apps"), old, until)
-    add_numbers(rows, apps, os.path.join(before, "apps"), old, until)
+    add_packages(rows, apps, os.path.join(before, "apps"), old, until)
     known = {line["name"]: line for line in read_table(os.path.join(before, "added.tsv"))[1]}
     today = time.strftime("%Y-%m-%d", time.gmtime(int(os.environ.get("SOURCE_DATE_EPOCH") or time.time())))
     add_days(rows, apps, known, today)

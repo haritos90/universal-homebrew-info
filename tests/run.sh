@@ -54,7 +54,7 @@ check() {
 # build NAME STORE SAVES: builds in work/NAME from copies of the scripts and keeps the status, stdout and stderr there.
 build() {
   mkdir "$work/$1"
-  cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$root/icons.py" "$root/facts.py" "$root/updater.jq" "$work/$1/"
+  cp "$root/build.sh" "$root/table.jq" "$root/icons.py" "$root/facts.py" "$root/updater.jq" "$work/$1/"
   printf "$days" > "$work/$1/added.tsv"
   printf 'Alpha Quest\nUniversal-Updater\n' > "$work/$1/essential.txt"
   again "$@"
@@ -234,25 +234,19 @@ for bad in cut wild page gone odd-address no-sheets; do
 done
 
 # The title ID of an app that the store gives none, and its package's number, both read from its package.
-zeros() { head -c "$1" /dev/zero; }
+# package FILE ID [NUMBER]: a package, its title ID as 16 hex digits
+package() { python3 -I "$here/package.py" "$@"; }
 
-# package FILE ID [NUMBER]: the first bytes of a package, its title ID and its number given as \x bytes
-package() {
-  { printf '\x20\x20\x00\x00\x00\x00\x00\x00\x00\x0a\x00\x00\x50\x03\x00\x00'; zeros $((8256 - 16 + 2560 + 896))
-    printf '\x00\x01\x00\x04'; zeros $((320 + 76 - 4)); printf '%b' "$2"; zeros $((156 - 76 - 8)); printf '%b' "${3:-\x00\x00}"; zeros 4096; } > "$1"
-}
-
-package "$work/own.cia" '\x00\x04\x00\x00\x0b\xa1\xa7\x00' '\x0c\x42'
-package "$work/one.cia" '\x00\x04\x00\x00\x0f\xf3\xfe\x00'
-package "$work/two.cia" '\x00\x04\x00\x00\x0f\xf3\xfe\x00'
-package "$work/dsi.cia" '\x00\x04\x80\x04\x4b\x57\x52\x44'
+package "$work/own.cia" 000400000ba1a700 3138
+package "$work/one.cia" 000400000ff3fe00
+package "$work/two.cia" 000400000ff3fe00
+package "$work/dsi.cia" 000480044b575244
 echo "not found" > "$work/page.cia"
 taken=$(jq '[.storeContent[].info.title_ids[]?][0]' "$store")
-printf -v taken_bytes '\\x00\\x04\\x00\\x00\\x%02x\\x%02x\\x%02x\\x00' $((taken >> 16)) $((taken >> 8 & 255)) $((taken & 255))
-package "$work/taken.cia" "$taken_bytes"
-package "$work/listed.cia" '\x00\x04\x00\x00\x0a\x00\xf1\x00' '\x00\x07'
-package "$work/another.cia" '\x00\x04\x00\x00\x0a\x00\xf2\x00' '\x00\x08'
-package "$work/newer.cia" '\x00\x04\x00\x00\x0a\x00\xf1\x00' '\x00\x09'
+package "$work/taken.cia" "$(printf '00040000%06x00' "$taken")"
+package "$work/listed.cia" 000400000a00f100 7
+package "$work/another.cia" 000400000a00f200 8
+package "$work/newer.cia" 000400000a00f100 9
 latest=$work/web/github.com/sample/app/releases/latest/download
 mkdir -p "$latest"
 cp "$work/listed.cia" "$latest/listed.cia"
@@ -315,8 +309,8 @@ app() {
 }
 
 # The ID of a package that is not the listed one.
-package "$work/wrong.cia" '\x00\x04\x00\x00\x0a\x01\xf1\x00' '\x00\x0a'
-package "$work/double.cia" '\x00\x04\x00\x00\x0a\x01\xf2\x00' '\x00\x0b'
+package "$work/wrong.cia" 000400000a01f100 10
+package "$work/double.cia" 000400000a01f200 11
 cp "$work/wrong.cia" "$work/copy.cia"
 # wrongs ID: the made-up apps whose packages have other IDs than the store lists, the first one's as given
 wrongs() {
