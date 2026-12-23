@@ -1,7 +1,0 @@
-notes	* added the ability for servers ip to be changed\n* added an evil theme\n* ability to upload images\n* change dms and rooms to be one button\n* added rules\n* changed chat to have the ability to be scrolled with the touchscreen\n* tiny bit of 3ds friends status\n* now has a message for when registers are disabled\n**Full Changelog**: https://github.com/googtendo/aurorachat-3ds/compare/v7.2...v7.3
-script	aurorachat.3dsx	size	1 MiB
-step	downloadFile	file	https://github.com/googtendo/aurorachat-3ds/releases/download/v7.3/aurorachat.3dsx	output	%3DSX%/aurorachat.3dsx
-script	aurorachat.cia	size	1 MiB
-step	downloadFile	file	https://github.com/googtendo/aurorachat-3ds/releases/download/v7.3/aurorachat.cia	output	/aurorachat.cia
-step	installCia	file	/aurorachat.cia
-step	deleteFile	file	/aurorachat.cia
