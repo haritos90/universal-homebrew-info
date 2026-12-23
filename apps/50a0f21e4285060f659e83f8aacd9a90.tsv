@@ -1,0 +1,5 @@
+notes	﻿**What's New?**\n\n- Chat uses much less memory\n- L and R together jump to the newest message\n- 24-hour clock setting\n- HOME is off while updating\n- The 3D light stays on\n- Animated badges\n- Bugfixes
+script	PictoRelay.cia	size	7 MiB
+step	downloadFile	file	https://github.com/ShinMikite/PictoRelay-3DS/releases/download/v1.7.8/PictoRelay.cia	output	/PictoRelay.cia
+step	installCia	file	/PictoRelay.cia
+step	deleteFile	file	/PictoRelay.cia

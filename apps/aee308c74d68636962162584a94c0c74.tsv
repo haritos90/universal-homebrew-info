@@ -1,5 +1,0 @@
-notes	﻿**What's New?**\n\n- Practice with Picti: a quick hands-on tutorial\n- Hold Clear to lock it\n- Saved pads: no more leaving by accident\n- Bugfixes
-script	PictoRelay.cia	size	7 MiB
-step	downloadFile	file	https://github.com/ShinMikite/PictoRelay-3DS/releases/download/v1.7.7/PictoRelay.cia	output	/PictoRelay.cia
-step	installCia	file	/PictoRelay.cia
-step	deleteFile	file	/PictoRelay.cia

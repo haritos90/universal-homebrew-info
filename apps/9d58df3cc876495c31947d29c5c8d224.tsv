@@ -1,0 +1,7 @@
+notes	* fix old configs not updating to match the new\n\n**Full Changelog**: https://github.com/googtendo/aurorachat-3ds/compare/v7.4...v7.4.1
+script	aurorachat.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/googtendo/aurorachat-3ds/releases/download/v7.4.1/aurorachat.3dsx	output	%3DSX%/aurorachat.3dsx
+script	aurorachat.cia	size	3 MiB
+step	downloadFile	file	https://github.com/googtendo/aurorachat-3ds/releases/download/v7.4.1/aurorachat.cia	output	/aurorachat.cia
+step	installCia	file	/aurorachat.cia
+step	deleteFile	file	/aurorachat.cia

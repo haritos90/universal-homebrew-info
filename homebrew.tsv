@@ -21,7 +21,7 @@ name	version	released	ids	files	author	categories	licence	stars	description	app	
 3DS-ParentalUnlock	1.0.1	2020-05-28		%3DSX%/ParentalUnlock.3dsx	MechanicalDragon	utility		7	Remove parental save data (clearing parental lock and COPPA)	b89580fe1e77351bfb6a0858b45dfef3	
 3DS-Recovery-Tool	v1.40	2018-02-18	16600	%3DSX%/3DS_Recovery_Tool.3dsx	Joel	utility	mit	33	A tool for restoring and backing-up unique data on the Nintendo 3DS	bd1b75b7743e4fae1a16cde9ae1ff922	
 3DS-linux-installer	2.0	2026-10-10			Rib8653	exploit|plugin		2	Installs the linux bootchain straight on your 3DS with no additional setup.	348a8d34410725e32dc59be6fd39c211	
-3DSBank	v1.1	2020-11-04			RocketRobz	utility	gpl-3.0	106	"Nintendo 3DS" folder selector	34f0030768b4da30904060bb8d9d8a56	
+3DSBank	v1.1	2020-11-04			RocketRobz	utility	gpl-3.0	107	"Nintendo 3DS" folder selector	34f0030768b4da30904060bb8d9d8a56	
 3DSController	0.6	2015-09-08	F0FC2	%3DSX%/3DSController.3dsx	CTurt	utility		235		e2cdc5cf4137a0ce772dcb0f42b83d06	
 3DSDI	v1.0.0	2025-12-17		%3DSX%/3DSDI.3dsx	Aep	utility|app	mit	2	3DS SD Info Application	31f5602791fe0f7b67e5c11d60bad241	
 3DSLink	1.0.0	2026-09-05	F3D51		Samantha	utility		4	3DSLink lets you upload and download files from your 3DS SD card through a phone or computer browser over Wi-Fi. Includes a four-digit PIN, QR access, screenshot previews, and an upload queue. No companion app needed.	2b430ccc0f536ce52d162ac88fcc6039	
@@ -71,7 +71,7 @@ BCSTM-Player	v2.0.0	2025-12-25	78933	%3DSX%/BCSTM-Player.3dsx	NPI-D7	app|media	g
 BOSS Tool	v0.1.0	2026-09-06	F6576	%3DSX%/boss-tool.3dsx	Sorunome	utility		1	BOSS Tool is a utility to help you debug your BOSS/SpotPass data	d7e330ad830e953cd751d876ad25f5e4	
 BRED Editor	b0.4.0	2026-06-01	BED17	%3DSX%/bred-editor.3dsx	AtexBg :3	utility|save-tool	gpl-3.0	1	A simple Pokémon Blue/Red save editor for the 3DS.	f3c6a9911e4e848ebec62d0431741b94	
 Bad3DSGame	v0.2.0	2026-08-28		%3DSX%/Bad3DSGame.3dsx	Phin Beresford	game	MIT	7	A bad demake/port of a bad "3ds" game about squares and grappling. You are square, and you have grapple. Use the grappling gun to swing around and score points.	8fc795d1decada4b48d8b236dcb6712c	card
-Balatro3DS	v2.0.8-base	2026-12-06		%3DSX%/Balatro3DS.3dsx	Gazpacho	game	gpl-3.0	245	A fanmade Balatro clone for the 3DS	d57801be6331bc6fa6eb24728ee897a7	card
+Balatro3DS	v2.0.8-base	2026-12-06		%3DSX%/Balatro3DS.3dsx	Gazpacho	game	gpl-3.0	246	A fanmade Balatro clone for the 3DS	d57801be6331bc6fa6eb24728ee897a7	card
 Ballcopter!	release	2025-06-20		%3DSX%/Ballcopter.3dsx	!mp!sh	game	mit	1	Like Flappy Bird, but in GLORIOUS 3D	9d263e6e03599e31943a4c8ef274f3e3	unknown
 Bandolero 3DS	2.3.1_NX2	2026-10-16	20000	%3DSX%/Bandolero3DS-next-2.3dsx	Tristán Álvarez	utility	mit	5	Editor de texto para 3Ds. | Text Editor for 3DS	17fc1d9ac96dfad3128f88090731f6d6	
 Banjo Tooie 3D	rolling	2026-12-14	F5B7E	/3ds/Tooie3D/Tooie3D.3dsx	oneup03	game	gpl-3.0	14	3DS Port of Banjo-Tooie made using rt64-3ds	5f838a57fd8e71a29676fda69b852d98	card
@@ -134,7 +134,7 @@ DaedalusX64-3DS	v1.0	2022-10-16	DAED3	%3DSX%/DaedalusX64.3dsx	Felipe Izzo	emulat
 DarkSec Chat	v1.0.0	2026-09-02	F8A17	%3DSX%/darksecchat.3dsx	DarkSec	utility	MIT	0	Live chat client for darksec.uk	aff99b54f2287adf6681172e296691fd	
 Dead Pixel Checker	1.0	2025-03-11		%3DSX%/DeadPixelChecker.3dsx	classyham	utility		4	A small program written with Citro2D to cycle common colours on the screen to check for dead pixels.	09e1214f2b6511ef81e8c0840b9dc000	
 Demo-Reset	1.0.0	2020-07-16	74560	%3DSX%/Demo-Reset.3dsx	NPX-I7/Tobi	utility		2	This app resets the democounter of the 3ds	ca455823e4f16f7b44b84d30e7c0c7f6	
-DevilutionX	1.5.5	2025-10-30	3F395	%3DSX%/devilutionx-3ds.3dsx	diasurgical	game	other	10127	Diablo build for modern operating systems	5ffbb23772934c40ff41e7bb5cd70f4b	card
+DevilutionX	1.5.5	2025-10-30	3F395	%3DSX%/devilutionx-3ds.3dsx	diasurgical	game	other	10128	Diablo build for modern operating systems	5ffbb23772934c40ff41e7bb5cd70f4b	card
 Dingplay-chat-3DS	v0.1.2	2026-10-04	D1A6	%3DSX%/dingplay-chat.3dsx	Dingplay	app		0	Chat with your Dingplay friends from a 3DS: DMs, the world chat and console-only rooms online, or text / drawings / voice over Local Wireless.	21340486ffd5c92c0759f89ed2013409	
 Donkey Kong 64 3D	rolling	2026-12-12	F534E	/3ds/DK64/DK64.3dsx	oneup03	game	gpl-3.0	32	3DS Port of Donkey Kong 64 made using rt64-3ds	3df5bf4a021305caa1df2561a5d16671	card
 Doors-3DS	Beta-v0.8.1	2026-05-11	D0075	%3DSX%/Doors_3DS.3dsx	Carmander152	game		17	This is a fan demake of the Roblox horror game Doors which was originally made by LSplash. This is being built completely from the ground up as obviously, there is no translation from Luau (Roblox code) to C++ (3DS code)	cef5650d4c9ddd5947dce0811752957a	none
@@ -192,7 +192,7 @@ LimePlayer3DS	v0.0.10	2021-05-15	EDA06	%3DSX%/LimePlayer3DS.3dsx	oreo639	app	gpl
 Line for 3DS	v2.0.0.1	2024-01-30	EC950	%3DSX%/Line_for_3DS.3dsx	Core 2 Extreme	app	gpl-3.0	44	Line for 3DS	19197c5abfbf180936e816de78f67d10	
 LocalSend3DS	v1.1.0	2026-11-11	F5D53	%3DSX%/LocalSend3DS-v1.1.0.3dsx	Val March	app|utility	mit	13	Unofficial LocalSend client for Nintendo 3DS.	930a5ea43490885e17bd977a5f34f3ce	
 Ludo3DS	v0.4.0	2021-01-24	43595	%3DSX%/Ludo3DS.3dsx	StackZ	game	gpl-3.0	2	Ein Ludo klon für den Nintendo 3DS.	832ce90f9e9691a837580e56bc913158	card
-Luma3DS	v13.5	2026-11-02		/boot.firm	LumaTeam	utility|firm	gpl-3.0	7003	Nintendo 3DS "Custom Firmware"	5906e92791384455a375c36d7c95f345	
+Luma3DS	v13.5	2026-11-02		/boot.firm	LumaTeam	utility|firm	gpl-3.0	7002	Nintendo 3DS "Custom Firmware"	5906e92791384455a375c36d7c95f345	
 Luma3DSWeather	1.1	2026-02-25		%3DSX%/3ds-weather.3dsx	Dzhmelyk135	utility	mit	3	A working weather app for all Nintendo 3DS family consoles. Works even with smaller and less known cities.	e9d5eb53bb4bdad9a4afbc04c2353b9e	
 LumaLocaleSwitcher	0.04	2017-04-22	A0CA1	%3DSX%/LumaLocaleSwitcher-0.04.3dsx	Dan LeWarne	utility	mit	146	Front end to Luma3DS compatible locale system.	c0cb08ca42a9262fed13fd72b21c6ba8	
 MCU Bricker	1.0	2019-04-01	DEAD1		MarcuzD	app		10	Makes your LED go rainbow.	76444be52eaba4d8e12d5470f03efd78	
@@ -250,7 +250,7 @@ Parkour Labs	release	2023-07-20	F7A31		SoyKhaler	game		3	A port of the videogame
 PayloadSpinner3DS	v1.2	2017-10-28	28A9		Alex	utility		5	Boot9Strap payload switcher	3c9cbe48ad51757cdb7f8dfefb6c1ee9	
 PetPal	0.1.7	2026-08-06	F00D5	%3DSX%/PetPal.3dsx	PetPal Team, DisLoPik	game|app	mit	7	A virtual StreePass pet for Nintendo 3DS	1c742338bb9ace942831388ca588a32d	card
 PicoDrive	v0.94	2018-03-24	384C	%3DSX%/picodrive_3ds.3dsx	bubble2k16	emulator		84	This is a port of notaz's PicoDrive emulator to the old 3DS and old 2DS.	acd9c6898c01ded9de895cd523de231e	
-PictoRelay	v1.7.7	2026-12-21	F7A3E		HollowOwl	app		6	Real online PictoChat between DS, 3DS, PC and Mobile	aee308c74d68636962162584a94c0c74	
+PictoRelay	v1.7.8	2026-12-23	F7A3E		HollowOwl	app		6	Real online PictoChat between DS, 3DS, PC and Mobile	50a0f21e4285060f659e83f8aacd9a90	
 Pie3DS	release	2024-05-04		%3DSX%/pie3ds.3dsx	amedeo463	app		1	A simple application that calculates Pi	633d26861b560e489f724187dd02c830	
 Pixel Doodle	v0.24.0	2026-10-26	CE678	%3DSX%/PixelDoodle.3dsx|%NDS%/PixelDoodle.nds	Thomas Armstrong	app		4	An offline pixel-art editor and animation tool for DS, DSi and 3DS.	512461cbf18b1c902e82a4712b999740	
 Pixelnaute	v0.7	2026-10-24		%3DSX%/N3DSWeb.3dsx	dodosiiii	app	other	3	C’est un navigateur pour la New Nintendo 3DS, pour le moment.	682ec31325f68b277c228b9f922f8aeb	
@@ -269,7 +269,7 @@ Random Title Picker	0.2	2023-11-03	F0FF3	%3DSX%/3ds-randomtitlepicker.3dsx	einso
 Raptor DS/3DS	MultiSys-V1.0.4	2025-09-16	316A3	%3DSX%/RAPTOR-3DS-SDL2-V0.9.2.3dsx|%NDS%/RAPTOR-NDS-V1.1.0.nds	RetroGamer02/Ryan	game	gpl-2.0	35	Raptor Call Of The Shadows Console Ports from Reversed-engineered source code	794eb722f86e3b536e74b859b286e5f8	card
 ReSharp3DS	v2.3.6	2026-10-20	23400	%3DSX%/ReSharp3DS.3dsx	Saiitanaa	app	gpl-3.0	37	Porting nanoCLR "C#" for Nintendo 3DS	f3af1e82c6c7ba11a8fa3dfc3a112454	
 Relaunch	v4.0.1	2020-07-20		%NDS%/Relaunch.nds	Universal-Team	utility	mit	43	Open-Source lookalike of nocash’s Unlaunch.dsi	edb4cfc9988013bcea60f48f5fc524f4	
-RetroArch	v1.22.2	2025-11-20	BAC00	/retroarch/assets/ctr/bottom_menu.png	Libretro	emulator	gpl-3.0	14897	Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. Cores must be downloaded from their separate UniStore, which can be added in settings.	10115fb3ca42f0be87275ab5bc47520d	
+RetroArch	v1.22.2	2025-11-20	BAC00	/retroarch/assets/ctr/bottom_menu.png	Libretro	emulator	gpl-3.0	14898	Cross-platform, sophisticated frontend for the libretro API. Licensed GPLv3. Cores must be downloaded from their separate UniStore, which can be added in settings.	10115fb3ca42f0be87275ab5bc47520d	
 Roku-Remote-3DS	Roku-Remote-3DS-v1.4.0	2026-11-26		%3DSX%/RokuRemote3DS-v1.4.3dsx	Noj.Via.Khan	app	other	4	A personal Nintendo 3DS homebrew remote for a Roku device on your home network.	1cd5c12a4119dbcc9d646aedfbc9f004	
 RollTheDice-3DS	v1.0.1	2024-12-30		%3DSX%/RollTheDice-3DS.3dsx	Defit	game|app		2	Simple Homebrew application for Nintendo 3DS that simulates the roll of a dice	033a6f458cd17b746e559dc15a894cb5	none
 RomFS Explorer	v1.0.1	2016-09-23	A1B2C	%3DSX%/RomFSExplorer.3dsx	Lázaro Vieira	utility	gpl-3.0	8	RomFS file explorer and dumper for Nintendo 3DS titles	ff728b252ed4bc0dc0d013c316814e5b	
@@ -359,7 +359,7 @@ ZeldaOLB	v1,1	2017-06-07	9973	%3DSX%/ZeldaOLB.3dsx	nop90	game		9	Port of Zelda O
 ZeldaPicross	v1,0RC	2017-01-02	9981	%3DSX%/ZeldaPicross.3dsx	nop90	game		14	Port to 3DS of the Zelda style picross game by Vincent Joiullat	463026a43928abf21bf6487d528a00b8	card
 ZeldaROTH	v1.0.2	2016-06-11	9972	%3DSX%/ZeldaROTH.3dsx	nop90	game		29	Port of Zelda ROTH on 3ds	1aeff97f83f656e2cb233e1f55897300	card
 ZeldaROTH 1.0.3 beta	1.0.3-beta	2020-12-21	9972		Viktor Varga	game		0	ZeldaROTH 1.0.3 beta including Hungarian translation for this classic fan game, and was recompiled with actual libraries.	4a3707d0631764cecebb555d20cca0d8	card
-aurorachat-3ds	v7.4	2026-12-23	1AC2	%3DSX%/aurorachat.3dsx	googtendo	app		1	Aurorachat 3DS Client	64376fbf168d96bf894586553f4c2182	
+aurorachat-3ds	v7.4.1	2026-12-23	1AC2	%3DSX%/aurorachat.3dsx	googtendo	app		1	Aurorachat 3DS Client	9d58df3cc876495c31947d29c5c8d224	
 b9s_check	v2.0	2022-05-24		%FIRM%/b9s_check.firm	zoogie	utility|firm	gpl-3.0	12	Check b9s version and whatever else	b8c9305dd146ad747410c9f75ba138af	
 blargSpc	v0.1	2016-02-25		%3DSX%/blargSpc.3dsx	DiscostewSM	app|media		3	Play SNES SPC-dumped files on your 3DS	12dfeae64653da5db80c0ed06e7aa779	
 budgieSSH	v0.0.2a	2025-06-01		%3DSX%/budgieSSH.3dsx	MaxBrick	utility	gpl-3.0	12	SSH client for the 3DS, using libssh2+3ds-mbedtls and libctru's console	c7859038e2595115ea9ce368cf8db0b5	
@@ -371,7 +371,7 @@ custom-yacht-3ds	v1.0.0	2026-01-01		%3DSX%/Custom-Yacht-3ds.3dsx	chalenged	game	
 descry	v1.0.7	2026-08-19	DE5C1	%3DSX%/descry.3dsx	patausx	app|media	gpl-3.0	44	a music tracker and live instrument for new nintendo 3ds. synthesize, sample, sequence and perform.	b6851c9bd1fe66a65050ac90c27b55bc	
 drider	v0.6	2017-11-14	D81D	%3DSX%/drider.3dsx	ingolemo	app	gpl-3.0	28	An epub reader for the Nintendo3DS	097902df8183f3e3bfdaaf3be36db627	
 dses	v1.2.0	2024-10-21	EF102	%3DSX%/DSES.3dsx	Trihexagram	utility	gpl-3.0	74	Dead Simple Eula Set	9cd734bd41aba94cead54696b8f3aebc	
-dsi-camera	v1.1.0	2022-04-19		%NDS%/dsi-camera.nds	Pk11	utility	unlicense	61	A simple example homebrew app that can use the DSi's cameras	b326a21a5896390bf33f3c4da5c5cf13	
+dsi-camera	v1.1.0	2022-04-19		%NDS%/dsi-camera.nds	Pk11	utility	unlicense	62	A simple example homebrew app that can use the DSi's cameras	b326a21a5896390bf33f3c4da5c5cf13	
 dsidl	v0.1.1	2023-12-11		%NDS%/dsidl.dsi	Pk11	utility	gpl-3.0	31	A simple QR based file downloader for the DSi	e7d81019d77262db305e45befe09c8d0	
 easyrpgdlre	v2.1.1	2016-07-23	A544		Mário Alexandre Lopes Liberato	utility	mit	1	Rewrite of the EasyRPG 3DS Updater	18962a189512ec4fd25b03d08077442f	
 emerald-online-3ds					Jake Lindsey	game	other	1		988d0d00fc196e7d1b80c2c4beecd302	
@@ -391,7 +391,7 @@ mario-kart-64-3ds	v2.0	2026-10-23	5A270	%3DSX%/mk64-3ds-v2.0.3dsx|%3DSX%/mk64-3d
 ndsForwarder	1.4.7	2026-05-13		%3DSX%/ndsForwarder.3dsx	MechanicalDragon / Volkan Turkut	utility	gpl-3.0	8	Generate and Install NDS Forwarders	c90ec50b87cbe8ce966c011a0e709401	
 nesDS	v2.1	2025-12-25		%NDS%/nesDS.dsi|%NDS%/nesDS.nds	huiminghao / Coto	emulator		85	NesDS 2.0.1	599af049413878a56897499bd7529a15	
 nintendo-anime-channel-revival	1.0.2	2026-05-27		/luma/titles/0004000000141200/romfs/bootapp/resources/scripts/content/cataloghandler.lua	GROUPE ttdu08	utility		2	Revival of Nintendo Anime Channel	efbf1ac04dcadc5f23f86e3ea5e9f3d9	
-open_agb_firm	beta_2024-12-24	2024-12-24		%FIRM%/open_agb_firm.firm	profi200	emulator|firm	gpl-3.0	1351	open_agb_firm is a bare metal app for running GBA homebrew/games using the 3DS builtin GBA hardware.	191314caf0771bb56f16ff8bc16f3b94	
+open_agb_firm	beta_2024-12-24	2024-12-24		%FIRM%/open_agb_firm.firm	profi200	emulator|firm	gpl-3.0	1352	open_agb_firm is a bare metal app for running GBA homebrew/games using the 3DS builtin GBA hardware.	191314caf0771bb56f16ff8bc16f3b94	
 openbor-3ds	v0.0.6	2022-08-24	B043D	%3DSX%/OpenBOR.3dsx	MrHuu	game	bsd-3-clause	16	OpenBOR is the ultimate 2D side scrolling engine for beat em' ups, shooters, and more!	dc03da620854e01234d758eb0d2c5e7c	
 opentitus-3ds	27-12-2018	2018-12-27	FF340|FF341	%3DSX%/OpenTitus.3dsx	MrHuu	game	gpl-3.0	3	A port of the game engine behind the DOS versions of Titus the Fox and Moktar	08ca3395d9dbaacf21d8fc258ab520f4	none
 pdrpse	0.3	2015-10-18	F885F	%3DSX%/pdrpse.3dsx	suloku	utility|save-tool		10	Pokémon Dream Radar Savegame Editor for 3DS	11675e2b58d69460ee432abfcc7e4a84	
@@ -404,7 +404,7 @@ red-viper	v1.3.4	2026-09-19	FE7CB	%3DSX%/red-viper.3dsx	Floogle	emulator		1047	A
 rehid	v5.0	2026-04-05	DF10		Kartik	utility		156	HID module rewrite(button remapping and more)	06726b489fd225e4442c7e7cf5c1880f	
 save-data-copy-tool	v0.1.0	2022-03-24		%3DSX%/save-data-copy-tool.3dsx	ihaveahax	utility	mit	9	Copy save data between gamecard and digital versions of games on Nintendo 3DS	5918e702583a6d49a990d2f78b403b6c	
 screenshot-merge	1.4	2018-02-02	F0ACC	%3DSX%/screenshot-merge.3dsx	ihaveahax	utility	mit	16	screenshot merging tool for Nintendo 3DS	e29a63cb6e03218a26bfca456950e945	
-scummvm	v2026.4.0	2026-10-11	FF321	%3DSX%/scummvm.3dsx	ScummVM	emulator	gpl-3.0	2947	Point-and-click adventure game engines	78bcac638be8781f6239a0a93ea809a9	
+scummvm	v2026.4.0	2026-10-11	FF321	%3DSX%/scummvm.3dsx	ScummVM	emulator	gpl-3.0	2948	Point-and-click adventure game engines	78bcac638be8781f6239a0a93ea809a9	
 smw3ds	v1.2.0	2026-12-13	F53D0	%3DSX%/smw3ds.3dsx	VibeMonkey999	game	other	20	Native 3DS port of Super Mario World	5dd3e6ffd1043dbc4146ff6d5c0bf937	card
 spotify3ds	1.5.3	2026-10-03	3E1BA	%3DSX%/Spotify3DS.3dsx	avncharlie	utility		67	Control Spotify from your 3DS	9f7ed00925f59f66c0fd5b4e830e28be	
 talk with okelote	release	2026-08-13		%3DSX%/talk with okelote!.3dsx	igor360	game	wtfpl	0	want to talk with somebody? talk with okelote!	a0d62d586c4e7059129f1253f4ddfdba	none
@@ -416,7 +416,7 @@ uxnds	v0.6.0	2026-11-05		%3DSX%/uxnds.3dsx|%NDS%/uxnds.nds|%NDS%/uxnds_debug.nds
 vibe-machine	v0.5.3	2026-12-20		%3DSX%/vibe-machine.3dsx	Ronald Noble	game|app|media	mit	1	Vibe Machine: a loud 90s pocket synth & groovebox for the Nintendo 3DS (homebrew), powered by AMY	17a20af82ee9f42b64cb55bfc1af2b97	
 vice3DS	2.4.2	2023-02-11	FF4BA	%3DSX%/vice3DS-C64.3dsx	badda71	emulator		64	Port of the VICE C64 (x64) emulator to 3DS	4cf5cf3d3fbb3cca213fb741267fe6cb	
 wumiibo	v4.2	2023-07-21	DF11		Kartik	utility	gpl-3.0	507	Amiibo Emulation for 3ds	88749f1a9e8163d5d7d9702b98d68c80	
-zelda-alttp-3ds	v4.1	2026-11-11	5A20D	%3DSX%/zelda3-3ds-v4.1.3dsx|%3DSX%/zelda3-3ds-v4.2-E2.3dsx	estebanpdn	game		833	Nintendo 3DS dual-screen port of Zelda A Link to the Past based on zelda3	5c654de15cb45c7f7f9bab33b3102514	card
-zelda-tmc-3ds	v2.2	2026-10-18	5A22D	%3DSX%/tmc-3ds-v2.2.3dsx	estebanpdn	game	GPL-3.0	874	Native Nintendo 3DS port of The Legend of Zelda: The Minish Cap based on Project Picori.	4855cb02e182c846d74a35e80e6ff801	card
+zelda-alttp-3ds	v4.1	2026-11-11	5A20D	%3DSX%/zelda3-3ds-v4.1.3dsx|%3DSX%/zelda3-3ds-v4.2-E2.3dsx	estebanpdn	game		832	Nintendo 3DS dual-screen port of Zelda A Link to the Past based on zelda3	5c654de15cb45c7f7f9bab33b3102514	card
+zelda-tmc-3ds	v2.2	2026-10-18	5A22D	%3DSX%/tmc-3ds-v2.2.3dsx	estebanpdn	game	GPL-3.0	873	Native Nintendo 3DS port of The Legend of Zelda: The Minish Cap based on Project Picori.	4855cb02e182c846d74a35e80e6ff801	card
 Żappka3DS	v2.0.41	2026-02-06	EC900	%3DSX%/Zappka3DS.3dsx	TehFridge	app	gpl-3.0	153	Get your Żappsy™ straight with Żappka3DS	fada3eedc7572f30ecdbbd5dfc0a0f74	
 Українізатор 3DS/2DS	v2.5.0	2026-11-07		/luma/titles/0004003000009802/banner_22800.bin|/luma/titles/0004003000009B02/romfs/2000	Max Bolhar	utility	other	12	Українська мова для системного інтерфейсу Nintendo 3DS/2DS.	d0969ff37573a491528ccd7b94cc1ace	
