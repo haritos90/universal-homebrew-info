@@ -11,15 +11,18 @@ failed=0
 added=13
 packed=14
 launcher=15
+called=16
 days='name\tadded\tids\trepository\n'
 columns='name\tkeys\tverdict\tform\tpath\tfiles\tnot_save\tholds\tmakes_folder\ttrust\tsource\tcommit\n'
 
 # A made-up web: https://HOST/PATH is the file web/HOST/PATH, and every address asked for is noted in web.log.
+# The host whole.example sends whole files, whatever part is asked for.
 mkdir "$work/bin" "$work/web"
 : > "$work/web.log"
 cat > "$work/bin/curl" << EOF
 #!/usr/bin/env bash
 args=()
+if [[ "\$*" == *whole.example* ]]; then set -- "\${@/#[0-9]*-[0-9]*/0-}"; fi
 for arg in "\$@"; do
   case \$arg in *://*) echo "\$arg" >> "$work/web.log" ;; esac
   args+=("\${arg/#https:\/\//file://$work/web/}")
@@ -109,7 +112,7 @@ build without "$store" "$work/empty.tsv"
 
 check "the build with the save places succeeds" 0 "$(status with)"
 check "the build without them succeeds" 0 "$(status without)"
-check "the columns after the store's own are the build's" "app saves added packed launcher" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
+check "the columns after the store's own are the build's" "app saves added packed launcher called" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
 check "the table has ten apps" 10 "$(($(wc -l < "$work/with/homebrew.tsv") - 1))"
 
 # The words, and the empty cell of an app that was not judged.
@@ -118,7 +121,7 @@ check "a game that keeps only settings says settings-only" settings-only "$(cell
 check "a game without a save says none" none "$(cell with "Foxtrot Racer" 12)"
 check "a game nobody could read says unknown" unknown "$(cell with "Golf Tour" 12)"
 check "an app that was not judged has an empty cell" "" "$(cell with "Delta Pad" 12)"
-check "that row still has every cell" 15 "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
+check "that row still has every cell" $called "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
 check "without the save places no app has a word" "" "$(tail -n +2 "$work/without/homebrew.tsv" | cut -f 12 | sort -u)"
 
 # A match by id, by file name whatever its case, by name.
@@ -234,12 +237,12 @@ for bad in cut wild page gone odd-address no-sheets; do
 done
 
 # The title ID of an app that the store gives none, and its package's number, both read from its package.
-# package FILE ID [NUMBER]: a package, its title ID as 16 hex digits
+# package FILE ID [NUMBER [LANGUAGE=NAME...]]: a package, its title ID as 16 hex digits
 package() { python3 -I "$here/package.py" "$@"; }
 
 package "$work/own.cia" 000400000ba1a700 3138
 package "$work/one.cia" 000400000ff3fe00
-package "$work/two.cia" 000400000ff3fe00
+package "$work/two.cia" 000400000ff3fe00 0 1=Two
 package "$work/dsi.cia" 000480044b575244
 echo "not found" > "$work/page.cia"
 taken=$(jq '[.storeContent[].info.title_ids[]?][0]' "$store")
@@ -267,8 +270,8 @@ check "a package that is gone gives no ID" "" "$(cell packages "Package gone" 4)
 check "the store's own rows stay as they are" same \
   "$(cmp -s "$work/without/homebrew.tsv" <(grep -v '^Package ' "$work/packages/homebrew.tsv") && echo same || echo different)"
 rm "$work/own.cia"
-# asked FILE: how often the last build asked for a package
-asked() { grep -c "/$1.cia$" "$work/web.log" || true; }
+# asked FILE: 1 when the last build asked for a package, else 0
+asked() { sort -u "$work/web.log" | grep -c "/$1.cia$" || true; }
 : > "$work/web.log"
 again packages "$work/packages.unistore" "$work/empty.tsv"
 check "a package that stated no number is not asked again" "0 0" "$(asked two) $(cell packages "Package two" $packed)"
@@ -364,6 +367,83 @@ store_of v2 > "$work/later.unistore"
 again numbers "$work/later.unistore" "$work/empty.tsv"
 check "a new release whose package is gone has no number" "" "$(number numbers "Same ID")"
 check "that stops nothing" 0 "$(status numbers)"
+
+# The names that an app's packages show on the console.
+long=$(printf 'N%.0s' {1..64})
+package "$work/english.cia" 000400000a02f100 1 "0=Nihon" "1=Paddle Ball" "2=Balle"
+package "$work/french.cia" 000400000a02f200 1 "1=  " "5=Pelota" "2=Balle"
+package "$work/odd.cia" 000400000a02f300 1 $'1= Tab\tand\r\nbreak|bar\x01 '
+package "$work/long.cia" 000400000a02f400 1 "1=$long"
+package "$work/first.cia" 000400000a02f500 1 "1=First"
+package "$work/second.cia" 000400000a02f500 1 "1=Second"
+package "$work/twin.cia" 000400000a02f500 1 "1=First"
+package "$work/stranger.cia" 000400000a02f600 1 "1=Stranger"
+package "$work/nameless.cia" 000400000a02f700 1
+package "$work/unmarked.cia" 000400000a02f800 1 "1=Unmarked" mark=
+mkdir -p "$work/web/whole.example"
+package "$work/web/whole.example/whole.cia" 000400000a02f900 1 "1=Whole"
+at() { local file; for file in "$@"; do echo "file://$work/$file.cia"; done; }
+# named VERSION: the made-up apps whose packages have names
+named() {
+  # shellcheck disable=SC2046
+  { app "English" "$1" 656113 "$(script $(at english))"
+    app "French" "$1" 656114 "$(script $(at french))"
+    app "Odd" "$1" 656115 "$(script $(at odd))"
+    app "Long" "$1" 656116 "$(script $(at long))"
+    app "Three" "$1" 656117 "$(script $(at first second twin dsi stranger))"
+    app "Stranger's owner" "$1" 656118 "[]"
+    app "Nameless" "$1" 656119 "$(script $(at nameless))"
+    app "Unmarked" "$1" 656120 "$(script $(at unmarked))"
+    app "Whole" "$1" 656121 "$(script https://whole.example/whole.cia)"
+  } | jq -s '{storeInfo: {}, storeContent: .}' > "$work/named.unistore"
+}
+name() { cell named "$1" $called; }
+# widths NAME: how many cells the rows of the table built in work/NAME have
+widths() { awk -F '\t' '{ print NF }' "$work/$1/homebrew.tsv" | sort -u; }
+named v1
+build named "$work/named.unistore" "$work/empty.tsv"
+check "an app has its package's English name" "Paddle Ball" "$(name "English")"
+check "without an English one it has the first there is" "Balle" "$(name "French")"
+check "a name keeps to its cell and its line" "Tab and break bar" "$(name "Odd")"
+check "every row is as wide as the header" $called "$(widths named)"
+check "a name ends where its place does" "$long" "$(name "Long")"
+check "each name is told once, in the packages' order, without another app's" "First|Second" "$(name "Three")"
+check "a package without names gives none, but its number" " 1" "$(name "Nameless") $(cell named "Nameless" $packed)"
+check "a name without its mark counts" "Unmarked" "$(name "Unmarked")"
+check "a host that sends the whole file gives the number and no wrong name" " 1" "$(name "Whole") $(cell named "Whole" $packed)"
+: > "$work/web.log"
+again named "$work/named.unistore" "$work/empty.tsv"
+check "an app with a name is not asked again" "0 0 0" "$(asked english) $(asked first) $(asked stranger)"
+check "its name stays" "Paddle Ball First|Second" "$(name "English") $(name "Three")"
+check "an app without one is asked again" "1 1" "$(asked nameless) $(asked whole)"
+
+# A table made before there were names, and a build that has no time to ask.
+forget() { cut -f 1-$launcher "$work/named/homebrew.tsv" > "$work/short.tsv"; cp "$work/short.tsv" "$work/named/homebrew.tsv"; }
+forget
+sed 's/^SECONDS = .*/SECONDS = 0/' "$root/facts.py" > "$work/named/facts.py"
+again named "$work/named.unistore" "$work/empty.tsv"
+check "an app that there is no time to ask keeps its number and has no name" "1 " "$(cell named "English" $packed) $(name "English")"
+check "its row is as wide as the header all the same" $called "$(widths named)"
+cp "$root/facts.py" "$work/named/"
+: > "$work/web.log"
+again named "$work/named.unistore" "$work/empty.tsv"
+check "the next build asks it, though its number is known" "1 Paddle Ball" "$(asked english) $(name "English")"
+
+# Names are told when all of an app's packages were read.
+forget
+mv "$work/second.cia" "$work/kept.cia"
+again named "$work/named.unistore" "$work/empty.tsv"
+check "an app with a package that did not read has no name" "" "$(name "Three")"
+check "its number stays" 1 "$(cell named "Three" $packed)"
+mv "$work/kept.cia" "$work/second.cia"
+again named "$work/named.unistore" "$work/empty.tsv"
+check "it has its names when all are read" "First|Second" "$(name "Three")"
+rm "$work/english.cia"
+again named "$work/named.unistore" "$work/empty.tsv"
+check "a name stays with its release when the package is gone" "Paddle Ball" "$(name "English")"
+named v2
+again named "$work/named.unistore" "$work/empty.tsv"
+check "a new release whose package is gone has no name" "0 " "$(status named) $(name "English")"
 
 # The file that an app's script makes the homebrew launcher.
 # starter NAME VERSION SCRIPT: an app that lists /boot.3dsx, as JSON

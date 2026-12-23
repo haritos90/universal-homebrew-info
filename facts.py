@@ -22,7 +22,7 @@ import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-FACTS = ["added", "packed", "launcher"]
+FACTS = ["added", "packed", "launcher", "called"]
 ADDED = ["name", "added", "ids", "repository"]
 # All fetches together; what is not asked by then is asked by the next build.
 SECONDS = 60
@@ -37,6 +37,10 @@ HEAD_BYTES = 20480
 SIGNATURES = {b"\0\1\0\3": 576, b"\0\1\0\4": 320, b"\0\1\0\5": 128}
 # The upper half of a 3DS app's title ID; a DSi app has another.
 APP_KIND = 0x00040000
+# Where the part after a package's contents holds the app's names, and how long they are.
+# Each language has a short title, a long one and a publisher.
+NAMES_AT, LANGUAGES, NAME_BYTES, SHORT_BYTES = 0x400, 16, 0x200, 0x80
+ENGLISH = 1
 
 
 def read_table(path):
@@ -122,13 +126,25 @@ def aligned(size):
     return (size + 63) // 64 * 64
 
 
-def read_package(at, until):
-    """The title ID of a package, as the store writes IDs, and its version number.
+def short_title(names):
+    """The English short title, or that of the first language that has one."""
+    for language in [ENGLISH, *range(LANGUAGES)]:
+        start = language * NAME_BYTES
+        text = names[start:start + SHORT_BYTES].decode("utf-16-le", "replace").split("\0")[0]
+        # What would end the cell or its item becomes a space.
+        text = re.sub(r"[|\x00-\x1f\x7f-\x9f]+", " ", text).strip()
+        if text:
+            return text
+    return ""
 
-    None when it did not read. The ID is empty when it is not a 3DS app's."""
+
+def read_package(at, until):
+    """The title ID of a package, as the store writes IDs, its version number, and the name it shows on the console.
+
+    None when it did not read, and no name when only that did not. The ID is empty when it is not a 3DS app's."""
     head = read_part(at, 0, HEAD_BYTES, until)
     try:
-        header, certificates, ticket = struct.unpack_from("<I4xII", head)
+        header, certificates, ticket, titles, last, contents = struct.unpack_from("<I4xIIIIQ", head)
         if header != 0x2020:
             return None
         start = aligned(header) + aligned(certificates) + aligned(ticket)
@@ -137,40 +153,54 @@ def read_package(at, until):
         number, = struct.unpack_from(">H", head, title + 156)
     except (struct.error, KeyError):
         return None
-    return (f"{app >> 8 & 0xFFFFF:X}", str(number)) if kind == APP_KIND else ("", "")
+    if kind != APP_KIND:
+        return "", "", ""
+    name, length = "", 8 + LANGUAGES * NAME_BYTES
+    if last >= NAMES_AT + length:
+        icon = read_part(at, start + aligned(titles) + aligned(contents) + NAMES_AT, length, until)
+        # Some packages leave the mark out; anything else is not the part that was asked for.
+        name = short_title(icon[8:]) if len(icon) == length and icon[:4] in (b"SMDH", bytes(4)) else None
+    return f"{app >> 8 & 0xFFFFF:X}", str(number), name
 
 
 def add_packages(rows, apps, before, old, until):
-    """The IDs of the packages that the store does not list, and the version number inside each app's package."""
+    """The IDs of the packages that the store does not list, and the version number and the names inside each app's.
+
+    Names are told only when all packages of an app were read, so an app that has some is not asked again."""
     asked, more = {}, {}
     for row in rows:
         had = old.get(row["name"], {})
         listed, before_ids = ids_of(row["ids"]), ids_of(had.get("ids", ""))
         # An ID read before stays while the store lists the same, also when its package is gone.
         more[row["name"]] = before_ids[len(listed):] if before_ids[:len(listed)] == listed else []
-        row["packed"] = ""
         wanted = packages(scripts_of(apps, row))
-        is_same = all(row[cell] == had.get(cell) for cell in ("version", "released"))
-        if had.get("packed") and is_same and wanted == packages(scripts_of(before, had)):
-            row["packed"] = had["packed"]
-        elif wanted:
+        is_same = all(row[cell] == had.get(cell) for cell in ("version", "released")) and wanted == packages(scripts_of(before, had))
+        for cell in ("packed", "called"):
+            row[cell] = had.get(cell, "") if is_same else ""
+        if wanted and not row["called"]:
             asked[row["name"]] = wanted
 
     with ThreadPoolExecutor(AT_ONCE) as pool:
         jobs = {name: [pool.submit(read_package, at, until) for at in wanted] for name, wanted in asked.items()}
-    answers = {name: [job.result() for job in told if job.result() and job.result()[0]] for name, told in jobs.items()}
+    answers = {name: [job.result() for job in told] for name, told in jobs.items()}
 
     for row in rows:
-        read_now = [app for app, _ in answers.get(row["name"], [])]
+        read_now = [told[0] for told in answers.get(row["name"], []) if told and told[0]]
         more[row["name"]] = [app for app in dict.fromkeys(more[row["name"]] + read_now) if app not in ids_of(row["ids"])]
     # An ID that two apps share is added to neither.
     apps_of = collections.Counter(app for row in rows for app in {*ids_of(row["ids"]), *more[row["name"]]})
     for row in rows:
         row["ids"] = "|".join(ids_of(row["ids"]) + [app for app in more[row["name"]] if apps_of[app] == 1])
         ids = ids_of(row["ids"])
-        numbers = {number for app, number in answers.get(row["name"], []) if not ids or app in ids}
-        if len(numbers) == 1:
-            row["packed"] = numbers.pop()
+        told = answers.get(row["name"], [])
+        is_whole = bool(told) and all(answer and answer[2] is not None for answer in told)
+        own = [answer for answer in told if answer and answer[0] and (not ids or answer[0] in ids)]
+        # A number known for this release stands until all is read.
+        if is_whole or not row["packed"]:
+            numbers = {number for _, number, _ in own}
+            row["packed"] = numbers.pop() if len(numbers) == 1 else ""
+        if is_whole:
+            row["called"] = "|".join(dict.fromkeys(name for _, _, name in own if name))
 
 
 def repository(scripts):
