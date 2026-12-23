@@ -10,6 +10,7 @@ trap 'rm -rf "$work"' EXIT
 failed=0
 added=13
 packed=14
+launcher=15
 days='name\tadded\tids\trepository\n'
 columns='name\tkeys\tverdict\tform\tpath\tfiles\tnot_save\tholds\tmakes_folder\ttrust\tsource\tcommit\n'
 
@@ -95,7 +96,7 @@ build without "$store" "$work/empty.tsv"
 
 check "the build with the save places succeeds" 0 "$(status with)"
 check "the build without them succeeds" 0 "$(status without)"
-check "the columns after the store's own are the build's" "app saves added packed" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
+check "the columns after the store's own are the build's" "app saves added packed launcher" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
 check "the table has nine apps" 9 "$(($(wc -l < "$work/with/homebrew.tsv") - 1))"
 
 # The words, and the empty cell of an app that was not judged.
@@ -104,7 +105,7 @@ check "a game that keeps only settings says settings-only" settings-only "$(cell
 check "a game without a save says none" none "$(cell with "Foxtrot Racer" 12)"
 check "a game nobody could read says unknown" unknown "$(cell with "Golf Tour" 12)"
 check "an app that was not judged has an empty cell" "" "$(cell with "Delta Pad" 12)"
-check "that row still has every cell" 14 "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
+check "that row still has every cell" 15 "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
 check "without the save places no app has a word" "" "$(tail -n +2 "$work/without/homebrew.tsv" | cut -f 12 | sort -u)"
 
 # A match by id, by file name whatever its case, by name.
@@ -311,6 +312,51 @@ store_of v2 > "$work/later.unistore"
 again numbers "$work/later.unistore" "$work/empty.tsv"
 check "a new release whose package is gone has no number" "" "$(number numbers "Same ID")"
 check "that stops nothing" 0 "$(status numbers)"
+
+# The file that an app's script makes the homebrew launcher.
+# starter NAME VERSION SCRIPT: an app that lists /boot.3dsx, as JSON
+starter() { app "$1" "$2" "" "$3" | jq -c '.info.installed_files = ["/boot.3dsx"]'; }
+
+# starters VERSION: builds "starters" from the made-up launchers
+starters() {
+  local take='{"type": "downloadRelease", "repo": "sample/menu", "file": "menu-.*\\.zip", "output": "/m.zip"}'
+  { starter "In a ZIP" "$1" "[$take, {\"type\": \"extractFile\", \"file\": \"/m.zip\", \"input\": \"\", \"output\": \"/\"}, {\"type\": \"deleteFile\", \"file\": \"/m.zip\"}]"
+    starter "In a folder" "$1" "[$take, {\"type\": \"extractFile\", \"file\": \"/m.zip\", \"input\": \"^extra/boot\", \"output\": \"/boot\"}]"
+    starter "Straight" "$1" '[{"type": "downloadRelease", "repo": "sample/grid", "file": "grid.3dsx", "output": "/boot.3dsx"}]'
+    starter "Moved" "$1" '[{"type": "downloadFile", "file": "https://sample.example/a.3dsx", "output": "/a"}, {"type": "move", "old": "/a", "new": "/boot.3dsx"}]'
+    starter "No archive" "$1" '[{"type": "downloadFile", "file": "https://sample.example/a.3dsx", "output": "/a"}, {"type": "extractFile", "file": "/a", "input": "", "output": "/"}]'
+    app "Elsewhere" "$1" "" '[{"type": "downloadFile", "file": "https://sample.example/a.3dsx", "output": "/3ds/a.3dsx"}]'
+  } | jq -s '{storeInfo: {}, storeContent: .}' > "$work/starters.unistore"
+}
+
+# half FILE: the first 32 digits of a file's hash
+half() { openssl dgst -sha256 -r "$1" | cut -c 1-32; }
+
+web=$work/web/github.com/sample
+mkdir -p "$work/web/api.github.com/repos/sample/menu/releases" "$web/menu/releases/download/v1" "$web/grid/releases/latest/download" "$work/web/sample.example" "$work/zip/extra"
+printf 'menu' > "$work/zip/boot.3dsx"
+printf 'extra' > "$work/zip/extra/boot.3dsx"
+printf 'grid' > "$web/grid/releases/latest/download/grid.3dsx"
+printf 'moved' > "$work/web/sample.example/a.3dsx"
+(cd "$work/zip" && python3 -I -m zipfile -c "$web/menu/releases/download/v1/menu-1.0.zip" boot.3dsx extra)
+jq -n --arg at "https://github.com/sample/menu/releases/download/v1/" '{assets: ["old-menu-1.0.zip", "menu-1.0.zip.sig", "menu-1.0.zip" | {name: ., browser_download_url: ($at + .)}]}' \
+  > "$work/web/api.github.com/repos/sample/menu/releases/latest"
+starters v1
+build starters "$work/starters.unistore" "$work/empty.tsv"
+check "a launcher in a release's ZIP has its hash" "$(half "$work/zip/boot.3dsx")" "$(cell starters "In a ZIP" $launcher)"
+check "a pattern picks the file inside a folder of the ZIP" "$(half "$work/zip/extra/boot.3dsx")" "$(cell starters "In a folder" $launcher)"
+check "a launcher that is a release's file has its hash" "$(half "$web/grid/releases/latest/download/grid.3dsx")" "$(cell starters "Straight" $launcher)"
+check "a launcher that is moved to its place has its hash" "$(half "$work/web/sample.example/a.3dsx")" "$(cell starters "Moved" $launcher)"
+check "a file that is no archive gives no hash" "" "$(cell starters "No archive" $launcher)"
+check "an app that is no launcher has no hash" "" "$(cell starters "Elsewhere" $launcher)"
+printf 'grid 2' > "$web/grid/releases/latest/download/grid.3dsx"
+rm "$work/web/api.github.com/repos/sample/menu/releases/latest"
+again starters "$work/starters.unistore" "$work/empty.tsv"
+check "another file at the same release has its own hash" "$(half "$web/grid/releases/latest/download/grid.3dsx")" "$(cell starters "Straight" $launcher)"
+check "a fetch that fails leaves the hash of the same release" "$(half "$work/zip/boot.3dsx")" "$(cell starters "In a ZIP" $launcher)"
+starters v2
+again starters "$work/starters.unistore" "$work/empty.tsv"
+check "a fetch that fails leaves a new release without a hash" "0 " "$(status starters) $(cell starters "In a ZIP" $launcher)"
 
 # The day an app joined the store.
 # from REPOSITORY: the script that downloads a file of a repository's release, as JSON

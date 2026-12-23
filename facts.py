@@ -6,22 +6,30 @@ Usage: facts.py TABLE APPS BEFORE ADDED
 TABLE is rewritten, with the columns of FACTS at its end. APPS holds the details files that TABLE names.
 BEFORE is the folder of the table published last; what is known from it is not fetched again.
 ADDED is written: the added.tsv of BEFORE with the apps that are new in TABLE.
-A fetch that fails leaves its cell empty.
+A fetch that fails leaves its cell empty, or as BEFORE has it for the same release.
 """
 
+import hashlib
+import io
+import json
 import os
 import re
 import subprocess
 import sys
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FACTS = ["added", "packed"]
+FACTS = ["added", "packed", "launcher"]
 ADDED = ["name", "added", "ids", "repository"]
 # All fetches together; what is not asked by then is asked by the next build.
 SECONDS = 60
 AT_ONCE = 8
+# What the console starts as its homebrew launcher.
+LAUNCHER = "/boot.3dsx"
+# The largest download, and the largest file of an archive, that is read for it.
+MAX_BYTES = 16 << 20
 
 
 def read_table(path):
@@ -140,6 +148,83 @@ def repository(scripts):
     return ""
 
 
+def fetch(at, until):
+    """The bytes at an address; none when they do not come in time."""
+    left = until - time.monotonic()
+    if left <= 0:
+        return None
+    ask = ["curl", "-fsSL", "--globoff", "--retry", "2", "--retry-max-time", "15", "--max-time", "30", "--max-filesize", str(MAX_BYTES), "--url", at]
+    try:
+        done = subprocess.run(ask, capture_output=True, timeout=left)
+    except subprocess.TimeoutExpired:
+        return None
+    return done.stdout if done.returncode == 0 else None
+
+
+def download(step, until):
+    """The bytes that a download step brings now."""
+    at = address(step)
+    if at is None:
+        which = "releases?per_page=1" if step.get("includePrereleases") == "true" else "releases/latest"
+        try:
+            told = json.loads(fetch(f"https://api.github.com/repos/{step['repo']}/{which}", until) or "null")
+            release = told[0] if isinstance(told, list) else told
+            at = next(asset["browser_download_url"] for asset in release["assets"] if re.fullmatch(step["file"], asset["name"]))
+        except (ValueError, LookupError, TypeError, StopIteration, re.error):
+            return None
+    return fetch(at, until)
+
+
+def unpacked(archive, step, path):
+    """The file of a ZIP that an extract step puts at `path`."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(archive)) as files:
+            for file in files.infolist():
+                found = re.search(step.get("input", ""), file.filename)
+                # The step's output takes the place of all that comes before the match's end.
+                if found and step.get("output", "") + file.filename[found.end():] == path and file.file_size <= MAX_BYTES:
+                    return files.read(file)
+    except (zipfile.BadZipFile, NotImplementedError, RuntimeError, OSError, ValueError, re.error):
+        pass
+    return None
+
+
+def left_at(path, steps, until):
+    """What a script leaves at a path of the card."""
+    card = {}
+    for step in steps:
+        if step["type"] in ("downloadFile", "downloadRelease"):
+            card[step.get("output")] = download(step, until)
+        elif step["type"] == "extractFile":
+            card[path] = unpacked(card.get(step.get("file")) or b"", step, path) or card.get(path)
+        elif step["type"] == "move":
+            card[step.get("new")] = card.pop(step.get("old"), None)
+        elif step["type"] == "deleteFile":
+            card.pop(step.get("file"), None)
+    return card.get(path)
+
+
+def add_launchers(rows, apps, before, old, until):
+    """The hash of the file that an app's script would make the homebrew launcher now."""
+    for row in rows:
+        row["launcher"] = ""
+        if LAUNCHER not in row["files"].split("|"):
+            continue
+        scripts = scripts_of(apps, row)
+        for steps in scripts:
+            # An unpacked file's path starts with its step's output; other scripts do not reach the place.
+            if any(LAUNCHER.startswith(step.get("output") or step.get("new") or "-") for step in steps):
+                data = left_at(LAUNCHER, steps, until)
+                if data:
+                    row["launcher"] = hashlib.sha256(data).hexdigest()[:32]
+                    break
+        else:
+            had = old.get(row["name"], {})
+            # What was read for this release stands until a fetch says otherwise.
+            if row["version"] == had.get("version") and scripts == scripts_of(before, had):
+                row["launcher"] = had.get("launcher", "")
+
+
 def add_days(rows, apps, known, today):
     """The day each app joined the store. An app that only changed its name keeps its day."""
 
@@ -170,6 +255,7 @@ def main():
     columns, rows = read_table(table)
     old = {row["name"]: row for row in read_table(os.path.join(before, "homebrew.tsv"))[1]}
     until = time.monotonic() + SECONDS
+    add_launchers(rows, apps, os.path.join(before, "apps"), old, until)
     add_numbers(rows, apps, os.path.join(before, "apps"), old, until)
     known = {line["name"]: line for line in read_table(os.path.join(before, "added.tsv"))[1]}
     today = time.strftime("%Y-%m-%d", time.gmtime(int(os.environ.get("SOURCE_DATE_EPOCH") or time.time())))
