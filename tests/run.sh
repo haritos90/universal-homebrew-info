@@ -8,7 +8,9 @@ saves=$here/saves.tsv
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 failed=0
-packed=13
+added=13
+packed=14
+days='name\tadded\tids\trepository\n'
 columns='name\tkeys\tverdict\tform\tpath\tfiles\tnot_save\tholds\tmakes_folder\ttrust\tsource\tcommit\n'
 
 # A made-up web: https://HOST/PATH is the file web/HOST/PATH, and every address asked for is noted in web.log.
@@ -40,6 +42,12 @@ check() {
 build() {
   mkdir "$work/$1"
   cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$root/icons.py" "$root/facts.py" "$work/$1/"
+  printf "$days" > "$work/$1/added.tsv"
+  again "$@"
+}
+
+# again NAME STORE SAVES: builds in work/NAME once more, from what is there
+again() {
   local status=0
   (cd "$work/$1" && ./build.sh "$2" "$3" > out 2> err) || status=$?
   echo "$status" > "$work/$1/status"
@@ -87,7 +95,7 @@ build without "$store" "$work/empty.tsv"
 
 check "the build with the save places succeeds" 0 "$(status with)"
 check "the build without them succeeds" 0 "$(status without)"
-check "the columns after the store's own are the build's" "app saves packed" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
+check "the columns after the store's own are the build's" "app saves added packed" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
 check "the table has nine apps" 9 "$(($(wc -l < "$work/with/homebrew.tsv") - 1))"
 
 # The words, and the empty cell of an app that was not judged.
@@ -96,7 +104,7 @@ check "a game that keeps only settings says settings-only" settings-only "$(cell
 check "a game without a save says none" none "$(cell with "Foxtrot Racer" 12)"
 check "a game nobody could read says unknown" unknown "$(cell with "Golf Tour" 12)"
 check "an app that was not judged has an empty cell" "" "$(cell with "Delta Pad" 12)"
-check "that row still has every cell" 13 "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
+check "that row still has every cell" 14 "$(awk -F '\t' '$1 == "Delta Pad" { print NF }' "$work/with/homebrew.tsv")"
 check "without the save places no app has a word" "" "$(tail -n +2 "$work/without/homebrew.tsv" | cut -f 12 | sort -u)"
 
 # A match by id, by file name whatever its case, by name.
@@ -206,7 +214,7 @@ for bad in cut wild page gone odd-address no-sheets; do
     "$([ -e "$work/$bad/homebrew.icons" ] && echo some || echo none) $(wc -l < "$work/$bad/homebrew.sha256" | tr -d ' ')"
   check "it says so" 1 "$(has_error "$bad" "warning: the icons stay as they were")"
   cp "$work/with/homebrew.icons" "$work/$bad/"
-  (cd "$work/$bad" && ./build.sh "$work/$bad.unistore" "$saves" > out 2> err)
+  again "$bad" "$work/$bad.unistore" "$saves"
   check "the next build keeps the icons there are, and names them" "same $third" \
     "$(cmp -s "$work/with/homebrew.icons" "$work/$bad/homebrew.icons" && echo same || echo different) $(sed -n 3p "$work/$bad/homebrew.sha256")"
 done
@@ -251,7 +259,7 @@ check "a package that is gone gives no ID" "" "$(cell packages "Package gone" 4)
 check "the store's own rows stay as they are" same \
   "$(cmp -s "$work/without/homebrew.tsv" <(grep -v '^Package ' "$work/packages/homebrew.tsv") && echo same || echo different)"
 rm "$work/own.cia"
-(cd "$work/packages" && ./build.sh "$work/packages.unistore" "$work/empty.tsv" > out 2> err)
+again packages "$work/packages.unistore" "$work/empty.tsv"
 check "an ID read before stays when the package is gone" BA1A7 "$(cell packages "Package own" 4)"
 
 # The number of a package.
@@ -297,12 +305,49 @@ check "two packages of one ID and two numbers give none" "" "$(number numbers "T
 check "the latest release's package gives its number" 7 "$(number numbers "Latest release")"
 check "a release whose file is a pattern gives none" "" "$(number numbers "By pattern")"
 mv "$work/listed.cia" "$work/kept.cia"
-(cd "$work/numbers" && ./build.sh "$work/numbers.unistore" "$work/empty.tsv" > out 2> err)
+again numbers "$work/numbers.unistore" "$work/empty.tsv"
 check "a number read before stays with its release" 7 "$(number numbers "Same ID")"
 store_of v2 > "$work/later.unistore"
-(cd "$work/numbers" && ./build.sh "$work/later.unistore" "$work/empty.tsv" > out 2> err; echo $? > status)
+again numbers "$work/later.unistore" "$work/empty.tsv"
 check "a new release whose package is gone has no number" "" "$(number numbers "Same ID")"
 check "that stops nothing" 0 "$(status numbers)"
+
+# The day an app joined the store.
+# from REPOSITORY: the script that downloads a file of a repository's release, as JSON
+from() { echo "[{\"type\": \"downloadFile\", \"file\": \"https://github.com/$1/releases/download/v1/a.3dsx\", \"output\": \"/3ds/a.3dsx\"}]"; }
+
+# joined APP: the day of an app of the build "days"
+joined() { cell days "$1" $added; }
+
+# save_days EPOCH APP...: builds "days" at that time from those apps, as JSON
+save_days() {
+  printf '%s\n' "${@:2}" | jq -s '{storeInfo: {}, storeContent: .}' > "$work/days.unistore"
+  ALLOW_SHRINK=true SOURCE_DATE_EPOCH=$1 again days "$work/days.unistore" "$work/empty.tsv"
+}
+
+mkdir "$work/days"
+cp "$work/with/"*.{sh,py,jq} "$work/days/"
+{ printf "$days"; printf '%s\t%s\t%s\t%s\n' "By ID" 2021-02-03 A00F1 "" "By repository" 2021-02-04 "" github.com/sample/one \
+  "Template one" 2021-02-05 FF3FF "" "Template two" 2021-02-06 FF3FF "" "Old friend" "" "" ""; } > "$work/days/added.tsv"
+save_days 1700000000 "$(app "Newcomer" v1 "" "$(from sample/new)")" "$(app "ID renamed" v1 655601 "$(from sample/moved)")" \
+  "$(app "Repository renamed" v1 "" "$(from Sample/One)")" "$(app "From a template" v1 1045503 "$(from sample/other)")" "$(app "Old friend" v1 "" "$(from sample/old)")"
+check "an app never seen gets the day of the build" 2023-11-14 "$(joined "Newcomer")"
+check "a renamed app is known by its ID and keeps its day" 2021-02-03 "$(joined "ID renamed")"
+check "a renamed app is known by its repository and keeps its day" 2021-02-04 "$(joined "Repository renamed")"
+check "an ID that came with two apps is no app's mark" 2023-11-14 "$(joined "From a template")"
+check "an app whose day is not known has none" "" "$(joined "Old friend")"
+save_days 1800000000 "$(app "Newcomer" v2 "" "$(from sample/new)")" "$(app "Second" v1 "" "$(from sample/new)")"
+check "the next build keeps the day" 2023-11-14 "$(joined "Newcomer")"
+check "an app beside another of its repository is new" 2027-01-15 "$(joined "Second")"
+save_days 1800000000 "$(app "ID renamed" v1 655601 "$(from sample/moved)")"
+check "an app that comes back has its day" 2021-02-03 "$(joined "ID renamed")"
+check "the builds of the days succeed" 0 "$(status days)"
+check "the file of the days is sorted" 0 "$(tail -n +2 "$work/days/added.tsv" | LC_ALL=C sort -c 2> /dev/null; echo $?)"
+rm "$work/days/added.tsv"
+save_days 1800000000 "$(app "Newcomer" v2 "" "$(from sample/new)")"
+check "without the file of the days the build stops" stopped "$(stopped days)"
+check "the repository's added.tsv has a day for every app" "" "$(tail -n +2 "$root/added.tsv" | awk -F '\t' '$2 !~ /^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/ || NF != 4')"
+check "the repository's added.tsv is sorted" 0 "$(tail -n +2 "$root/added.tsv" | LC_ALL=C sort -c 2> /dev/null; echo $?)"
 
 # The file in the repository is read by the build, and is sorted.
 build real "$store" "$root/saves.tsv"

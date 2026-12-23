@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Writes homebrew.tsv, homebrew.icons, homebrew.sha256 and apps/ from the main UniStore, or from a store file given as $1.
 # The hand-kept save places are read from saves.tsv, or from the file given as $2.
+# added.tsv keeps the day each app joined the store; an app that is new gets a line in it.
 set -euo pipefail
 
 store=${1:-https://db.universal-team.net/unistore/universal-db.unistore}
@@ -8,6 +9,10 @@ here=$(cd "$(dirname "$0")" && pwd)
 saves=${2:-$here/saves.tsv}
 if [ ! -f "$saves" ]; then
   echo "error: the save places file $saves is missing" >&2
+  exit 1
+fi
+if [ ! -f "$here/added.tsv" ]; then
+  echo "error: the file of the days, $here/added.tsv, is missing" >&2
   exit 1
 fi
 table=$here/homebrew.tsv
@@ -59,7 +64,7 @@ if [ -f "$table" ]; then
 fi
 
 # What the store does not say is found out or comes from the last table.
-python3 -I "$here/facts.py" "$new" "$work/apps" "$here"
+python3 -I "$here/facts.py" "$new" "$work/apps" "$here" "$work/added.tsv"
 
 count=$(($(wc -l < "$new") - 1))
 # An empty table, or one a tenth shorter, means the store was read wrong.
@@ -88,6 +93,7 @@ fi
 rm -rf "$here/apps"
 mv "$work/apps" "$here/apps"
 cp "$new" "$table"
+cp "$work/added.tsv" "$here/added.tsv"
 {
   openssl dgst -sha256 -r "$table" | cut -d ' ' -f 1
   printf 'signed\t%s\n' "${SOURCE_DATE_EPOCH:-$(date +%s)}"

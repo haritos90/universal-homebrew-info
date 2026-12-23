@@ -46,7 +46,7 @@ jobs:
           (umask 077 && printf '%s\n' "$SIGNING_KEY" > "$key")
           openssl pkeyutl -sign -inkey "$key" -rawin -in homebrew.sha256 -out homebrew.sha256.sig
           openssl pkeyutl -verify -pubin -inkey table.pub -rawin -in homebrew.sha256 -sigfile homebrew.sha256.sig
-          git add --all -- homebrew.tsv homebrew.icons homebrew.sha256 homebrew.sha256.sig apps
+          git add --all -- homebrew.tsv added.tsv homebrew.icons homebrew.sha256 homebrew.sha256.sig apps
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m 'chore(data): update the table from the UniStore'
           git push

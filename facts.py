@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Adds to the table what the store does not say about its apps.
 
-Usage: facts.py TABLE APPS BEFORE
+Usage: facts.py TABLE APPS BEFORE ADDED
 
 TABLE is rewritten, with the columns of FACTS at its end. APPS holds the details files that TABLE names.
 BEFORE is the folder of the table published last; what is known from it is not fetched again.
+ADDED is written: the added.tsv of BEFORE with the apps that are new in TABLE.
 A fetch that fails leaves its cell empty.
 """
 
@@ -16,7 +17,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FACTS = ["packed"]
+FACTS = ["added", "packed"]
+ADDED = ["name", "added", "ids", "repository"]
 # All fetches together; what is not asked by then is asked by the next build.
 SECONDS = 60
 AT_ONCE = 8
@@ -127,12 +129,52 @@ def add_numbers(rows, apps, before, old, until):
             row["packed"] = numbers.pop().lstrip("0")
 
 
+def repository(scripts):
+    """The repository of an app's first download, as host/owner/name; empty when no address tells it."""
+    for step in (step for steps in scripts for step in steps):
+        if step["type"] == "downloadRelease" and step.get("repo"):
+            return "github.com/" + step["repo"].lower()
+        found = step["type"] == "downloadFile" and re.match(r"https://([^/]+/[^/]+/[^/]+)/(-/)?releases/", step.get("file", ""))
+        if found:
+            return found[1].lower()
+    return ""
+
+
+def add_days(rows, apps, known, today):
+    """The day each app joined the store. An app that only changed its name keeps its day."""
+
+    def marks(line):
+        return set(filter(None, line["ids"].split("|") + [line["repository"]]))
+
+    days_of = {}
+    for line in known.values():
+        for mark in marks(line):
+            days_of.setdefault(mark, set()).add(line["added"])
+    listed = {row["name"] for row in rows}
+    gone = [line for name, line in known.items() if name not in listed]
+    for row in rows:
+        now = {"name": row["name"], "added": today, "ids": row["ids"], "repository": repository(scripts_of(apps, row))}
+        line = known.get(row["name"])
+        if line:
+            now = {cell: line[cell] if cell == "added" else now[cell] or line[cell] for cell in ADDED}
+        else:
+            # A mark that came with two apps, such as a template's ID, tells nothing.
+            own = {mark for mark in marks(now) if len(days_of.get(mark, ())) == 1}
+            now["added"] = min((old["added"] for old in gone if own & marks(old)), default=today)
+        row["added"] = now["added"]
+        known[row["name"]] = now
+
+
 def main():
-    table, apps, before = sys.argv[1:]
+    table, apps, before, added = sys.argv[1:]
     columns, rows = read_table(table)
     old = {row["name"]: row for row in read_table(os.path.join(before, "homebrew.tsv"))[1]}
     until = time.monotonic() + SECONDS
     add_numbers(rows, apps, os.path.join(before, "apps"), old, until)
+    known = {line["name"]: line for line in read_table(os.path.join(before, "added.tsv"))[1]}
+    today = time.strftime("%Y-%m-%d", time.gmtime(int(os.environ.get("SOURCE_DATE_EPOCH") or time.time())))
+    add_days(rows, apps, known, today)
+    write_table(added, ADDED, [known[name] for name in sorted(known, key=str.encode)])
     write_table(table, columns + FACTS, rows)
 
 
