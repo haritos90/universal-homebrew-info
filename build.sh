@@ -26,6 +26,16 @@ mkdir "$work/raw" "$work/apps" "$work/sheets"
 
 if [ -f "$store" ]; then cat "$store"; else curl -fsSL --retry 3 --max-time 120 "$store"; fi > "$work/store"
 
+# The store does not list the app that shows it; the web site's data does.
+stays=
+if curl -fsSL --retry 2 --max-time 60 -o "$work/all.json" https://db.universal-team.net/data/full.json \
+  && jq --slurpfile all "$work/all.json" -f "$here/updater.jq" "$work/store" > "$work/store.whole"; then
+  mv "$work/store.whole" "$work/store"
+else
+  echo "warning: Universal-Updater stays as it was" >&2
+  stays=Universal-Updater
+fi
+
 # table.jq prints each app's row after "=", then the lines of its file; awk puts each file in raw/<n>.
 # A line after "!" is a warning, which awk passes on. One after "@" says where an app's icon is.
 jq -r --rawfile saves "$saves" -f "$here/table.jq" "$work/store" \
@@ -61,6 +71,13 @@ if [ -f "$table" ]; then
     FNR > 1 && $5 == "" && ($1 in had) { $5 = had[$1] }
     { print }' "$table" "$new" > "$new.kept"
   mv "$new.kept" "$new"
+  # The row that could not be made anew, and its details file.
+  row=$(awk -F '\t' -v name="$stays" 'FNR > 1 && $1 == name' "$table")
+  if [ -n "$row" ] && ! cut -f 1 "$new" | grep -qxF -- "$stays"; then
+    cp "$here/apps/$(cut -f 11 <<< "$row").tsv" "$work/apps/"
+    { head -n 1 "$new"; { tail -n +2 "$new"; cut -f 1-12 <<< "$row"; } | LC_ALL=C sort -u; } > "$new.kept"
+    mv "$new.kept" "$new"
+  fi
 fi
 
 # What the store does not say is found out or comes from the last table.

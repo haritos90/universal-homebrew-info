@@ -29,6 +29,18 @@ EOF
 chmod +x "$work/bin/curl"
 export PATH="$work/bin:$PATH"
 
+# The data of the store's web site: an app that the store lists, and the one that it does not.
+data=$work/web/db.universal-team.net/data/full.json
+mkdir -p "$(dirname "$data")"
+updater() {
+  jq -n --arg version "$1" '[{title: "Alpha Quest", github: "sample/alpha"},
+    {title: "Universal-Updater", github: "Universal-Team/Universal-Updater", author: "Universal-Team", version: $version, updated: "2026-01-03T10:00:00Z",
+     description: "Shows the store", categories: ["utility"], systems: ["3DS"], unique_ids: [276759], stars: 5, icon_index: -1, update_notes_md: "Better",
+     downloads: {"Updater.3dsx": {size: 9, size_str: "9 B", url: "https://sample.example/Updater.3dsx"},
+       "Updater.cia": {size: 8, size_str: "8 B", url: "https://sample.example/Updater.cia"}, "Notes.txt": {size: 1, size_str: "1 B", url: "https://sample.example/Notes.txt"}}}]' > "$data"
+}
+updater v3
+
 # check DESCRIPTION EXPECTED ACTUAL
 check() {
   if [ "$2" = "$3" ]; then
@@ -42,7 +54,7 @@ check() {
 # build NAME STORE SAVES: builds in work/NAME from copies of the scripts and keeps the status, stdout and stderr there.
 build() {
   mkdir "$work/$1"
-  cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$root/icons.py" "$root/facts.py" "$work/$1/"
+  cp "$root/build.sh" "$root/title-id.sh" "$root/table.jq" "$root/icons.py" "$root/facts.py" "$root/updater.jq" "$work/$1/"
   printf "$days" > "$work/$1/added.tsv"
   again "$@"
 }
@@ -97,7 +109,7 @@ build without "$store" "$work/empty.tsv"
 check "the build with the save places succeeds" 0 "$(status with)"
 check "the build without them succeeds" 0 "$(status without)"
 check "the columns after the store's own are the build's" "app saves added packed launcher" "$(head -1 "$work/with/homebrew.tsv" | cut -f 11- | tr '\t' ' ')"
-check "the table has nine apps" 9 "$(($(wc -l < "$work/with/homebrew.tsv") - 1))"
+check "the table has ten apps" 10 "$(($(wc -l < "$work/with/homebrew.tsv") - 1))"
 
 # The words, and the empty cell of an app that was not judged.
 check "a game with a save place says card" card "$(cell with "Alpha Quest" 12)"
@@ -210,7 +222,7 @@ sheets null no-sheets.unistore
 for bad in cut wild page gone; do sheets "[\"file://$work/none.t3x\", \"file://$work/$bad.t3x\"]" "$bad.unistore"; done
 for bad in cut wild page gone odd-address no-sheets; do
   build "$bad" "$work/$bad.unistore" "$saves"
-  check "without its icons ($bad) the first build has a table" "0 9" "$(status "$bad") $(($(wc -l < "$work/$bad/homebrew.tsv") - 1))"
+  check "without its icons ($bad) the first build has a table" "0 10" "$(status "$bad") $(($(wc -l < "$work/$bad/homebrew.tsv") - 1))"
   check "it has no icons and names none" "none 2" \
     "$([ -e "$work/$bad/homebrew.icons" ] && echo some || echo none) $(wc -l < "$work/$bad/homebrew.sha256" | tr -d ' ')"
   check "it says so" 1 "$(has_error "$bad" "warning: the icons stay as they were")"
@@ -250,7 +262,7 @@ jq --arg at "file://$work" --arg names "$packages" '.storeContent += [$names | s
   "app.cia": {script: [{type: "downloadFile", file: ($at + "/" + . + ".cia"), output: "/app.cia"}]}}]' "$store" > "$work/packages.unistore"
 build packages "$work/packages.unistore" "$work/empty.tsv"
 check "the build with the packages succeeds" 0 "$(status packages)"
-check "the packages are seven rows more" 16 "$(($(wc -l < "$work/packages/homebrew.tsv") - 1))"
+check "the packages are seven rows more" 17 "$(($(wc -l < "$work/packages/homebrew.tsv") - 1))"
 check "an app without an ID gets its package's" BA1A7 "$(cell packages "Package own" 4)"
 check "an ID that another app lists is not taken" "" "$(cell packages "Package taken" 4)"
 check "an ID that two packages share names neither" "" "$(cell packages "Package one" 4)$(cell packages "Package two" 4)"
@@ -357,6 +369,36 @@ check "a fetch that fails leaves the hash of the same release" "$(half "$work/zi
 starters v2
 again starters "$work/starters.unistore" "$work/empty.tsv"
 check "a fetch that fails leaves a new release without a hash" "0 " "$(status starters) $(cell starters "In a ZIP" $launcher)"
+
+# The app that the store leaves out of its own file.
+row='Universal-Updater|v3|2026-01-03|43917|%3DSX%/Updater.3dsx|Universal-Team|utility||5|Shows the store'
+# updater_row NAME: the first ten cells of its row in the build NAME
+updater_row() { grep '^Universal-Updater' "$work/$1/homebrew.tsv" | cut -f 1-10 | tr '\t' '|' || true; }
+check "Universal-Updater has a row of its own" "$row" "$(updater_row with)"
+check "its scripts are for the package and the program only" "script|Updater.3dsx|size|9 B
+step|downloadFile|file|https://sample.example/Updater.3dsx|output|%3DSX%/Updater.3dsx
+script|Updater.cia|size|8 B
+step|downloadFile|file|https://sample.example/Updater.cia|output|/Updater.cia
+step|installCia|file|/Updater.cia
+step|deleteFile|file|/Updater.cia" "$(grep '^s[ct]' "$(details with Universal-Updater)" | tr '\t' '|')"
+updater v4
+mv "$data" "$data.gone"
+again with "$store" "$saves"
+check "without the web site's data its row stays" "$row" "$(updater_row with)"
+check "its details file stays too" yes "$([ -s "$(details with Universal-Updater)" ] && echo yes || echo no)"
+check "the build goes on and says so" "0 1" "$(status with) $(has_error with "warning: Universal-Updater stays as it was")"
+check "the table is still sorted" 0 "$(tail -n +2 "$work/with/homebrew.tsv" | LC_ALL=C sort -c 2> /dev/null; echo $?)"
+build alone "$store" "$saves"
+check "the first build without that data has no such row" "0 9" "$(status alone) $(($(wc -l < "$work/alone/homebrew.tsv") - 1))"
+echo '[]' > "$data"
+again with "$store" "$saves"
+check "data that does not list it changes nothing" "0 $row" "$(status with) $(updater_row with)"
+updater v4
+again with "$store" "$saves"
+check "its next version is listed" v4 "$(cell with Universal-Updater 2)"
+jq --argjson own "$(app Universal-Updater v5 276759 '[]')" '.storeContent += [$own]' "$store" > "$work/lists.unistore"
+build lists "$work/lists.unistore" "$saves"
+check "a row of the store's own is the only one" v5 "$(cell lists Universal-Updater 2)"
 
 # The day an app joined the store.
 # from REPOSITORY: the script that downloads a file of a repository's release, as JSON
