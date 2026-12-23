@@ -10,7 +10,8 @@ Configured for the main UniStore only, collected from [Universal-DB](https://db.
 | --- | --- |
 | [`homebrew.tsv`](homebrew.tsv) | One sorted line per 3DS app (header on line 1) |
 | [`apps/<hash>.tsv`](apps/) | Per-app details (release notes, screenshots, save paths, install steps), named by the first 32 hex digits of its own SHA-256 |
-| [`homebrew.sha256`](homebrew.sha256) | Line 1: SHA-256 of `homebrew.tsv` — if unchanged, the table hasn't changed. Line 2: `signed`, a tab, and the time the table was made, in seconds since `1970-01-01` UTC |
+| [`homebrew.icons`](homebrew.icons) | The apps' icons, all in one file |
+| [`homebrew.sha256`](homebrew.sha256) | Line 1: SHA-256 of `homebrew.tsv` — if unchanged, the table hasn't changed. Line 2: `signed`, a tab, and the time the table was made, in seconds since `1970-01-01` UTC. Line 3: `icons`, a tab, and the first 32 hex digits of the SHA-256 of `homebrew.icons` |
 | [`homebrew.sha256.sig`](homebrew.sha256.sig) | Ed25519 signature of `homebrew.sha256`, verified with [`table.pub`](table.pub) |
 
 ## The table
@@ -68,18 +69,31 @@ Each `save` line specifies `form` (`cia`, `3dsx`, `any`), `path` (`sdmc:/.../` o
 
 </details>
 
+## The icons
+
+[`homebrew.icons`](homebrew.icons) holds a 48x48 PNG for each app of the table that has an icon in the store: a smaller icon is centred, colours are cut to RGB565, and see-through parts stay. Numbers are little endian, 4 bytes each.
+
+| Part | Holds |
+| --- | --- |
+| Start | `UHI1`, then the number of icons |
+| Index, 16 bytes per icon, sorted by key | Key (the first 8 bytes of the SHA-256 of the app's `name` cell), the icon's offset from the start of the file, its length in bytes |
+| Icons | The PNG files, one after the other |
+
+When the store's icons cannot be read, the last file and its hash stay.
+
 ## Verifying updates
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey table.pub -rawin -in homebrew.sha256 -sigfile homebrew.sha256.sig
 test "$(openssl dgst -sha256 -r homebrew.tsv | cut -d ' ' -f 1)" = "$(head -n 1 homebrew.sha256)" && echo hash ok
+test "$(openssl dgst -sha256 -r homebrew.icons | cut -c 1-32)" = "$(sed -n 's/^icons\t//p' homebrew.sha256)" && echo icons ok
 ```
 
 Details files in `apps/` verify directly against their own filename hash.
 
 ## Updates & credits
 
-- [`update.yml`](.github/workflows/update.yml) rebuilds `homebrew.tsv` and `apps/` from [Universal-DB](https://db.universal-team.net) (`universal-db.unistore`) and commits & signs updates only when data changes (public key in [`table.pub`](table.pub)).
+- [`update.yml`](.github/workflows/update.yml) rebuilds `homebrew.tsv`, `homebrew.icons` and `apps/` from [Universal-DB](https://db.universal-team.net) (`universal-db.unistore`) and commits & signs updates only when data changes (public key in [`table.pub`](table.pub)).
 - Data source: [Universal-DB](https://db.universal-team.net) by Universal-Team.
 
 ## License
