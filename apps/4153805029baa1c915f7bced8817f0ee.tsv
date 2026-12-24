@@ -1,3 +1,0 @@
-notes	First release of 3ds-fastfetch — a fastfetch-style system info tool for the Nintendo 3DS.\n\n**Install:** copy `3ds-fastfetch.3dsx` to your SD card under `/3ds/` and launch it from the Homebrew Launcher.\n\nShows model, region, language, serial, OS/CFW/kernel version, CPU, screens, battery, storage, Wi-Fi, MAC and more — only values actually read from the console.
-script	3ds-fastfetch.3dsx	size	202 KiB
-step	downloadFile	file	https://github.com/xPsycho999/3ds-fastfetch/releases/download/v1.0.0/3ds-fastfetch.3dsx	output	%3DSX%/3ds-fastfetch.3dsx
