@@ -1,0 +1,12 @@
+notes	A small fix to 1.2.0's tall widescreen view.\n\n### Fixed\n- Widescreen: the bonus game (after 100 bonus stars) no longer shows missing tiles at\n  the top of the screen. Its room was made for the SNES's 224 lines, so like the castle\n  and ghost house entrance scenes it keeps them, with black bars above and below.\n\n### Known issues\n- The known issues of 1.1.0 still apply (see its section in CHANGELOG.md).\n\n**Download:** `smw3ds-1.2.1.zip` has the files in their SD card folders plus a README.txt: `3ds/smw3ds/smw3ds.3dsx` for the Homebrew Launcher, `cias/smw3ds.cia` to install with FBI (either is enough). The build holds nothing from the game: you need your own Super Mario World (USA) ROM on the SD card, picked in the game's ROM picker on the first start. `SHA256SUMS` lists the files' SHA-256.\n\n**Install with FBI:** on a 3DS with custom firmware and an internet connection, open FBI → Remote Install → Scan QR Code and scan the code below: FBI downloads this release's `smw3ds.cia` and installs it. You still need your own ROM on the SD card.\n\n![QR code: smw3ds.cia][0]\n\n\n[0]: https://github.com/VibeMonkey999/smw3ds/releases/download/v1.2.1/smw3ds-cia-qr.png
+shot	https://db.universal-team.net/assets/images/screenshots/smw3ds/main-map.png	Main map
+shot	https://db.universal-team.net/assets/images/screenshots/smw3ds/overworld-menu.png	Overworld menu
+shot	https://db.universal-team.net/assets/images/screenshots/smw3ds/title-screen.png	Title screen
+shot	https://db.universal-team.net/assets/images/screenshots/smw3ds/yoshis-island-2-luigi.png	Yoshis island 2 luigi
+save	any	sdmc:/3ds/smw3ds/saves/	smw.srm|state*.sav|hacks/	smw.ini|smw_assets.dat|compare/	game progress and save states	yes	source
+script	smw3ds.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/VibeMonkey999/smw3ds/releases/download/v1.2.1/smw3ds.3dsx	output	%3DSX%/smw3ds.3dsx
+script	smw3ds.cia	size	1 MiB
+step	downloadFile	file	https://github.com/VibeMonkey999/smw3ds/releases/download/v1.2.1/smw3ds.cia	output	/smw3ds.cia
+step	installCia	file	/smw3ds.cia
+step	deleteFile	file	/smw3ds.cia
