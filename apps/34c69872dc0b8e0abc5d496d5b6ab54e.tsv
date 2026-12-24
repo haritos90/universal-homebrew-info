@@ -1,0 +1,11 @@
+wiki	https://github.com/LuMariGames/TJAP_3DS/wiki
+notes	## チェンジログ\n- 演奏画面の表示順を変更しました。\n- 譜面分岐に関連する風船音符の不具合修正\n\n## Changelog\n- The display order on the performance screen has been changed.\n- Fixed a bug in balloon notes related to the score branch.
+shot	https://db.universal-team.net/assets/images/screenshots/tjap_3ds/gameplay-1.png	Gameplay 1
+shot	https://db.universal-team.net/assets/images/screenshots/tjap_3ds/gameplay-2.png	Gameplay 2
+save	any	sdmc:/	TJAPlayerfor3ds_setting.json	tjafiles/	options, key mapping, speed	unknown	source
+script	TJAP_3DS.3dsx	size	9 MiB
+step	downloadFile	file	https://github.com/LuMariGames/TJAP_3DS/releases/download/v2.4.5B/TJAP_3DS.3dsx	output	%3DSX%/TJAP_3DS.3dsx
+script	TJAP_3DS.cia	size	9 MiB
+step	downloadFile	file	https://github.com/LuMariGames/TJAP_3DS/releases/download/v2.4.5B/TJAP_3DS.cia	output	/TJAP_3DS.cia
+step	installCia	file	/TJAP_3DS.cia
+step	deleteFile	file	/TJAP_3DS.cia

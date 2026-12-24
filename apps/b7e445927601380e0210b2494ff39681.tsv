@@ -1,5 +1,5 @@
 before	You must provide your own dump of the US version of the game at: sdmc:/3ds/DK64/DK64.z64
-notes	Built from 639afd0 (639afd0)\n\n### Nintendo 3DS\n\nScan with FBI (Remote Install > Scan QR Code) to install the CIA:\n\n![QR code for the 3DS CIA][0]\n\nFor the Homebrew Launcher: the zip, or DK64.3dsx alone (in sdmc:/3ds/DK64/ or sdmc:/3ds/). The README has the details.\n\n\n[0]: https://github.com/oneup03/Donkey-Kong-64-3D/releases/download/rolling/DK64Recompiled3D-3ds-QR.png
+notes	Built from fe65a80 (fe65a80)\n\n### Nintendo 3DS\n\nScan with FBI (Remote Install > Scan QR Code) to install the CIA:\n\n![QR code for the 3DS CIA][0]\n\nFor the Homebrew Launcher: the zip, or DK64.3dsx alone (in sdmc:/3ds/DK64/ or sdmc:/3ds/). The README has the details.\n\n\n[0]: https://github.com/oneup03/Donkey-Kong-64-3D/releases/download/rolling/DK64Recompiled3D-3ds-QR.png
 save	any	sdmc:/3ds/DK64/saves/	DK64.bin	settings.ini|screenshots/|DK64.z64	Donkey Kong 64 game progress	yes	documentation
 script	DK64.3dsx
 step	downloadRelease	file	DK64.3dsx	output	/3ds/DK64/DK64.3dsx	repo	oneup03/Donkey-Kong-64-3D
