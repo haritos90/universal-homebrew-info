@@ -12,6 +12,7 @@ name	version	released	ids	files	author	categories	licence	stars	description	app	
 3DS Sorting	v5.0	2023-06-24	1DFC	%3DSX%/3ds_sorting.3dsx	Tobias	game		6	Visualisation of some sorting algorithms on the Nintendo 3DS	383da480fdb30168346b5258757722c0	none	2022-09-16	2048		Sorting Algorithms	3DS	
 3DS StreetPass Light	v1.,0	2026-08-09		%3DSX%/GreenFlashTimer.3dsx	DisLoPik	utility	mit	0	Flashes the streetpass light after a given time. Works in sleep mode.	435a6c3323a38d90f6c0d86a9814aedb		2026-09-25				3DS	minor
 3DS Tracker Player	v1.0.3	2026-08-05		%3DSX%/3dstp.3dsx	maximalmax90	app|media	gpl-3.0	2	Tracker module and MIDI player. MIDI playback requires an external GUS PAT bank.	d63d22b2e1a3502e86927d5a5ab0e1f3		2026-08-05				3DS	yes
+3DS UA Hub	v1.3.0	2026-12-25	B3DA2	%3DSX%/3ds-ua-hub.3dsx	Max Bolhar	utility		4	Українізатори ігор для Nintendo 3DS в одному застосунку.	490aee9d720b10f698a6af97da377ec2		2026-12-25	1072		3DS UA Hub	3DS	yes
 3DS eBook Reader	1.2	2018-01-29	EB111		reworks	app|media	mit	26	[ARCHIVE] PoC 3DS eBook Reader.	61e0ea3f53266369cd5c7c0d3a2fefcf		2020-06-28				3DS	no
 3DS vJoy Controller	v1.1	2024-05-04		%3DSX%/vJoyController.3dsx	memeToasty, StringJan	app		7	Use your 3DS as a vJoy controller for your PC	2bd4b4137b5be962d918a26e34160fb4		2024-08-18				3DS	
 3DS-CLI	5.3.3	2026-12-17	F9111	%3DSX%/3ds-cli.3dsx	cmdada	emulator	gpl-3.0	55	Run full RISCV Linux on many game consoles	180d093701bf1cfcc7631cfff04ecb70		2026-05-29				3DS	
@@ -50,7 +51,7 @@ name	version	released	ids	files	author	categories	licence	stars	description	app	
 3dsCookieClicker	#0022	2017-06-11	F23F		Creckeryop	game		29	Cookie Clicker for Nintendo 3ds	9ca0e428ccd0c2570d7eca81344aff27	card	2020-06-28	0		Cookie Clicker	3DS	no
 3dsDL	v0.10.1	2026-12-16	3D5D1	%3DSX%/3dsDL.3dsx	Ankush Singh	utility	gpl-3.0	314	Download files straight onto your Nintendo 3DS from a URL or QR code	abfa9cdb72eac513794065467569a818		2026-11-30	2591		3dsDL	3DS	yes
 3dsDirStat	v1.0	2026-11-18	FD150	%3DSX%/3dsDirStat.3dsx	Phibonacci	app|utility	MIT	9	Visualize and manage the space taken by files on your 3DS	d42e7146e1e7bce4b6a3515dd60d7c25		2026-11-30	1025		3dsDirStat	3DS	yes
-3dslibris	v4.1.2	2026-12-16	3D51B	%3DSX%/3dslibris.3dsx	Rigle	app|media	other	216	An ebook and manga reader for Nintendo 3DS	a0cec6977613dfa3feaf032da49e76ac		2026-03-23	4114		3dslibris	3DS	yes
+3dslibris	v4.1.3	2026-12-25	3D51B	%3DSX%/3dslibris.3dsx	Rigle	app|media	other	216	An ebook and manga reader for Nintendo 3DS	25720e12313fe59f8424ab8d66811fb3		2026-03-23	4115		3dslibris	3DS	yes
 AAhead Unofficial Telegram	v0.1.0	2026-09-08	7E1E6		Memetrix	app	gpl-3.0	1	Telegram for New Nintendo 3DS	3f5ad695ade5526dfa6626c2fb18e308		2026-09-25	16		AAhead Unofficial Telegram	3DS	yes
 Able Atelier 3DS	v1.0.2	2026-03-23		%3DSX%/AbleAtelier.3dsx	Ghaztly97	utility|save-tool		2	A pattern editor for Animal Crossing: New Leaf that runs natively on 3DS.	02528a5cefda17dcfab51dc59205c6e1		2026-03-22				3DS	
 Alolan CTRPluginFramework	v0.1.2	2026-05-05		/luma/plugins/0004000000164800/AlolanCTRPluginFramework.3gx|/luma/plugins/0004000000175E00/AlolanCTRPluginFramework.3gx|/luma/plugins/00040000001B5000/AlolanCTRPluginFramework.3gx|/luma/plugins/00040000001B5100/AlolanCTRPluginFramework.3gx	biometrix76	plugin	gpl-3.0	17	3gx plugin for Pokemon Sun/Moon and Ultra Sun/Ultra Moon.	f315c4223a1c1b82c3dfddaa3f891844		2026-06-25				3DS	
@@ -378,7 +379,7 @@ easyrpgdlre	v2.1.1	2016-07-23	A544		Mário Alexandre Lopes Liberato	utility	mit	
 emerald-online-3ds					Jake Lindsey	game	other	1		988d0d00fc196e7d1b80c2c4beecd302		2026-09-25				3DS	yes
 fMSX3DS	v1.42	2024-12-19	736E4	%3DSX%/fMSX3DS.3dsx	h.tomioka	emulator	other	17	fMSX(MSX emulator) port to 3DS. Add many new feature such as MSXTurboR emulation and MSX0 emulation.	eb344f36174a8ff8fc9c5bc1f0088205		2024-08-18				3DS	
 faketik	v1.1.2	2020-11-14		%3DSX%/faketik.3dsx	ihaveahax	utility	mit	118	Generates fake tickets to make missing titles re-appear on 3DS.	c0ad42d4f1a15a6c16c4f78a05783296		2020-12-07				3DS	no
-freeciv3ds	v0.3.0	2026-12-24		%3DSX%/3ds_port.3dsx	xPsycho999	game	gpl-2.0	2		d54ab6e5bb7f97423f131e0490e0828c	card	2026-07-17				3DS	yes
+freeciv3ds	v0.5.0	2026-12-25		%3DSX%/3ds_port.3dsx	xPsycho999	game	gpl-2.0	2		1df51acc7f5322854386b58b558fb66a	card	2026-07-17				3DS	yes
 fsv3ds	v1.0.0	2026-08-16		%3DSX%/fsv3ds.3dsx	Bruce303lee	utility	lgpl-2.1	1	A homebrew 3DS port of fsv, the 3D File System Visualizer	73bd50733abe2b1739d6eac7daab5341		2026-08-20	1024		fsv3ds	3DS	yes
 ftpd	v3.2.1	2024-11-17	BEEF5	%3DSX%/ftpd-classic.3dsx|%3DSX%/ftpd.3dsx|%NDS%/ftpd.nds	Michael Theall	utility|essential	gpl-3.0	1757	FTP Server for 3DS/Switch	535829d1e4fe1630f7f287e2ec90709a		2020-06-28	3105		ftpd classic|ftpd pro	3DS|DS	
 homebrew_launcher_dummy	v1.0	2018-07-26	D921E		PabloMK7	utility|essential		395	Homebrew Launcher Loader - Dummy App	eb4597831d7e4e86a622b08adae094bb		2020-06-28	1024		Homebrew Launcher	3DS	no
