@@ -9,3 +9,9 @@ script	TJAP_3DS.cia	size	9 MiB
 step	downloadFile	file	https://github.com/LuMariGames/TJAP_3DS/releases/download/v2.4.5B/TJAP_3DS.cia	output	/TJAP_3DS.cia
 step	installCia	file	/TJAP_3DS.cia
 step	deleteFile	file	/TJAP_3DS.cia
+script	[prerelease] TJAP_3DS.3dsx	size	9 MiB	type	prerelease
+step	downloadFile	file	https://github.com/LuMariGames/TJAP_3DS/releases/download/v2.4.5C/TJAP_3DS.3dsx	output	%3DSX%/TJAP_3DS.3dsx
+script	[prerelease] TJAP_3DS.cia	size	9 MiB	type	prerelease
+step	downloadFile	file	https://github.com/LuMariGames/TJAP_3DS/releases/download/v2.4.5C/TJAP_3DS.cia	output	/TJAP_3DS.cia
+step	installCia	file	/TJAP_3DS.cia
+step	deleteFile	file	/TJAP_3DS.cia
