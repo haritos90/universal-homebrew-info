@@ -1,3 +1,4 @@
+wiki	https://github.com/ApacheThunder/NTR_Launcher/wiki
 notes	* Add R4SDHC Stage 2 Launcher (DSTT based clone) to included stage2 launchers. I forgot to push this commit so I've\nforgotten who provided this.
 script	NTR_Launcher.cia
 step	downloadRelease	file	NTR_Launcher.zip	output	/NTR_Launcher.zip	repo	ApacheThunder/NTR_Launcher
