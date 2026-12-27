@@ -1,0 +1,9 @@
+notes	Fixed .cia not installing on n3DS\nThanks to VideahGams!
+script	ravimid.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Hoksy/ravimid/releases/download/1.2/ravimid.cia	output	/ravimid.cia
+step	installCia	file	/ravimid.cia
+step	deleteFile	file	/ravimid.cia
+script	ravimid_deluxe.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Hoksy/ravimid/releases/download/1.2/ravimid_deluxe.cia	output	/ravimid_deluxe.cia
+step	installCia	file	/ravimid_deluxe.cia
+step	deleteFile	file	/ravimid_deluxe.cia

@@ -1,0 +1,5 @@
+notes	3DS: add automatic update checks and in-place CIA installation. Hold B while starting the app to skip the update check.
+script	daemoon-3ds-v0.1.2.cia	size	1 MiB
+step	downloadFile	file	https://github.com/mirusu400/DaeMoon/releases/download/v0.1.2/daemoon-3ds-v0.1.2.cia	output	/daemoon-3ds-v0.1.2.cia
+step	installCia	file	/daemoon-3ds-v0.1.2.cia
+step	deleteFile	file	/daemoon-3ds-v0.1.2.cia

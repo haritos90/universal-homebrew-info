@@ -1,0 +1,4 @@
+before	YOU NEED WIFI FOR THIS TO WORK
+notes	fixed most bugs in the issues tab!!\n\nthis includes:\n\n- Back Button bugging out\n- Flashes failing to download\n- Audio not playing\n- MPFA CSS showing\n\nand a few more too!!
+script	MSPA-3DS.3dsx	size	250 KiB
+step	downloadFile	file	https://github.com/Animalino5/MSPA-3DS/releases/download/v1.1.0/MSPA-3DS.3dsx	output	%3DSX%/MSPA-3DS.3dsx

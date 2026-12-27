@@ -1,0 +1,2 @@
+script	hackezi.3dsx	size	993 KiB
+step	downloadFile	file	https://github.com/CrackedPixel/hackezi-3ds/releases/download/1.0.4/hackezi.3dsx	output	%3DSX%/hackezi.3dsx

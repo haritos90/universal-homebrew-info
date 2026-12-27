@@ -1,0 +1,12 @@
+notes	- raised walking speed\n- changed version srting from GBA to 3DS
+save	any	sdmc:/3ds/Powder/	powder.sav		the whole game state (character and dungeon)	yes	source
+script	Powder.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/nop90/POWDER-3DS/releases/download/v1%2C1/Powder.v1.1.zip	output	/Powder.v1.1.zip
+step	extractFile	file	/Powder.v1.1.zip	input	^Powder/Powder.3dsx	output	%3DSX%/Powder.3dsx
+step	deleteFile	file	/Powder.v1.1.zip
+script	Powder.cia	size	2 MiB
+step	downloadFile	file	https://github.com/nop90/POWDER-3DS/releases/download/v1%2C1/Powder.v1.1.zip	output	/Powder.v1.1.zip
+step	extractFile	file	/Powder.v1.1.zip	input	^Powder.cia	output	/Powder.cia
+step	installCia	file	/Powder.cia
+step	deleteFile	file	/Powder.cia
+step	deleteFile	file	/Powder.v1.1.zip

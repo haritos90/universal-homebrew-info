@@ -1,0 +1,4 @@
+notes	- **Properly** added Bloom.\n- Bloom is now real and pratically free from the looks of it at performance.\n- New 3DS Consoles can expect to get 60+ FPS. \n- Old 3DS Console can expect about ~50 FPS.\n  - Multiple settings available for performance. \n  - These where tested at the medium/high settings possible for each console.\n- UI Fixes.\n- Bug Fixes.\n- Bloom is rendered by Citro3D.
+save	3dsx	sdmc:/	Bad3DSGame.bin	3ds/Bad3DSGame/	high score, achievements, progress	yes	source
+script	Bad3DSGame.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/Cracko298/Bad3DSGame/releases/download/v0.2.0/Bad3DSGame.3dsx	output	%3DSX%/Bad3DSGame.3dsx

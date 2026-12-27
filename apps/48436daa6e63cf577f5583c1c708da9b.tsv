@@ -1,0 +1,7 @@
+notes	_The latest version of the GameYob port for the 3DS. I added the .3dsx file from "GameYob.zip" just in case._\n\n- Update to devkitARM r45 and libctru 1.0.0.\n- Fix releasing buttons during menu transitions.
+script	GameYob.3dsx	size	1000 KiB
+step	downloadFile	file	https://github.com/SombrAbsol/GameYob-3DS/releases/download/1.0.8/GameYob.3dsx	output	%3DSX%/GameYob.3dsx
+script	GameYob.cia	size	773 KiB
+step	downloadFile	file	https://github.com/SombrAbsol/GameYob-3DS/releases/download/1.0.8/GameYob.cia	output	/GameYob.cia
+step	installCia	file	/GameYob.cia
+step	deleteFile	file	/GameYob.cia

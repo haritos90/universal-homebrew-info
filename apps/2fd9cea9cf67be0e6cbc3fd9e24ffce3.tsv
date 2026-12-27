@@ -1,0 +1,13 @@
+before	Note: You will need "Data.rsdk" from\nan official version in\n"/3ds/SonicMania" to play the game.
+notes	It's been a while.\n\nChanges since the last release:\n - Game now runs on engine version v5U, however, without v3/v4 Legacy support. This engine version is referred to as v5C internally.\n - Dev menu now displays extra information regarding memory usage, as well as if the game is running on a N3DS.\n - Audio thread now runs on core 1, with support for asynchronous file loading, alleviating microloads during gameplay and resulting in speedup in certain sections (start of Studiopolis Act 2, parts of Flying Battery Act 1). Additionally, the game no longer suffers from delayed audio.\n - Engine now supports loading assets from an external RomFS file.\n - Loading times improved significantly while using the Data file. Thanks to @davidgfnet for using setvbuf on Data file accesses. Additionally, all static object files and sprite bin files are cached. Loading times are ~30-40 seconds on initial boot, and ~5-10 seconds on stage load, however, YMMV.\n - Port now incorporates more or less the latest version of both the RSDKv5 decomp and Mania decomp (thanks @Mefiresu and @c08oprkiua).\n - Game now _boots_ on O3DS. However, don't expect full-speed frame rates. (thanks @smb123w64gb) A Citro2D/3D backend is still planned to get performance up to speed.\n\nInstallation process is the same as before. Copy the `Data.rsdk` or extracted `Data` folder to `/3ds/SonicMania` on your 3DS's SD Card.
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-mania/green-hill.png	Green hill
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-mania/mirage-saloon.png	Mirage saloon
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-mania/special-stage.png	Special stage
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-mania/studiopolis.png	Studiopolis
+save	any	sdmc:/3ds/SonicMania/	SaveData.bin|TimeAttackDB.bin|ReplayDB.bin|Replay_*.bin	Settings.ini|Options.bin|Data.rsdk	game progress, time attack records, replays	unknown	source
+script	SonicMania.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/SaturnSH2x2/RSDKv5-Decompilation/releases/download/v1.1.0/SonicMania.3dsx	output	%3DSX%/SonicMania.3dsx
+script	SonicMania.cia	size	2 MiB
+step	downloadFile	file	https://github.com/SaturnSH2x2/RSDKv5-Decompilation/releases/download/v1.1.0/SonicMania.cia	output	/SonicMania.cia
+step	installCia	file	/SonicMania.cia
+step	deleteFile	file	/SonicMania.cia

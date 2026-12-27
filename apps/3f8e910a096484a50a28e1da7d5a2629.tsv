@@ -1,0 +1,36 @@
+before	Note: You will need "Data.rsdk" from\nthe Steam, Android, or iOS version in\n"/3ds/Sonic1" / "/3ds/Sonic2" to play the game.
+notes	# [!!! Read the Setup Guide !!!][0]\n\n# A New 3DS is required\n\n### Updates\n- Now based on RSDKv4 version 1.3.0\n- Mods can now be used. (Read: [About Mods][1])\n- REV01 builds are now provided\n  - Adds compatibility for certain data files.\n  - Only use if you're having issues with the normal builds.\n- Audio processing is now done in a separate thread on a separate core\n- Performance boost to special stages, due to the new audio thread\n  - Sonic 1 special stages run at 30-60fps\n  - Sonic 2 special stages run 15-30fps\n- Added warning screens for some common user errors\n- **October 9th Hotfix: Fixed a bug that prevented multiple mods from loading.**\n- **October 11th: Debug text is no longer displayed when debug mode is disabled. (Except for specific situations.)** \n- **November 4th: Fixed game options not working properly (Thanks to @MegAmi24)**\n\n![sonic1qr][2]\n\n![sonic2qr][3]\n\n\n[0]: https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation/tree/main#requirements\n[1]: https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation#about-mods\n[2]: https://user-images.githubusercontent.com/14222721/194726393-d59587cf-1530-46f5-850c-ef33c3a882ff.png\n[3]: https://user-images.githubusercontent.com/14222721/194726395-24f5fa12-421f-4dc2-82bc-7e4d81c5281b.png
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-1--2/sonic-1-green-hill-zone.png	Sonic 1 green hill zone
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-1--2/sonic-1-special-stage.png	Sonic 1 special stage
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-1--2/sonic-1-star-light-zone.png	Sonic 1 star light zone
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-1--2/sonic-1-title-screen.png	Sonic 1 title screen
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-1--2/sonic-2-casino-night-zone.png	Sonic 2 casino night zone
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-1--2/sonic-2-emeral-hill-zone.png	Sonic 2 emeral hill zone
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-1--2/sonic-2-special-stage.png	Sonic 2 special stage
+shot	https://db.universal-team.net/assets/images/screenshots/sonic-1--2/sonic-2-title-screen.png	Sonic 2 title screen
+save	any	sdmc:/3ds/Sonic1/	SData.bin|SGame.bin	Data.rsdk|settings.ini	game progress (save slots, emerald and zone state)	no	source
+save	any	sdmc:/3ds/Sonic2/	SData.bin|SGame.bin	Data.rsdk|settings.ini	game progress (save slots, emerald and zone state)	no	source
+script	Sonic1.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation/releases/download/v1.3.0/Sonic1.3dsx	output	%3DSX%/Sonic1.3dsx
+script	Sonic1.cia	size	1 MiB
+step	downloadFile	file	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation/releases/download/v1.3.0/Sonic1.cia	output	/Sonic1.cia
+step	installCia	file	/Sonic1.cia
+step	deleteFile	file	/Sonic1.cia
+script	Sonic1_rev01.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation/releases/download/v1.3.0/Sonic1_rev01.3dsx	output	%3DSX%/Sonic1_rev01.3dsx
+script	Sonic1_rev01.cia	size	1 MiB
+step	downloadFile	file	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation/releases/download/v1.3.0/Sonic1_rev01.cia	output	/Sonic1_rev01.cia
+step	installCia	file	/Sonic1_rev01.cia
+step	deleteFile	file	/Sonic1_rev01.cia
+script	Sonic2.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation/releases/download/v1.3.0/Sonic2.3dsx	output	%3DSX%/Sonic2.3dsx
+script	Sonic2.cia	size	1 MiB
+step	downloadFile	file	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation/releases/download/v1.3.0/Sonic2.cia	output	/Sonic2.cia
+step	installCia	file	/Sonic2.cia
+step	deleteFile	file	/Sonic2.cia
+script	Sonic2_rev01.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation/releases/download/v1.3.0/Sonic2_rev01.3dsx	output	%3DSX%/Sonic2_rev01.3dsx
+script	Sonic2_rev01.cia	size	1 MiB
+step	downloadFile	file	https://github.com/JeffRuLz/Sonic-1-2-2013-Decompilation/releases/download/v1.3.0/Sonic2_rev01.cia	output	/Sonic2_rev01.cia
+step	installCia	file	/Sonic2_rev01.cia
+step	deleteFile	file	/Sonic2_rev01.cia

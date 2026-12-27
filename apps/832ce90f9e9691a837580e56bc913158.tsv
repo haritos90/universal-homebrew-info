@@ -1,0 +1,30 @@
+notes	This is Ludo3DS v0.4.0 which in my opinion is the full version.\n\n## What has been added?\n* New Button Selector with the figure chips.\n\n* New Splash screen at startup.\n\n* Figures can now move optional (animation).\n\n* Fix an out of bounds access hopefully with the previous figure selection, which brought it to crash.\n\n* Gamedata have been changed and are compatible with [LudoNDS][0] v0.1.0 and [LudoJS][1] v0.3.0.\n\nScreenshots have been updated as well, you can find them at the [ReadMe][2].\n\nHave fun with Ludo3DS v0.4.0! ~SuperSaiyajinStackZ\n\n[0]: https://github.com/SuperSaiyajinStackZ/LudoNDS/releases/v0.1.0\n[1]: https://supersaiyajinstackz.github.io/LudoJS\n[2]: https://github.com/SuperSaiyajinStackZ/Ludo3DS/blob/main/README.md
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/credits-de.png	Credits de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/credits-en.png	Credits en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/dice-overlay-de.png	Dice overlay de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/dice-overlay-en.png	Dice overlay en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/dice-overlay2-de.png	Dice overlay2 de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/dice-overlay2-en.png	Dice overlay2 en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/game-screen-de.png	Game screen de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/game-screen-en.png	Game screen en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/game-settings-de.png	Game settings de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/game-settings-en.png	Game settings en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/instructions1-de.png	Instructions1 de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/instructions1-en.png	Instructions1 en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/instructions2-de.png	Instructions2 de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/instructions2-en.png	Instructions2 en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/language-overlay-de.png	Language overlay de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/language-overlay-en.png	Language overlay en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/rules-de.png	Rules de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/rules-en.png	Rules en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/splash-de.png	Splash de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/splash-en.png	Splash en
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/sub-menu-de.png	Sub menu de
+shot	https://db.universal-team.net/assets/images/screenshots/ludo3ds/sub-menu-en.png	Sub menu en
+save	any	sdmc:/3ds/Ludo3DS/	GameData.dat	Config.json	the running match	yes	source
+script	Ludo3DS.3dsx	size	534 KiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/Ludo3DS/releases/download/v0.4.0/Ludo3DS.3dsx	output	%3DSX%/Ludo3DS.3dsx
+script	Ludo3DS.cia	size	508 KiB
+step	downloadFile	file	https://github.com/SuperSaiyajinStackZ/Ludo3DS/releases/download/v0.4.0/Ludo3DS.cia	output	/Ludo3DS.cia
+step	installCia	file	/Ludo3DS.cia
+step	deleteFile	file	/Ludo3DS.cia

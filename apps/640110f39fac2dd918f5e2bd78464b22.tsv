@@ -1,0 +1,6 @@
+notes	- [Switch] Recompiled with latest libnx to address compatibility issues caused by 21.0.0 firmware update.\n\nThis update only fixes a technical issue in the Switch version; other systems do not need to update. Enjoy!
+save	3dsx	sdmc:/3ds/BlockamokRemix/	save.bin	config.ini	high score	yes	source
+script	BlockamokRemix.3dsx
+step	downloadRelease	file	BlockamokRemix-v.*-3ds\\.zip	output	/BlockamokRemix.zip	repo	Mode8fx/BlockamokRemix
+step	extractFile	file	/BlockamokRemix.zip	input	^3ds/BlockamokRemix/BlockamokRemix.3dsx	output	%3DSX%/BlockamokRemix.3dsx
+step	deleteFile	file	/BlockamokRemix.zip

@@ -1,0 +1,6 @@
+script	SliderPong.3dsx	size	307 KiB
+step	downloadFile	file	https://github.com/CacahueteSansSel/SliderPong/releases/download/v1.0.1/SliderPong.3dsx	output	%3DSX%/SliderPong.3dsx
+script	SliderPong.cia	size	776 KiB
+step	downloadFile	file	https://github.com/CacahueteSansSel/SliderPong/releases/download/v1.0.1/SliderPong.cia	output	/SliderPong.cia
+step	installCia	file	/SliderPong.cia
+step	deleteFile	file	/SliderPong.cia

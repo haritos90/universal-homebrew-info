@@ -1,0 +1,7 @@
+notes	## Added\n- Numerical sorting for filebrowser. Thanks @Ziplashsivery for the suggestion! (#13)\n- Selecting multiple songs using Y button. Thanks @EmbersFlying for the suggestion! (#11)\n- Support for cover art bigger than 1024x1024. Thanks @EmbersFlying for the suggestion! (#10)\n- Toggle setting for playing next song in filebrowser automatically\n\n## Changed\n- **Default button to switch between filebrowser/player from `Y` to `SELECT`** (this can be reverted in settings)\n- Organized settings into foldable menus\n- Dev Debug Screen toggle button from `SELECT` to `SELECT`+`X`
+script	Canary.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/narayanx/Canary3DS/releases/download/v1.3.0/Canary.3dsx	output	%3DSX%/Canary.3dsx
+script	Canary.cia	size	2 MiB
+step	downloadFile	file	https://github.com/narayanx/Canary3DS/releases/download/v1.3.0/Canary.cia	output	/Canary.cia
+step	installCia	file	/Canary.cia
+step	deleteFile	file	/Canary.cia

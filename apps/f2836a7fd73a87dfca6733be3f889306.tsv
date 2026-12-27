@@ -1,0 +1,5 @@
+notes	*August 11, 2023*\n\n*Changelog:*\n\n- Full French & Italian menu support\n\nSpecial thanks to @MattiaTheBest115
+script	Plugin
+step	downloadRelease	file	Release.zip	output	/Release.zip	repo	semaj14/Multi-PokemonFramework
+step	extractFile	file	/Release.zip	input	^luma	output	/luma
+step	deleteFile	file	/Release.zip

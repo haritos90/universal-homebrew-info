@@ -1,0 +1,10 @@
+notes	Yea here are the patches. \nHave fun taking photos and recording videos in peace and quiet.
+script	Install the patch (New 3DS/2DS)
+step	downloadRelease	file	new3ds.ips	includePrereleases	false	output	/luma/titles/0004013000001602/code.ips	repo	TehFridge/ShutTheCamUp
+step	downloadRelease	file	new3ds.ips	includePrereleases	false	output	/luma/sysmodules/0004013000001602.ips	repo	TehFridge/ShutTheCamUp
+script	Install the patch (Old 3DS/2DS)
+step	downloadRelease	file	old3ds.ips	includePrereleases	false	output	/luma/titles/0004013000001602/code.ips	repo	TehFridge/ShutTheCamUp
+step	downloadRelease	file	old3ds.ips	includePrereleases	false	output	/luma/sysmodules/0004013000001602.ips	repo	TehFridge/ShutTheCamUp
+script	Remove the patch (Any)
+step	deleteFile	file	/luma/titles/0004013000001602/code.ips
+step	deleteFile	file	/luma/sysmodules/0004013000001602.ips

@@ -1,0 +1,14 @@
+notes	I have remade the port with the current upstream source code so there is countless bug fixes. \nThe best new feature is limited mod support.\nI have bundled keen 4 and the pre converted mod Keen7 so there is no need to download the files for them yourself.\n\nI hope you all enjoy!
+shot	https://db.universal-team.net/assets/images/screenshots/omnispeak-3ds/gameplay-1.png	Gameplay 1
+shot	https://db.universal-team.net/assets/images/screenshots/omnispeak-3ds/gameplay-2.png	Gameplay 2
+shot	https://db.universal-team.net/assets/images/screenshots/omnispeak-3ds/gameplay-3.png	Gameplay 3
+shot	https://db.universal-team.net/assets/images/screenshots/omnispeak-3ds/title-screen.png	Title screen
+save	3dsx	sdmc:/3ds/OmniSpeak/User/	SAVEGAM*.CK?|CONFIG.CK?		saved games and high scores	yes	source
+script	OmniSpeak-3ds-V1.0.2.3dsx	size	6 MiB
+step	downloadFile	file	https://github.com/RetroGamer02/omnispeak-3ds/releases/download/3ds-V1.0.2/OmniSpeak-3ds.V1.0.2.zip	output	/OmniSpeak-3ds.V1.0.2.zip
+step	extractFile	file	/OmniSpeak-3ds.V1.0.2.zip	input	^OmniSpeak-3ds-V1.0.2.3dsx	output	%3DSX%/OmniSpeak-3ds-V1.0.2.3dsx
+step	deleteFile	file	/OmniSpeak-3ds.V1.0.2.zip
+script	[shareware] Commander Keen 4
+step	downloadFile	file	https://davidgow.net/keen/4keen14.zip	output	4keen14.zip
+step	extractFile	file	/4keen14.zip	input		output	/3ds/OmniSpeak
+step	deleteFile	file	/4keen14.zip

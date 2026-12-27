@@ -1,0 +1,9 @@
+notes	Bugfixes before new GUI rewrite\n\n### Fixed\n- Saving a project after creating a new one overwrites the previously loaded project\n- Channel volume gets stuck when a face-command was active during project loading and does not reset\n- Normalize function labeled incorrectly\n\n### Changed\n- 16Bit stereo wav files are automatically converted to mono during load (8Bit not supported)
+script	Song Files
+step	downloadFile	file	https://raw.githubusercontent.com/gearmo3ds/noisecommander3dsdemo/master/songs/w1_achemar.nsm	output	/nc/tracks/w1_achemar.nsm
+step	downloadFile	file	https://raw.githubusercontent.com/gearmo3ds/noisecommander3dsdemo/master/songs/w3_Al_Dhanab.nsm	output	/nc/tracks/w3_Al_Dhanab.nsm
+step	downloadFile	file	https://raw.githubusercontent.com/gearmo3ds/noisecommander3dsdemo/master/songs/w3_Al_Gieba.nsm	output	/nc/tracks/w3_Al_Gieba.nsm
+script	noisecmdr-v0_1_11-demo.cia	size	1 MiB
+step	downloadFile	file	https://github.com/gearmo3ds/noisecommander3dsdemo/releases/download/0.1.11/noisecmdr-v0_1_11-demo.cia	output	/noisecmdr-v0_1_11-demo.cia
+step	installCia	file	/noisecmdr-v0_1_11-demo.cia
+step	deleteFile	file	/noisecmdr-v0_1_11-demo.cia

@@ -1,0 +1,10 @@
+notes	- Fix crashes when dspfirm.cdc is missing
+shot	https://db.universal-team.net/assets/images/screenshots/ctgp7-savetransfer/1-main-menu.png	1 main menu
+shot	https://db.universal-team.net/assets/images/screenshots/ctgp7-savetransfer/2-transfer.png	2 transfer
+shot	https://db.universal-team.net/assets/images/screenshots/ctgp7-savetransfer/3-cycle-continuation.png	3 cycle continuation
+script	CTGP7SaveTransfer.3dsx	size	728 KiB
+step	downloadFile	file	https://github.com/CyberYoshi64/CTGP7-SaveTransfer/releases/download/v0.4r1/CTGP7SaveTransfer.3dsx	output	%3DSX%/CTGP7SaveTransfer.3dsx
+script	CTGP7SaveTransfer.cia	size	1 MiB
+step	downloadFile	file	https://github.com/CyberYoshi64/CTGP7-SaveTransfer/releases/download/v0.4r1/CTGP7SaveTransfer.cia	output	/CTGP7SaveTransfer.cia
+step	installCia	file	/CTGP7SaveTransfer.cia
+step	deleteFile	file	/CTGP7SaveTransfer.cia

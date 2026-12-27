@@ -1,0 +1,9 @@
+notes	## What's Changed\n* two more algos, user improvements by @JLO64 in https://github.com/memeToasty/3ds_sorting/pull/8\n* added bogo sort by @JLO64 in https://github.com/memeToasty/3ds_sorting/pull/9\n\n## New Contributors\n* @JLO64 made their first contribution in https://github.com/memeToasty/3ds_sorting/pull/8\n\n**Full Changelog**: https://github.com/memeToasty/3ds_sorting/compare/v4.0...v5.0
+shot	https://db.universal-team.net/assets/images/screenshots/3ds-sorting/bar-view.png	Bar view
+shot	https://db.universal-team.net/assets/images/screenshots/3ds-sorting/tree-view.png	Tree view
+script	3ds_sorting.3dsx	size	271 KiB
+step	downloadFile	file	https://github.com/memeToasty/3ds_sorting/releases/download/v5.0/3ds_sorting.3dsx	output	%3DSX%/3ds_sorting.3dsx
+script	3ds_sorting.cia	size	712 KiB
+step	downloadFile	file	https://github.com/memeToasty/3ds_sorting/releases/download/v5.0/3ds_sorting.cia	output	/3ds_sorting.cia
+step	installCia	file	/3ds_sorting.cia
+step	deleteFile	file	/3ds_sorting.cia

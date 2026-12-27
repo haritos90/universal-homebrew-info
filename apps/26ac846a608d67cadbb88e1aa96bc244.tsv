@@ -1,0 +1,10 @@
+before	You will need to copy the assets from your PC copy of the game to "sdmc:/3ds/postal/data". A black screen will appear after the POSTAL logo in the game; you need to press START there.
+notes	Hi everyone! This is a completely new port compared to the old one—please read the updated instructions. If you get a black screen on startup, press Start to continue. I suspect it should work on Old 3DS models, but I don't have one to test it on. Please report any bugs if you find them!
+script	When.the.black.screen.appears.press.START.txt	size	43 Bytes
+step	downloadFile	file	https://github.com/Taifuoguru/Postal-1-3DS/releases/download/1.0.0/When.the.black.screen.appears.press.START.txt	output	/When.the.black.screen.appears.press.START.txt
+script	postal1-3ds.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/Taifuoguru/Postal-1-3DS/releases/download/1.0.0/postal1-3ds.3dsx	output	%3DSX%/postal1-3ds.3dsx
+script	postal1-3ds.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Taifuoguru/Postal-1-3DS/releases/download/1.0.0/postal1-3ds.cia	output	/postal1-3ds.cia
+step	installCia	file	/postal1-3ds.cia
+step	deleteFile	file	/postal1-3ds.cia

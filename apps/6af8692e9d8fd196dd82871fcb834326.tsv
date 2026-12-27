@@ -1,0 +1,12 @@
+notes	Hello! With this new release, I consider the game complete.\nSaving, Themes, Good (enough) controls, Great UI, all is there. There might be a few bugs to fix as people find them, but features are finished.\n\nThis release adds better themes: text color control, and a banner.\nThe different colors of the pieces needed more space on the save so download and run the saveconverter for your OS, otherwise the game will crash when you launch it.\n\nYou can make your own themes simply by changing the colors in the colors.txt, and the images in sprites.png, then find a name for your theme and put the files in /3ds/3ds1010/Themes/<theme name>/
+save	any	sdmc:/3ds/3ds1010/	save.bin		board state and high score	no	source
+script	3ds1010.3dsx	size	441 KiB
+step	downloadFile	file	https://github.com/LiquidFenrir/3ds1010/releases/download/v2.0/3ds1010.zip	output	/3ds1010.zip
+step	extractFile	file	/3ds1010.zip	input	^3ds/3ds1010/3ds1010.3dsx	output	%3DSX%/3ds1010.3dsx
+step	deleteFile	file	/3ds1010.zip
+script	3ds1010.cia	size	441 KiB
+step	downloadFile	file	https://github.com/LiquidFenrir/3ds1010/releases/download/v2.0/3ds1010.zip	output	/3ds1010.zip
+step	extractFile	file	/3ds1010.zip	input	^3ds1010.cia	output	/3ds1010.cia
+step	installCia	file	/3ds1010.cia
+step	deleteFile	file	/3ds1010.cia
+step	deleteFile	file	/3ds1010.zip

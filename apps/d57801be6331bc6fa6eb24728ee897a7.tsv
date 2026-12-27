@@ -1,0 +1,8 @@
+notes	<img width="300" height="300" alt="qr-code(1)" src="https://github.com/user-attachments/assets/5248e907-a998-4006-91da-47edcf4d2a60" />\n\n### Features\n- Added Circle pad support\n- Added L/R button indicators on the top screen\n\n### Bugfixes\n- Brainstorm can now be unlocked, Royal Flush gets recognized properly\n- Fixed Activity tracking, I didn't see @Boxofbiscuits97 pull request, its basically the same thing\n- Fixed the random crashing (i think, I have trouble replicating it)\n- Canio Pareidolia combo now works
+save	any	sdmc:/3ds/save/Balatro3DS/sdmc/	Balatro3DS_settings*.lua|Balatro3DS_run_save_*.lua|Balatro3DS_active_profile.lua	mods/|benchmark|perf_flags_applied.txt	run in progress, settings, unlocks and career stats, profile names	yes	source
+script	Balatro.cia	size	30 MiB
+step	downloadFile	file	https://github.com/idkhan/Balatro3DS/releases/download/v2.0.8-base/Balatro.cia	output	/Balatro.cia
+step	installCia	file	/Balatro.cia
+step	deleteFile	file	/Balatro.cia
+script	Balatro3DS.3dsx	size	17 MiB
+step	downloadFile	file	https://github.com/idkhan/Balatro3DS/releases/download/v2.0.8-base/Balatro3DS.3dsx	output	%3DSX%/Balatro3DS.3dsx

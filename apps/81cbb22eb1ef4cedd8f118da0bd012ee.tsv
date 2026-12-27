@@ -1,0 +1,4 @@
+notes	Codebase was refactored and was introduced Leaderboards for record your points!\n\n## What's Changed\n* Implement 2048 game for Nintendo 3DS with UI and leaderboard by @0rientd in https://github.com/0rientd/2048-port-3ds/pull/2\n* Update game version to 1.1.1 and adjust README badges by @0rientd in https://github.com/0rientd/2048-port-3ds/pull/3\n\n\n**Full Changelog**: https://github.com/0rientd/2048-port-3ds/compare/v1.0.1...v1.1.1
+save	3dsx	sdmc:/3ds/2048-port-3ds/	leaderboard.sav		leaderboard high scores	yes	source
+script	2048-port-3ds.3dsx	size	133 KiB
+step	downloadFile	file	https://github.com/0rientd/2048-port-3ds/releases/download/v1.1.1/2048-port-3ds.3dsx	output	%3DSX%/2048-port-3ds.3dsx

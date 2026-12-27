@@ -1,0 +1,11 @@
+notes	- Fixed 3dsx format\n- Fixed sound output
+script	Xrick.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/nop90/Xrick-3ds/releases/download/v1.0/Xrick_v1.0.zip	output	/Xrick_v1.0.zip
+step	extractFile	file	/Xrick_v1.0.zip	input	^Xrick/Xrick.3dsx	output	%3DSX%/Xrick.3dsx
+step	deleteFile	file	/Xrick_v1.0.zip
+script	Xrick.cia	size	3 MiB
+step	downloadFile	file	https://github.com/nop90/Xrick-3ds/releases/download/v1.0/Xrick_v1.0.zip	output	/Xrick_v1.0.zip
+step	extractFile	file	/Xrick_v1.0.zip	input	^Xrick.cia	output	/Xrick.cia
+step	installCia	file	/Xrick.cia
+step	deleteFile	file	/Xrick.cia
+step	deleteFile	file	/Xrick_v1.0.zip

@@ -1,0 +1,7 @@
+notes	There's quite a lot in this new release, so here we go!\n\nSmall path change (again). the folder at the root of the sd card is now `/SACT` instead of ``/Smash Amiibo Cheat Tool`\n\nCustom bottom screen picture, same format as splashes, goes in `/SACT/scan.bin` \n\nYou can now randomize appdata\n\nYou can now bruteforce appids, that means that you will be able to have compatibility with more games\n\n![SACT 2.0][0]\n\n\n[0]: http://imgur.com/SdKRETo.png
+script	SmashAmiiboCheatTool.3dsx	size	666 KiB
+step	downloadFile	file	https://github.com/SUOlivia/Smash-Amiibo-Cheat-Tool/releases/download/2.0/SmashAmiiboCheatTool.3dsx	output	%3DSX%/SmashAmiiboCheatTool.3dsx
+script	SmashAmiiboCheatTool.cia	size	836 KiB
+step	downloadFile	file	https://github.com/SUOlivia/Smash-Amiibo-Cheat-Tool/releases/download/2.0/SmashAmiiboCheatTool.cia	output	/SmashAmiiboCheatTool.cia
+step	installCia	file	/SmashAmiiboCheatTool.cia
+step	deleteFile	file	/SmashAmiiboCheatTool.cia

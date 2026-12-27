@@ -1,0 +1,10 @@
+notes	# Elli's House — ports v0.1.0 preview\n\nFirst public preview containing the Windows C++, Game Boy Advance, Nintendo 3DS and PSP ports.\n\nThe original Elli's House was created in GameMaker by the Glacial Moon Games team for GameJaaj 7. The original itch.io version was made without AI assistance. Only the later ports contained in this repository were developed with AI assistance.\n\n## Downloads\n\n- `EllisHouse-Windows.zip`: Windows C++ build\n- `EllisHouse-GBA.gba`: Game Boy Advance ROM\n- `EllisHouse-3DSX.zip`: Nintendo 3DS Homebrew Launcher package\n- `EllisHouse-3DS.cia`: Nintendo 3DS CIA\n- `EllisHouse-PSP.zip`: PSP/PSP Go package\n- `EllisHouse-Covers.zip`: user-provided cover artwork converted for EZ-Flash, DS Style and RetroFlow\n- `SHA256SUMS.txt`: integrity hashes\n\nThis is a preview release. Consult the installation guides in the repository before installing console builds.
+save	any	sdmc:/3ds/EllisHouse3DS/	Save.sav		best time and game completed flag	yes	source
+script	EllisHouse-3DS.cia	size	46 MiB
+step	downloadFile	file	https://github.com/glacialmoongames/EllisHouseCpp/releases/download/v0.1.0-port-preview/EllisHouse-3DS.cia	output	/EllisHouse-3DS.cia
+step	installCia	file	/EllisHouse-3DS.cia
+step	deleteFile	file	/EllisHouse-3DS.cia
+script	EllisHouse3DS.3dsx	size	24 MiB
+step	downloadFile	file	https://github.com/glacialmoongames/EllisHouseCpp/releases/download/v0.1.0-port-preview/EllisHouse-3DSX.zip	output	/EllisHouse-3DSX.zip
+step	extractFile	file	/EllisHouse-3DSX.zip	input	^3ds/EllisHouse3DS/EllisHouse3DS.3dsx	output	%3DSX%/EllisHouse3DS.3dsx
+step	deleteFile	file	/EllisHouse-3DSX.zip

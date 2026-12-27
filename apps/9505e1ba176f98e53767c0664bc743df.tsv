@@ -1,0 +1,7 @@
+notes	- Add support for region changed consoles
+script	AzaharArticSetup.3dsx	size	443 KiB
+step	downloadFile	file	https://github.com/azahar-emu/ArticSetupTool/releases/download/v1.0.3/AzaharArticSetup.3dsx	output	%3DSX%/AzaharArticSetup.3dsx
+script	AzaharArticSetup.cia	size	361 KiB
+step	downloadFile	file	https://github.com/azahar-emu/ArticSetupTool/releases/download/v1.0.3/AzaharArticSetup.cia	output	/AzaharArticSetup.cia
+step	installCia	file	/AzaharArticSetup.cia
+step	deleteFile	file	/AzaharArticSetup.cia

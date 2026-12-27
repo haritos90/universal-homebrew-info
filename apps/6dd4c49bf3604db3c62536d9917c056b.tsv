@@ -1,0 +1,7 @@
+notes	HexIsoPath now has local multiplayer, you dont need to pass the console anymore! Press UP on the dpad to be the server (white) or DOWN to be the client (black) (Note: the server has to start before the client can connect)  \nAlso, instructions! Press and hold SELECT to view the basic controls
+script	HexIsoPath.3dsx	size	295 KiB
+step	downloadFile	file	https://github.com/LiquidFenrir/HexIsoPath/releases/download/v1.1.0/HexIsoPath.3dsx	output	%3DSX%/HexIsoPath.3dsx
+script	HexIsoPath.cia	size	600 KiB
+step	downloadFile	file	https://github.com/LiquidFenrir/HexIsoPath/releases/download/v1.1.0/HexIsoPath.cia	output	/HexIsoPath.cia
+step	installCia	file	/HexIsoPath.cia
+step	deleteFile	file	/HexIsoPath.cia

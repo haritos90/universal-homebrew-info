@@ -1,0 +1,7 @@
+notes	## Comet 3.4\n\n- Holding R to peek at the bottom screen now lets you press Left and\n  Right to flip through screenshots without letting go. The previous\n  bottom screen stays up with a small spinner in the corner while the\n  next one loads, and both screens switch to the new screenshot at the\n  same moment\n- Comet now shows your newest 2048 screenshots instead of only the\n  oldest 64, including Nexus3DS date folders\n- Fixed a bug that could cause glitches or crashes once more than 64 DS\n  screenshots had been extracted to the SD card\n- On the More screen, pressing A or tapping an option right after\n  switching screenshots now waits for the new screenshot to finish\n  loading, so it can't act on one that isn't on the top screen yet\n- The DS widescreen stretch no longer briefly shows on the previous\n  screenshot while the next one is loading\n- Thumbnails far from the screen are now released while you scroll, so\n  a big library doesn't use more memory the further you browse\n\n<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/5258fc65-1581-4b7a-aa92-0bebe1b277e0" />
+script	Comet.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/verypedro/Comet/releases/download/v3.4/Comet.3dsx	output	%3DSX%/Comet.3dsx
+script	Comet.cia	size	3 MiB
+step	downloadFile	file	https://github.com/verypedro/Comet/releases/download/v3.4/Comet.cia	output	/Comet.cia
+step	installCia	file	/Comet.cia
+step	deleteFile	file	/Comet.cia

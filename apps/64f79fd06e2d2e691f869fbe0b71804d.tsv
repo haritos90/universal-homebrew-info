@@ -1,0 +1,10 @@
+notes	Major :\n-Rewriting the code to improve readability\n-Adding sounds and music for a better experience\n-New CIA version\n\nMinor fix :\n-The text score size has been increased
+shot	https://db.universal-team.net/assets/images/screenshots/pong-pokemon/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/pong-pokemon/mode-select.png	Mode select
+shot	https://db.universal-team.net/assets/images/screenshots/pong-pokemon/title-screen.png	Title screen
+script	Pong_Pokemon.3dsx	size	37 MiB
+step	downloadFile	file	https://github.com/Sunrase/Pong-Pokemon-3ds/releases/download/4.0/Pong_Pokemon.3dsx	output	%3DSX%/Pong_Pokemon.3dsx
+script	Pong_Pokemon.cia	size	37 MiB
+step	downloadFile	file	https://github.com/Sunrase/Pong-Pokemon-3ds/releases/download/4.0/Pong_Pokemon.cia	output	/Pong_Pokemon.cia
+step	installCia	file	/Pong_Pokemon.cia
+step	deleteFile	file	/Pong_Pokemon.cia

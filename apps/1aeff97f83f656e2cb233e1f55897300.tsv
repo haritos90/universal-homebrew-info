@@ -1,0 +1,12 @@
+notes	- Corrected SFX frequency\n- Some small bug fixed
+save	any	sdmc:/3ds/ZeldaROTH/	roth*.dat|system.dat		saved games, and settings and records in system.dat	yes	source
+script	ZeldaROTH.3dsx	size	42 MiB
+step	downloadFile	file	https://github.com/nop90/ZeldaROTH/releases/download/v1.0.2/ZeldaROTH_3DSX_v1.0.2.zip	output	/ZeldaROTH_3DSX_v1.0.2.zip
+step	extractFile	file	/ZeldaROTH_3DSX_v1.0.2.zip	input	^ZeldaROTH/ZeldaROTH.3dsx	output	%3DSX%/ZeldaROTH.3dsx
+step	deleteFile	file	/ZeldaROTH_3DSX_v1.0.2.zip
+script	ZeldaROTH.cia	size	42 MiB
+step	downloadFile	file	https://github.com/nop90/ZeldaROTH/releases/download/v1.0.2/ZeldaROTH_CIA_v1.0.2.zip	output	/ZeldaROTH_CIA_v1.0.2.zip
+step	extractFile	file	/ZeldaROTH_CIA_v1.0.2.zip	input	^ZeldaROTH.cia	output	/ZeldaROTH.cia
+step	installCia	file	/ZeldaROTH.cia
+step	deleteFile	file	/ZeldaROTH.cia
+step	deleteFile	file	/ZeldaROTH_CIA_v1.0.2.zip

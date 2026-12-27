@@ -1,4 +1,0 @@
-wiki	https://github.com/1Setherson1/Bullets/wiki
-shot	https://db.universal-team.net/assets/images/screenshots/bullets/screenshot.png	Screenshot
-script	Bullets.3dsx	size	119 KiB
-step	downloadFile	file	https://raw.githubusercontent.com/1Setherson1/Bullets/main/Bullets/Bullets.3dsx	output	%3DSX%/Bullets.3dsx

@@ -1,0 +1,5 @@
+notes	For **New 3DS / New 3DS XL / New 2DS XL**.\n\n## Change\n- **Cursor C-stick style is now full manual mining.** A hard C-stick push no longer auto-digs with a tool; blocks only break on ZR. **Spring** style keeps the auto-dig. Weapons still auto-fire in both. Press **ZL** in play to switch; the notice now says which mining mode you're in.\n\nEverything from v0.5.7 is included (sorting with A + D-pad Down, 9999 stacks, world map memory fix).\n\n**Old 3DS / 3DS XL / 2DS?** Use `Terraria3D-Old3DS.3gx` (Old 3DS build v0.8.0, unchanged), renamed to `Terraria3D.3gx` in `SD:/luma/plugins/000400000016A900/`.\n\nVideo: https://youtu.be/o5iRKvXZEcY\n\nMD5 (New 3DS) `044D4EABCC1FB710987EB4CFB0F4118C`
+script	New 3DS
+step	downloadRelease	file	Terraria3D.3gx	output	/luma/plugins/000400000016A900/Terraria3D.3gx	repo	mattvideoproductions/Terraria3D
+script	Old 3DS
+step	downloadRelease	file	Terraria3D-Old3DS.3gx	output	/luma/plugins/000400000016A900/Terraria3D.3gx	repo	mattvideoproductions/Terraria3D

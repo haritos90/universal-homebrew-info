@@ -1,0 +1,2 @@
+script	pandaflow.3dsx	size	666 KiB
+step	downloadFile	file	https://github.com/PandaAkiraNakai/PandaFlow/releases/download/v1.1.0/pandaflow.3dsx	output	%3DSX%/pandaflow.3dsx

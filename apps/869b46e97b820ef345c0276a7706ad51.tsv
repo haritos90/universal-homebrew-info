@@ -1,0 +1,9 @@
+notes	The CIA version will always run in delete-all mode.\n\nIf the 3dsx version is installed with its xml file it will run in single delete mode. If the xml file is not present the 3dsx version will run in delete-all mode.
+script	UpdateSuppressor.3dsx	size	89 KiB
+step	downloadFile	file	https://github.com/GiantBlargg/UpdateSuppressor/releases/download/v0.2.0/UpdateSuppressor-3dsx.zip	output	/UpdateSuppressor-3dsx.zip
+step	extractFile	file	/UpdateSuppressor-3dsx.zip	input	^UpdateSuppressor/UpdateSuppressor.3dsx	output	%3DSX%/UpdateSuppressor.3dsx
+step	deleteFile	file	/UpdateSuppressor-3dsx.zip
+script	UpdateSuppressor.cia	size	544 KiB
+step	downloadFile	file	https://github.com/GiantBlargg/UpdateSuppressor/releases/download/v0.2.0/UpdateSuppressor.cia	output	/UpdateSuppressor.cia
+step	installCia	file	/UpdateSuppressor.cia
+step	deleteFile	file	/UpdateSuppressor.cia

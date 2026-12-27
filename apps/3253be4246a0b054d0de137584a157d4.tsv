@@ -1,0 +1,8 @@
+notes	Fixed scrambler and font.
+shot	https://db.universal-team.net/assets/images/screenshots/cstimer-3ds/timer.png	Timer
+script	CSTimer-3DS.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/Menshion01/CSTimer-3DS/releases/download/1.2.0/CSTimer-3DS.3dsx	output	%3DSX%/CSTimer-3DS.3dsx
+script	cstimer.cia	size	1 MiB
+step	downloadFile	file	https://github.com/Menshion01/CSTimer-3DS/releases/download/1.2.0/cstimer.cia	output	/cstimer.cia
+step	installCia	file	/cstimer.cia
+step	deleteFile	file	/cstimer.cia

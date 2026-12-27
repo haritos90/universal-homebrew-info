@@ -1,0 +1,7 @@
+notes	## What's Changed\n* V1.1 of my homebrew game "SpeedMaze" by @lartodor in https://github.com/lartodor/Nintendo-3DS-SpeedMaze/pull/1\n* Merge pull request #1 from lartodor/V1.1 by @lartodor in https://github.com/lartodor/Nintendo-3DS-SpeedMaze/pull/2\n\n## New Contributors\n* @lartodor made their first contribution in https://github.com/lartodor/Nintendo-3DS-SpeedMaze/pull/1\n\n**Full Changelog**: https://github.com/lartodor/Nintendo-3DS-SpeedMaze/compare/MazeGame...V1.1.0
+script	speedmaze.3dsx	size	148 KiB
+step	downloadFile	file	https://github.com/lartodor/Nintendo-3DS-SpeedMaze/releases/download/V1.1.0/speedmaze.3dsx	output	%3DSX%/speedmaze.3dsx
+script	speedmaze.cia	size	489 KiB
+step	downloadFile	file	https://github.com/lartodor/Nintendo-3DS-SpeedMaze/releases/download/V1.1.0/speedmaze.cia	output	/speedmaze.cia
+step	installCia	file	/speedmaze.cia
+step	deleteFile	file	/speedmaze.cia

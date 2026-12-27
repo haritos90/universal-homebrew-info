@@ -1,0 +1,14 @@
+notes	A quick update adding per-level glue delay.\nBe careful, the config file is different from the previous one.
+save	any	sdmc:/fbwodata/	hiscore.bin	config.cfg|default/	high score for the current configuration	no	source
+script	fbwo.3dsx	size	7 MiB
+step	downloadFile	file	https://github.com/Spaqin/fbwo-3ds/releases/download/v0.4.1/fbwo.v0.4.1.zip	output	/fbwo.v0.4.1.zip
+step	extractFile	file	/fbwo.v0.4.1.zip	input	^3ds/fbwo/fbwo.3dsx	output	%3DSX%/fbwo.3dsx
+step	extractFile	file	/fbwo.v0.4.1.zip	input	^fbwodata/	output	/fbwodata/
+step	deleteFile	file	/fbwo.v0.4.1.zip
+script	fbwo.cia	size	7 MiB
+step	downloadFile	file	https://github.com/Spaqin/fbwo-3ds/releases/download/v0.4.1/fbwo.v0.4.1.zip	output	/fbwo.v0.4.1.zip
+step	extractFile	file	/fbwo.v0.4.1.zip	input	^fbwo.cia	output	/fbwo.cia
+step	installCia	file	/fbwo.cia
+step	deleteFile	file	/fbwo.cia
+step	extractFile	file	/fbwo.v0.4.1.zip	input	^fbwodata/	output	/fbwodata/
+step	deleteFile	file	/fbwo.v0.4.1.zip

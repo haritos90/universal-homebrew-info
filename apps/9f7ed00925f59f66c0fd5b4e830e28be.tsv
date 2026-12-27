@@ -1,0 +1,7 @@
+notes	## What changed\n- Added support for displaying names and playlist covers of personalised Spotify playlists (e.g. daylist, Chill Mix, ...).\n- When you press back, will go to start of song, except if you're already near the start in which case will go to previous song.\n\n**Full Changelog**: https://github.com/avncharlie/spotify3ds/compare/1.5.2...1.5.3
+script	Spotify3DS.3dsx	size	996 KiB
+step	downloadFile	file	https://github.com/avncharlie/spotify3ds/releases/download/1.5.3/Spotify3DS.3dsx	output	%3DSX%/Spotify3DS.3dsx
+script	Spotify3DS.cia	size	763 KiB
+step	downloadFile	file	https://github.com/avncharlie/spotify3ds/releases/download/1.5.3/Spotify3DS.cia	output	/Spotify3DS.cia
+step	installCia	file	/Spotify3DS.cia
+step	deleteFile	file	/Spotify3DS.cia

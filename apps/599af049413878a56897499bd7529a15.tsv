@@ -1,0 +1,9 @@
+notes	Installation for TWLMenu++ users:\n1. Ensure the Virtual Console add-on is installed.\n2. Place `nesDS.nds` in `sd:/_nds/TWiLightMenu/emulators/` (overwriting the existing file, if it exists).\n\nAll changes by @FluBBaOfWard\n\n###  Changelog \n- Fixed FDS support.\n- Updated cpu core (Fixed undocumented NOPs, SHA, SHS, SHX & SHY).\n- Added APU frame (IRQ) emulation.\n- Fixed mapper 30 a bit, started to break out MMC1 code.\n- Fixed mapper 9.\n- Fixed spr collision for 16px high sprites.\n- Refactored Sprite 0 collision and VBlank IRQ.\n- Fixed more with DMC flags/IRQ.
+script	nesDS.cia	size	461 KiB
+step	downloadFile	file	https://github.com/DS-Homebrew/NesDS/releases/download/v2.1/nesDS.cia	output	/nesDS.cia
+step	installCia	file	/nesDS.cia
+step	deleteFile	file	/nesDS.cia
+script	nesDS.dsi	size	447 KiB
+step	downloadFile	file	https://github.com/DS-Homebrew/NesDS/releases/download/v2.1/nesDS.dsi	output	%NDS%/nesDS.dsi
+script	nesDS.nds	size	447 KiB
+step	downloadFile	file	https://github.com/DS-Homebrew/NesDS/releases/download/v2.1/nesDS.nds	output	%NDS%/nesDS.nds

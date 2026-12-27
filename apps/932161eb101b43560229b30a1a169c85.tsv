@@ -1,0 +1,7 @@
+notes	## What's new\n\n- The app's unique ID was changed to avoid conflicts with other titles.\n- Fixed a typo in the README description.
+script	3DS-DNS-Switcher.3dsx	size	205 KiB
+step	downloadFile	file	https://github.com/quatric/3DS-DNS-Switcher/releases/download/v1.1/3DS-DNS-Switcher.3dsx	output	%3DSX%/3DS-DNS-Switcher.3dsx
+script	3DS-DNS-Switcher.cia	size	322 KiB
+step	downloadFile	file	https://github.com/quatric/3DS-DNS-Switcher/releases/download/v1.1/3DS-DNS-Switcher.cia	output	/3DS-DNS-Switcher.cia
+step	installCia	file	/3DS-DNS-Switcher.cia
+step	deleteFile	file	/3DS-DNS-Switcher.cia

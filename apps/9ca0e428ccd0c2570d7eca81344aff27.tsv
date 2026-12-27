@@ -1,0 +1,5 @@
+save	cia	sdmc:/	ccsave.sav		cookies, buildings, upgrades	yes	source
+script	CookieClicker.cia	size	2 MiB
+step	downloadFile	file	https://github.com/Creckeryop/3dsCookieClicker/releases/download/%230022/CookieClicker.cia	output	/CookieClicker.cia
+step	installCia	file	/CookieClicker.cia
+step	deleteFile	file	/CookieClicker.cia

@@ -1,0 +1,7 @@
+notes	**Omni10 v1.1.2**\n\n| File | Path on SD |\n|------|------------|\n| `Omni10.firm` | `sdmc:/luma/payloads/Omni10.firm` |\n| `O10-Inst-Booter.3dsx` | Homebrew Launcher |\n| `O10-Inst-Booter.cia` | FBI / Universal-Updater (if present) |
+script	O10-Inst-Booter.3dsx	size	946 KiB
+step	downloadFile	file	https://github.com/Omni-3DS/Omni10-3DS/releases/download/v1.1.2/O10-Inst-Booter.3dsx	output	%3DSX%/O10-Inst-Booter.3dsx
+script	Omni10.firm	size	35 KiB
+step	downloadFile	file	https://github.com/Omni-3DS/Omni10-3DS/releases/download/v1.1.2/Omni10.firm	output	%FIRM%/Omni10.firm
+script	version.dat	size	6 Bytes
+step	downloadFile	file	https://github.com/Omni-3DS/Omni10-3DS/releases/download/v1.1.2/version.dat	output	/version.dat

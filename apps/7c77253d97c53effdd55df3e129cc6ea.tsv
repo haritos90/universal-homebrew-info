@@ -1,0 +1,7 @@
+notes	## Meteo3DS v1.1.1 — Bug Fixes\n\n### Fixed\n- **Offline:** when an update fails, the app keeps the last forecast and shows when the data is from.\n- **City switch:** the app no longer shows the weather of the previous city while the new one loads.\n- **Pollen and air quality:** places without data now show "n/a" instead of "none".\n- **Hourly graph:** the rain labels no longer overlap the temperature curve.\n- **Settings:** a tap on the top edge of the Credits row now opens the Credits.\n\n### Downloads\n- `Meteo3DS.3dsx` — for use with the Homebrew Launcher\n- `Meteo3DS.cia` — installable via FBI (requires Custom Firmware)
+script	Meteo3DS.3dsx	size	264 KiB
+step	downloadFile	file	https://github.com/xPsycho999/Meteo3DS/releases/download/v1.1.1/Meteo3DS.3dsx	output	%3DSX%/Meteo3DS.3dsx
+script	Meteo3DS.cia	size	508 KiB
+step	downloadFile	file	https://github.com/xPsycho999/Meteo3DS/releases/download/v1.1.1/Meteo3DS.cia	output	/Meteo3DS.cia
+step	installCia	file	/Meteo3DS.cia
+step	deleteFile	file	/Meteo3DS.cia

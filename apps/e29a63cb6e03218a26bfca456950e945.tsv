@@ -1,0 +1,9 @@
+notes	* Support for new Luma3DS Rosalina screenshot filename layout by @piratesephiroth (#8)\n* Windows buildscript by @piratesephiroth (#8, #9, #10)\n* No additional stability
+shot	https://db.universal-team.net/assets/images/screenshots/screenshot-merge/merging.png	Merging
+shot	https://db.universal-team.net/assets/images/screenshots/screenshot-merge/start-screen.png	Start screen
+script	screenshot-merge.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/ihaveamac/screenshot-merge/releases/download/1.4/screenshot-merge.3dsx	output	%3DSX%/screenshot-merge.3dsx
+script	screenshot-merge1.4.cia	size	988 KiB
+step	downloadFile	file	https://github.com/ihaveamac/screenshot-merge/releases/download/1.4/screenshot-merge1.4.cia	output	/screenshot-merge1.4.cia
+step	installCia	file	/screenshot-merge1.4.cia
+step	deleteFile	file	/screenshot-merge1.4.cia

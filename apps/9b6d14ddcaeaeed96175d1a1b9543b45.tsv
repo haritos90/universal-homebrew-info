@@ -1,0 +1,12 @@
+notes	- Fixed CIA Version
+save	any	sdmc:/3ds/GriffonLegend/data/	player*.sav		saved games	yes	source
+script	GriffonLegend.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/nop90/Griffon-Legend-3DS/releases/download/v1.0/GriffonLegend.v1.0.zip	output	/GriffonLegend.v1.0.zip
+step	extractFile	file	/GriffonLegend.v1.0.zip	input	^GriffonLegend.3dsx	output	%3DSX%/GriffonLegend.3dsx
+step	deleteFile	file	/GriffonLegend.v1.0.zip
+script	GriffonLegend.cia	size	4 MiB
+step	downloadFile	file	https://github.com/nop90/Griffon-Legend-3DS/releases/download/v1.0/GriffonLegend.v1.0.zip	output	/GriffonLegend.v1.0.zip
+step	extractFile	file	/GriffonLegend.v1.0.zip	input	^GriffonLegend.cia	output	/GriffonLegend.cia
+step	installCia	file	/GriffonLegend.cia
+step	deleteFile	file	/GriffonLegend.cia
+step	deleteFile	file	/GriffonLegend.v1.0.zip

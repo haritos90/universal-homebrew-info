@@ -1,0 +1,9 @@
+notes	The buttons have gotten a few tweaks to make the app even better!\n\nChanges:\n* Press up or down to change the color of your button.\n* Press left or right to change the style of your button.\n* You can now see how many times you've pressed the button!\n* Press R to reset your score.\n\nJust scan this QR code!\n\n![QR 2.0][0]\n\n\n[0]: https://github.com/trainboy2019/ButtonPresser3DS/blob/master/Button%20QR%20Code%202.png?raw=true
+script	ButtonPresser3DS.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/trainboy2019/ButtonPresser3DS/releases/download/2.0/3ds.zip	output	/3ds.zip
+step	extractFile	file	/3ds.zip	input	^3ds/ButtonPresser3DS.3dsx	output	%3DSX%/ButtonPresser3DS.3dsx
+step	deleteFile	file	/3ds.zip
+script	ButtonPresser3DS.cia	size	2 MiB
+step	downloadFile	file	https://github.com/trainboy2019/ButtonPresser3DS/releases/download/2.0/ButtonPresser3DS.cia	output	/ButtonPresser3DS.cia
+step	installCia	file	/ButtonPresser3DS.cia
+step	deleteFile	file	/ButtonPresser3DS.cia

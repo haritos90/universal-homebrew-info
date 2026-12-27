@@ -1,0 +1,3 @@
+notes	Initial good release. Checks for a lot of different types of firms: b9s, fastboot3DS, and Native Firm. \nChecks both firm partitions too (FIRM0 is the one that's usually booted though).
+script	b9s_check.firm	size	73 KiB
+step	downloadFile	file	https://github.com/zoogie/b9s_check/releases/download/v2.0/b9s_check.firm	output	%FIRM%/b9s_check.firm

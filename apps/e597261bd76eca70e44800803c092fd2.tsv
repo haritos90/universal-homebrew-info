@@ -1,0 +1,7 @@
+notes	**Full Changelog**: https://github.com/RandomMan25XX/atari800-3ds/compare/Version_3DS_0.3.10...Version_3DS_0.4.1
+script	atari800-3ds.3dsx	size	934 KiB
+step	downloadFile	file	https://github.com/RandomMan25XX/atari800-3ds/releases/download/Version_3DS_0.4.1/atari800-3ds.3dsx	output	%3DSX%/atari800-3ds.3dsx
+script	atari800-3ds.cia	size	1 MiB
+step	downloadFile	file	https://github.com/RandomMan25XX/atari800-3ds/releases/download/Version_3DS_0.4.1/atari800-3ds.cia	output	/atari800-3ds.cia
+step	installCia	file	/atari800-3ds.cia
+step	deleteFile	file	/atari800-3ds.cia

@@ -1,0 +1,5 @@
+notes	- Initial Release, check [README][0] for details.\n\n[0]: README.md
+shot	https://db.universal-team.net/assets/images/screenshots/yet-another-mario-kart-clone-3ds/gameplay.png	Gameplay
+shot	https://db.universal-team.net/assets/images/screenshots/yet-another-mario-kart-clone-3ds/reversed-camera.png	Reversed camera
+script	YAMKC_3DS.3dsx	size	6 MiB
+step	downloadFile	file	https://github.com/PabloMK7/YAMKC_3DS/releases/download/v0.2/YAMKC_3DS.3dsx	output	%3DSX%/YAMKC_3DS.3dsx

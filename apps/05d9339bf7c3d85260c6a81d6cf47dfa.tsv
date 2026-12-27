@@ -1,0 +1,7 @@
+notes	- fixed a bug where the player would get stuck when a new level is generated
+script	[prerelease] RanGen_3DS.3dsx	size	156 KiB	type	prerelease
+step	downloadFile	file	https://github.com/ashbit06/RanGen-3DS/releases/download/v0.1.1-alpha/RanGen_3DS.3dsx	output	%3DSX%/RanGen_3DS.3dsx
+script	[prerelease] RanGen_3DS.cia	size	348 KiB	type	prerelease
+step	downloadFile	file	https://github.com/ashbit06/RanGen-3DS/releases/download/v0.1.1-alpha/RanGen_3DS.cia	output	/RanGen_3DS.cia
+step	installCia	file	/RanGen_3DS.cia
+step	deleteFile	file	/RanGen_3DS.cia

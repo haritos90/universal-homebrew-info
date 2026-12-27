@@ -1,0 +1,13 @@
+notes	- Added support to save battery-backed RAM for CD games\n- Fixed problems with games that show parts of the previous screens at the left/right edges\n- Added support for cheats.\n- Added configuration for region selection between (Default, US, Europe, Japan)
+script	picodrive_3ds.3dsx
+step	downloadRelease	file	picodrive_3ds.*\\.zip	output	/picodrive_3ds.zip	repo	bubble2k16/picodrive_3ds
+step	extractFile	file	/picodrive_3ds.zip	input	^picodrive_3ds.3dsx	output	%3DSX%/picodrive_3ds.3dsx
+step	extractFile	file	/picodrive_3ds.zip	input	^picodrive_3ds_top.png	output	/3ds/picodrive_3ds/picodrive_3ds_top.png
+step	deleteFile	file	/picodrive_3ds.zip
+script	picodrive_3ds.cia
+step	downloadRelease	file	picodrive_3ds.*\\.zip	output	/picodrive_3ds.zip	repo	bubble2k16/picodrive_3ds
+step	extractFile	file	/picodrive_3ds.zip	input	^picodrive_3ds.cia	output	/picodrive_3ds.cia
+step	extractFile	file	/picodrive_3ds.zip	input	^picodrive_3ds_top.png	output	/3ds/picodrive_3ds/picodrive_3ds_top.png
+step	installCia	file	/picodrive_3ds.cia
+step	deleteFile	file	/picodrive_3ds.cia
+step	deleteFile	file	/picodrive_3ds.zip
