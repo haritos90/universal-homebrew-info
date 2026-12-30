@@ -1,0 +1,10 @@
+notes	## What's new\n- Luma3DS splashes: the app now asks before turning on splashes in Luma3DS's settings, instead of changing them on its own.\n- Background music is now off by default, and is turned off once for existing settings. It can be turned back on in Settings.\n\n**Full Changelog**: https://github.com/ThemezerNX/Themezer-3DS/compare/v1.4.0...v1.4.1
+shot	https://db.universal-team.net/assets/images/screenshots/themezer-3ds/badges.png	Badges
+shot	https://db.universal-team.net/assets/images/screenshots/themezer-3ds/splashes.png	Splashes
+shot	https://db.universal-team.net/assets/images/screenshots/themezer-3ds/themes.png	Themes
+script	themezer-3ds.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/ThemezerNX/Themezer-3DS/releases/download/v1.4.1/themezer-3ds.3dsx	output	%3DSX%/themezer-3ds.3dsx
+script	themezer-3ds.cia	size	3 MiB
+step	downloadFile	file	https://github.com/ThemezerNX/Themezer-3DS/releases/download/v1.4.1/themezer-3ds.cia	output	/themezer-3ds.cia
+step	installCia	file	/themezer-3ds.cia
+step	deleteFile	file	/themezer-3ds.cia
