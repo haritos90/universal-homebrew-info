@@ -1,0 +1,9 @@
+notes	## New\n- **Unused soil goes back to grass.** Tilled soil with nothing planted on it for 2 nights turns back into grass. Planting a crop resets the count.\n\n## Docs\n- README: step-by-step sound setup (DSP1 via QR code) and more no-sound troubleshooting.\n\n**Full Changelog**: https://github.com/jonatasfernandespimenta/PocketFarm3DS/compare/v1.3.0...v1.3.1\n\n Generated with [Claude Code][0]\n\n\n[0]: https://claude.com/claude-code
+shot	https://db.universal-team.net/assets/images/screenshots/pocketfarm/factory.png	Factory
+shot	https://db.universal-team.net/assets/images/screenshots/pocketfarm/farm.png	Farm
+script	PocketFarm.3dsx	size	8 MiB
+step	downloadFile	file	https://github.com/jonatasfernandespimenta/PocketFarm3DS/releases/download/v1.3.1/PocketFarm.3dsx	output	%3DSX%/PocketFarm.3dsx
+script	PocketFarm.cia	size	8 MiB
+step	downloadFile	file	https://github.com/jonatasfernandespimenta/PocketFarm3DS/releases/download/v1.3.1/PocketFarm.cia	output	/PocketFarm.cia
+step	installCia	file	/PocketFarm.cia
+step	deleteFile	file	/PocketFarm.cia
