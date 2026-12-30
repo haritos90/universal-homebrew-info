@@ -1,0 +1,7 @@
+notes	## Що нового\n\n- **Список гортається на екран.** Натискайте `→` і `←` на хрестовині, щоб перегорнути каталог одразу на цілий екран ігор. `↑` і `↓`, як і раніше, ходять по одній грі, а `L` і `R` перемикають вкладки.\n\n## Встановлення\n\n- **[Universal-Updater][0]** — знайдіть «3DS UA Hub» і виберіть файл `.cia`. Нова версія з'являється там за кілька годин після релізу.\n- **QR-код** — у FBI відкрийте **Remote Install → Scan QR Code** і наведіть камеру консолі на код:\n\n  <img src="https://raw.githubusercontent.com/BolgarMaxym97/3ds-ua-hub/main/docs/qr/3ds-ua-hub-1.4.1.png" alt="QR-код для встановлення 3DS UA Hub 1.4.1 через FBI" width="260">\n\n- **`3ds-ua-hub-1.4.1.cia`** — скопіюйте на SD-карту й встановіть через FBI поверх попередньої версії.\n- **`3ds-ua-hub.3dsx`** — для Homebrew Launcher: покладіть у `SD:/3ds/`.\n\nПотрібна Luma3DS v8.0 або новіша (для патчів) і Wi-Fi.\n\n\n[0]: https://github.com/Universal-Team/Universal-Updater
+script	3ds-ua-hub-1.4.1.cia	size	1 MiB
+step	downloadFile	file	https://github.com/BolgarMaxym97/3ds-ua-hub/releases/download/v1.4.1/3ds-ua-hub-1.4.1.cia	output	/3ds-ua-hub-1.4.1.cia
+step	installCia	file	/3ds-ua-hub-1.4.1.cia
+step	deleteFile	file	/3ds-ua-hub-1.4.1.cia
+script	3ds-ua-hub.3dsx	size	1 MiB
+step	downloadFile	file	https://github.com/BolgarMaxym97/3ds-ua-hub/releases/download/v1.4.1/3ds-ua-hub.3dsx	output	%3DSX%/3ds-ua-hub.3dsx
