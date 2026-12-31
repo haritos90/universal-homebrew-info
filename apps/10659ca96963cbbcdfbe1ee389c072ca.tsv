@@ -1,0 +1,12 @@
+notes	## What's Changed\n* Release v0.4.0: GPU/RAM metrics, LAN discovery, Pomodoro cycles, Desk Mode, KUMO boot logo by @Just-a-Spider in https://github.com/Just-a-Spider/SysMon/pull/11\n\n\n**Full Changelog**: https://github.com/Just-a-Spider/SysMon/compare/v0.3.6...v0.4.0
+shot	https://db.universal-team.net/assets/images/screenshots/sysmon/sysmon.png	Sysmon
+script	SHA256SUMS.txt	size	559 Bytes
+step	downloadFile	file	https://github.com/Just-a-Spider/SysMon/releases/download/v0.4.0/SHA256SUMS.txt	output	/SHA256SUMS.txt
+script	sysmon-3ds.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/Just-a-Spider/SysMon/releases/download/v0.4.0/sysmon-3ds.3dsx	output	%3DSX%/sysmon-3ds.3dsx
+script	sysmon-3ds.cia	size	4 MiB
+step	downloadFile	file	https://github.com/Just-a-Spider/SysMon/releases/download/v0.4.0/sysmon-3ds.cia	output	/sysmon-3ds.cia
+step	installCia	file	/sysmon-3ds.cia
+step	deleteFile	file	/sysmon-3ds.cia
+script	sysmon-server-0.4.0-1_amd64.deb	size	4 MiB
+step	downloadFile	file	https://github.com/Just-a-Spider/SysMon/releases/download/v0.4.0/sysmon-server-0.4.0-1_amd64.deb	output	/sysmon-server-0.4.0-1_amd64.deb

@@ -1,0 +1,14 @@
+notes	![QR code for the v1.1.17 CIA][0]\n\n<!-- nsa-notes -->\n## What's new\n\n- Menus and lists move much more smoothly, most of all on an Old 3DS or 2DS: up to twice as many frames per second or more.\n- Store: the filter has Universal-DB's new categories, so games, tools and ports show up where they belong again.\n- Store: with 3D on, pictures no longer have a strip on each side.\n- The info button in the corner no longer repeats its sound while you hold it.\n- If the network stops answering, NSA no longer freezes: it tells you, and you can still turn the FTP and web servers off, go to HOME or leave. The servers come back by themselves when the network does.\n\n<!-- /nsa-notes -->\n\n## Downloads\n\n- [NSA-v1.1.17.cia][1]\n- [NSA-v1.1.17.3dsx][2]\n\nInstalls as its own title, next to upstream FBI. Based on [Steveice10/FBI][3] 2.6.1.\n\n## Changelog\n\n- PLAN: v1.1.17, and the tests on both consoles (e035c52)\n- Release notes for v1.1.17 (3b50d76)\n- Log why the local wireless did not start (0784e1e)\n- A network that does not answer no longer freezes the console (#75) (b83218a)\n- Ignore button readings that stopped; log a direction held for long (98e7d50)\n- PLAN: the pictures' strip and the info button's sound (3fb460b)\n- Store pictures: no strip at the sides in 3D; one sound for a held info button (ca59308)\n- Wait for the banner's picture before reading it (6281d21)\n- Prepare a frame while the GPU draws the one before (#83) (1b641b7)\n- Store: Universal-DB's new categories (d872fd0)\n- Draw the interface in far fewer GPU calls (#83) (93784c0)\n\n\n[0]: https://github.com/tinaut1986/NSA/releases/download/v1.1.17/QR-v1.1.17.png\n[1]: https://github.com/tinaut1986/NSA/releases/download/v1.1.17/NSA-v1.1.17.cia\n[2]: https://github.com/tinaut1986/NSA/releases/download/v1.1.17/NSA-v1.1.17.3dsx\n[3]: https://github.com/Steveice10/FBI
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/files.png	Files
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/receive-3ds.png	Receive 3ds
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/store.png	Store
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/theme-home.png	Theme home
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/titles-grid.png	Titles grid
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/utilities.png	Utilities
+script	NSA-v1.1.17.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.17/NSA-v1.1.17.3dsx	output	%3DSX%/NSA-v1.1.17.3dsx
+script	NSA-v1.1.17.cia	size	3 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.17/NSA-v1.1.17.cia	output	/NSA-v1.1.17.cia
+step	installCia	file	/NSA-v1.1.17.cia
+step	deleteFile	file	/NSA-v1.1.17.cia
