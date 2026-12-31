@@ -4,6 +4,7 @@ name	added	ids	repository
 3D Pinball - Space Cadet	2022-05-05	21A39	github.com/maikelchan/spacecadetpinball
 3DEins	2020-06-17	43600	github.com/universal-team/3deins
 3DElf	2020-10-06	43593	github.com/supersaiyajinstackz/3delf
+3DS AI Agent Tool	2026-12-31	A1C01	github.com/mgeuddlyii/3ds-ai-agent-tool
 3DS Alarming Clock	2026-08-05	AC10C	github.com/jocc3d/3ds-alarming-clock
 3DS Button Tester	2025-12-14	FF3FF	github.com/thecoolesttone/3ds-button-test
 3DS Donut	2025-12-14	E98BA	github.com/buggem/3ds-donut
@@ -87,6 +88,7 @@ Blockamok Remix	2025-07-21	3F18B	github.com/mode8fx/blockamokremix
 Booru3DS	2026-09-25	E2B97	github.com/misakii-p/booru3ds
 BootNTR	2020-06-28	EB000|EB300	github.com/nanquitas/bootntr
 Bottomless Block Barrage	2020-06-28	B0B1B	github.com/tricksterguy/bottomless-block-barrage
+BreadBox	2026-12-31	B0B0B	github.com/breadchaser/breadbox
 Breakup Simulator Portable	2024-08-18		github.com/dangerbites/breakupsimulator3ds
 Bugdom	2025-05-10		github.com/carrotcreamsoup/bugdom
 Bullets	2024-08-18		
@@ -176,6 +178,7 @@ Hackertyper3DS	2026-07-04	BDB	github.com/badluma/hackertyper3ds
 Halo Renewed Solitude	2024-07-19	371EB	github.com/arcadejumpers/renewedsolitude3ds
 Halo Revamped	2021-02-23	371EB	github.com/collinscripter/revamped3ds
 Hax0r	2020-06-28	D39A	github.com/turtlep/hax0r
+Hermes 3DS	2026-12-31	F4E3D	github.com/rndaom/hermes3ds
 HexIsoPath	2020-06-28	58316	github.com/liquidfenrir/hexisopath
 Hive Strike	2026-12-15	56526	
 HokakuCTR	2022-03-29		github.com/pretendonetwork/hokakuctr
@@ -328,8 +331,10 @@ Terraria3D	2026-11-26		github.com/mattvideoproductions/terraria3d
 The Pirate Launcher	2024-03-04		github.com/alexyo21/the-pirate-launcher
 TheXTech	2024-12-09		github.com/thextech/thextech
 Themezer-3DS	2026-12-30	C7E20	github.com/themezernx/themezer-3ds
+Themora-3DS_Theme_Downloader	2026-12-31	C7E3B	github.com/ronokopl/themora-3ds
 Time Trials Revamped	2026-07-13		github.com/mainexploit/mk7-tt-revamp
 TinyVNC	2022-04-13	C2433	github.com/badda71/tinyvnc
+Tomodachi Life Save Editor	2026-12-31	F8C30	github.com/kiyoshithekidd/tomodachilife_3ds_saveeditor
 Tor3ds	2026-06-08	F77C	github.com/dislopik/tor3ds
 Touch Keys	2025-12-14	544B	github.com/lumarigames/touch-keys
 Tougelike	2026-11-11	F7A3C	github.com/njlent/tougelike-3ds-pub
@@ -383,6 +388,7 @@ easyrpgdlre	2020-06-28	A544	github.com/gnmmarechal/easyrpgdlre
 emerald-online-3ds	2026-09-25		
 fMSX3DS	2024-08-18	736E4	github.com/tomiokah01/fmsx3ds
 faketik	2020-12-07		github.com/ihaveamac/faketik
+flow3ds	2026-12-31	F7D31	github.com/xpxcd-14/flow3ds
 freeciv3ds	2026-07-17		github.com/xpsycho999/freeciv3ds
 fsv3ds	2026-08-20		github.com/bruce303lee/fsv3ds
 ftpd	2020-06-28	BEEF5	github.com/mtheall/ftpd
@@ -394,6 +400,7 @@ kavita-3ds	2026-04-12	F8C31	github.com/ellio86/kavita-3ds
 lynx3ds	2026-08-06	30C1C	github.com/peterwarrington/lynx3ds
 mGBA	2020-06-28	1A1E	github.com/mgba-emu/mgba
 mario-kart-64-3ds	2026-09-25	5A270	github.com/estebanpdn/mario-kart-64-3ds
+n3v-player	2026-12-31	E3A71	github.com/kingarthurthe10th-ops/n3v-player
 ndsForwarder	2021-04-16		github.com/volkanturkut/ndsforwarder
 nesDS	2020-06-19		github.com/ds-homebrew/nesds
 nintendo-anime-channel-revival	2026-06-06		github.com/grp-ttdu08/nintendo-anime-channel-revival
@@ -414,6 +421,7 @@ scummvm	2024-08-18	FF321
 smw3ds	2026-12-15	F53D0	github.com/vibemonkey999/smw3ds
 spotify3ds	2026-09-25	3E1BA	github.com/avncharlie/spotify3ds
 talk with okelote	2026-09-25		codeberg.org/igor360/talk-with-okelote
+th06-3ds	2026-12-31	F7060	github.com/itspoofy/th06-3ds
 th06-3ds-native	2026-11-24	AFFF	github.com/faveing2/th06-3ds-native
 tikSweep	2020-06-28	A8BF	github.com/dantheman827/tiksweep
 topos_3ds-video-player	2026-04-26	EC2B3	github.com/mockmodular/topos_3ds-video-player

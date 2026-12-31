@@ -1,0 +1,12 @@
+notes	**Most people: download USERS-PLEASE-INSTALL-N3VPlayer.zip** below, unzip it and run **install_to_3ds.bat** (it walks you through installing on your 3DS and includes the video converter). If you just want the app file: **N3VPlayer.cia** (install with FBI) or **N3VPlayer.3dsx** (Homebrew Launcher).\n\n**New layout: things you touch are on the touch screen.**\n- The file list is now on the **bottom (touch) screen**. Drag it with the stylus to scroll; flick it and it glides. Tap a video to select it and tap it again to play (A works too).\n- The **top screen** shows a big preview of the selected video with its length and size.\n- **Back** and **From PC** sit in a bar at the top of the touch screen.\n- **Choose your PC** uses the same layout: your saved addresses on the touch screen, the selected one shown large on top, with **Back** and **Remove** in the bar.\n\n**Fixes:** the greyed-out Back button at the SD card no longer looks patchy.\n\nTested on a real 3DS. The converter is unchanged.
+shot	https://db.universal-team.net/assets/images/screenshots/n3v-player/choose-your-pc.png	Choose your pc
+shot	https://db.universal-team.net/assets/images/screenshots/n3v-player/download-from-pc.png	Download from pc
+shot	https://db.universal-team.net/assets/images/screenshots/n3v-player/file-list.png	File list
+shot	https://db.universal-team.net/assets/images/screenshots/n3v-player/player.png	Player
+shot	https://db.universal-team.net/assets/images/screenshots/n3v-player/welcome.png	Welcome
+script	N3VPlayer.3dsx	size	260 KiB
+step	downloadFile	file	https://github.com/kingarthurthe10th-ops/n3v-player/releases/download/v1.6.0/N3VPlayer.3dsx	output	%3DSX%/N3VPlayer.3dsx
+script	N3VPlayer.cia	size	370 KiB
+step	downloadFile	file	https://github.com/kingarthurthe10th-ops/n3v-player/releases/download/v1.6.0/N3VPlayer.cia	output	/N3VPlayer.cia
+step	installCia	file	/N3VPlayer.cia
+step	deleteFile	file	/N3VPlayer.cia

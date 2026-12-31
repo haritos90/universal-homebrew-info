@@ -1,0 +1,7 @@
+notes	- Details page: move between all the buttons with the D-pad or Circle Pad, and press the one in the ring with A. No touch needed.\n- Tag picker: tags that are on are filled with your accent colour and have a tick, the cursor no longer hides the tag, and it shows how many tags are on.
+script	Themora.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/ronokopl/Themora-3DS/releases/download/v2.5.1/Themora.3dsx	output	%3DSX%/Themora.3dsx
+script	Themora.cia	size	1 MiB
+step	downloadFile	file	https://github.com/ronokopl/Themora-3DS/releases/download/v2.5.1/Themora.cia	output	/Themora.cia
+step	installCia	file	/Themora.cia
+step	deleteFile	file	/Themora.cia

@@ -1,0 +1,7 @@
+notes	## v0.9.6.1 (public beta)\n\n- Many PlayStation and some Game Boy Advance games run faster on Old 3DS, and motion looks smoother.\n- PlayStation Rewind on New 3DS reaches much further back and keeps games at full speed. A short hitch about once a second remains.\n- Settings can apply to one game or to a whole system.\n- Search your collection, pick your own box art, and read larger, sharper text.\n\n### Good to know\n\n- Coming from 0.9.5: BreadBox moves your saves into their new folders in the background. This can take a while on a full card. You can play meanwhile, and nothing is lost.\n- Going back to 0.9.6 keeps only the first 1,024 games in your play history and the first 1,024 in Favorites.\n- Demanding games can still run slowly on Old 3DS.\n\n[Everything that changed][0]\n\nInstall with FBI by scanning the QR code (Remote Install → Scan QR Code), or download **BreadBox.cia**. **BreadBox.3dsx** is for the Homebrew Launcher.\n\n![Install BreadBox][1]\n\n\n[0]: https://github.com/BreadChaser/BreadBox/blob/v0.9.6.1/CHANGELOG.md\n[1]: https://raw.githubusercontent.com/BreadChaser/BreadBox/main/docs/qr-install.png
+script	BreadBox.3dsx	size	18 MiB
+step	downloadFile	file	https://github.com/BreadChaser/BreadBox/releases/download/v0.9.6.1/BreadBox.3dsx	output	%3DSX%/BreadBox.3dsx
+script	BreadBox.cia	size	19 MiB
+step	downloadFile	file	https://github.com/BreadChaser/BreadBox/releases/download/v0.9.6.1/BreadBox.cia	output	/BreadBox.cia
+step	installCia	file	/BreadBox.cia
+step	deleteFile	file	/BreadBox.cia

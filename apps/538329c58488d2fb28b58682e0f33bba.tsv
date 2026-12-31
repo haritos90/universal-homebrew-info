@@ -1,0 +1,7 @@
+notes	Talk to your Hermes Agent from a Nintendo 3DS.\n\n## What's new\n\nA plugin fix. The app is 0.3.3 with the new version number.\n\n**Plugin**\n\n- On a Hermes older than 0.23.3 run from a source checkout without being installed, the plugin failed to start while it looked up Hermes' version. It now leaves the version out instead.\n\n## Install\n\n- **App:** install `hermes3ds.cia` with FBI, or put `hermes3ds.3dsx` in `/3ds/` and start it from the Homebrew Launcher.\n- **Plugin:** see the [README][0]. If you use bots, update the plugin copy in each profile too.\n\nFull list: [CHANGELOG.md][1].\n\n\n[0]: https://github.com/rndaom/Hermes3DS#install\n[1]: https://github.com/rndaom/Hermes3DS/blob/main/CHANGELOG.md
+script	hermes3ds.3dsx	size	5 MiB
+step	downloadFile	file	https://github.com/rndaom/Hermes3DS/releases/download/v0.3.4/hermes3ds.3dsx	output	%3DSX%/hermes3ds.3dsx
+script	hermes3ds.cia	size	5 MiB
+step	downloadFile	file	https://github.com/rndaom/Hermes3DS/releases/download/v0.3.4/hermes3ds.cia	output	/hermes3ds.cia
+step	installCia	file	/hermes3ds.cia
+step	deleteFile	file	/hermes3ds.cia

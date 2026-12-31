@@ -1,0 +1,7 @@
+notes	This update brings new accessibility features, improved controls, additional customization options, and gameplay improvements!\n\n### New Features\n- Added Color Labels (can be enabled in settings. default = off).\n- Circle Pad Support: Navigate menus using the Circle Pad.\n- Touch for Next Level.\n- Added support for 8x8 and 9x9 time trials.\n- Added "Holiday Gift" color palette.\n\n### Improvements\n\n- Added a remaining days counter to Weekly Puzzles.\n- Updated board colors to match level pack groups.\n- Improved the appearance of Daily Puzzle level buttons.\n- Updated board colors for Daily and Weekly Puzzles.\n\n### Downloads\n- flowfree3ds.3dsx\n- flowfree3ds.cia
+script	flowfree3ds.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/xpxcd-14/flow3ds/releases/download/v1.1.0/flowfree3ds.3dsx	output	%3DSX%/flowfree3ds.3dsx
+script	flowfree3ds.cia	size	2 MiB
+step	downloadFile	file	https://github.com/xpxcd-14/flow3ds/releases/download/v1.1.0/flowfree3ds.cia	output	/flowfree3ds.cia
+step	installCia	file	/flowfree3ds.cia
+step	deleteFile	file	/flowfree3ds.cia

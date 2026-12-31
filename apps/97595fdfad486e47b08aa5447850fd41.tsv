@@ -1,5 +1,0 @@
-notes	﻿**What's New?**\n\n- Showcase Museum (BETA) in games list\n- Circle Pad Pro support\n- Japanese XLs show as LL\n- New room list buttons\n- Pretendo detection fixes\n- Fixed Games button on fast taps\n- Updates are found sooner\n- Dates are right when the clock is wrong\n- Bugfixes
-script	PictoRelay.cia	size	8 MiB
-step	downloadFile	file	https://github.com/ShinMikite/PictoRelay-3DS/releases/download/v1.7.11/PictoRelay.cia	output	/PictoRelay.cia
-step	installCia	file	/PictoRelay.cia
-step	deleteFile	file	/PictoRelay.cia

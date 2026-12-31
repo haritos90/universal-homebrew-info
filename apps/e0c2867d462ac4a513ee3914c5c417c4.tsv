@@ -1,0 +1,6 @@
+script	TomodachiLife_3DS_SaveEditor.3dsx	size	762 KiB
+step	downloadFile	file	https://github.com/kiyoshithekidd/TomodachiLife_3DS_SaveEditor/releases/download/v1.2.4/TomodachiLife_3DS_SaveEditor.3dsx	output	%3DSX%/TomodachiLife_3DS_SaveEditor.3dsx
+script	TomodachiLife_3DS_SaveEditor.cia	size	1020 KiB
+step	downloadFile	file	https://github.com/kiyoshithekidd/TomodachiLife_3DS_SaveEditor/releases/download/v1.2.4/TomodachiLife_3DS_SaveEditor.cia	output	/TomodachiLife_3DS_SaveEditor.cia
+step	installCia	file	/TomodachiLife_3DS_SaveEditor.cia
+step	deleteFile	file	/TomodachiLife_3DS_SaveEditor.cia
