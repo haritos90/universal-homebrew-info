@@ -5,6 +5,7 @@ name	added	ids	repository
 3DEins	2020-06-17	43600	github.com/universal-team/3deins
 3DElf	2020-10-06	43593	github.com/supersaiyajinstackz/3delf
 3DS AI Agent Tool	2026-12-31	A1C01	github.com/mgeuddlyii/3ds-ai-agent-tool
+3DS Achievements	2026-12-31	AC410	github.com/liamtrader43/3ds-achievements
 3DS Alarming Clock	2026-08-05	AC10C	github.com/jocc3d/3ds-alarming-clock
 3DS Button Tester	2025-12-14	FF3FF	github.com/thecoolesttone/3ds-button-test
 3DS Donut	2025-12-14	E98BA	github.com/buggem/3ds-donut
@@ -38,6 +39,7 @@ name	added	ids	repository
 3DVier	2020-06-17	43597	github.com/universal-team/3dvier
 3DWEB	2024-08-18	7548	github.com/wlhq/3dweb
 3DZwei	2020-07-19	43598	github.com/universal-team/3dzwei
+3Decks	2026-12-31	F3D3C	github.com/romualdyt/3decks
 3DiceRoller	2025-12-14	9372	github.com/t0xid/3diceroller
 3d-platformer	2026-06-09		github.com/tikman420/3d-platformer
 3dBBS	2026-08-05	3DBB5	github.com/hmderdoc/3dbbs
@@ -52,7 +54,7 @@ name	added	ids	repository
 3dsCookieClicker	2020-06-28	F23F	github.com/creckeryop/3dscookieclicker
 3dsDL	2026-11-30	3D5D1	github.com/ankushkun/3dsdl
 3dsDirStat	2026-11-30	FD150	github.com/phibonacci/3dsdirstat
-3dslibris	2026-03-23	3D51B	github.com/riglegit/3dslibris
+3dslibris	2026-03-23	3D51B|3D51C	github.com/riglegit/3dslibris
 AAhead Unofficial Telegram	2026-09-25	7E1E6	github.com/memetrix/telegram-3ds
 Able Atelier 3DS	2026-03-22		github.com/ghaztly97/able-atelier-3ds
 Alolan CTRPluginFramework	2026-06-25		github.com/biometrix76/alolanctrpluginframework
@@ -110,6 +112,7 @@ CaptureAssistant	2020-06-28	6862	github.com/itsdeidara/captureassistant
 ChatGPT3DS	2023-09-26		github.com/carsonkompon/chatgpt3ds
 ChatNow	2026-09-30	BA436	github.com/jamesrhg/chatnow
 Checkpoint	2025-04-18	BCFFF	github.com/bernardogiordano/checkpoint
+Cinnamon	2026-12-31	1929	github.com/project-sunshine-native/cinnamon-runner
 Cirrus	2026-09-27	D40D3	github.com/samtendonetwork/cirrus
 Citrahold-3DS	2024-08-18	FF3FE	github.com/regimensocial/citrahold-3ds
 ClassiCube	2024-12-09	5115D|CCBE	
@@ -140,6 +143,7 @@ Demo-Reset	2020-07-16	74560	github.com/npxtobi/demo-reset
 DevilutionX	2021-10-09	3F395	github.com/diasurgical/devilutionx
 Dingplay-chat-3DS	2026-09-25	D1A6	github.com/sonalpt/dingplay-chat-3ds
 Donkey Kong 64 3D	2026-11-26	F534E	github.com/oneup03/donkey-kong-64-3d
+Doom 64 3DS	2026-12-31	D643D	github.com/computer-freak-2004/doom64-3ds
 Doors-3DS	2026-03-19	D0075	github.com/doors-3ds-development-team/doors-3ds
 DrawAttack	2020-06-28	7718	github.com/cruel/drawattack
 DualPlex	2026-09-25	EE300	github.com/thoughts3rased/dualplex
@@ -171,6 +175,7 @@ Geometry Dash 3DS	2026-06-22	BB41C	github.com/alefunky/gd3ds
 GitHub3DS	2026-04-12	F133D	
 GodMode9	2020-09-29		github.com/d0k3/godmode9
 GodMode9i	2020-07-19		github.com/ds-homebrew/godmode9i
+Goemon 64: Recompiled 3D	2026-12-31	F564E	github.com/oneup03/goemon64recomp3d
 GraphCalc3DS	2020-06-28	F7183	github.com/flarn2006/graphcalc3ds
 GridLauncher	2026-06-04		github.com/superdubious-smalllabs/gridlauncher
 Griffon-Legend-3DS	2020-06-28	9980	github.com/nop90/griffon-legend-3ds
@@ -190,11 +195,14 @@ Indigo	2026-11-24		github.com/ewanc26/indigo
 J's Numeric Calculator	2026-12-06	F4A1C	github.com/jaludex/3ds-jnumcalc
 JKSM	2020-06-28	2C232	github.com/j-d-k/jksm
 LEGO Island	2025-11-24	76E7E	github.com/isledecomp/isle-portable
+Leaf Menu	2026-12-31		github.com/redshyguy/leaf-menu
 LeafEdit	2020-06-17	43921	github.com/universal-team/leafedit
 LeafEdit-Pattern-Editor	2020-09-07	43421	github.com/supersaiyajinstackz/leafedit-pattern-editor
+Legend of Doom 3DS	2026-12-31	5A2D1	github.com/tinaut1986/legend-of-doom-3ds
 Level256 Installer	2025-07-21	25602	github.com/tekito-256/level256-installer
 LimePlayer3DS	2020-10-17	EDA06	github.com/oreo639/limeplayer3ds
 Line for 3DS	2021-05-04	EC950	github.com/core-2-extreme/line_for_3ds
+Linux with wifi	2026-12-31		github.com/kristhedog/3ds-linux-wifi
 LocalSend3DS	2026-09-25	F5D53	github.com/thevalmarch/localsend3ds
 Ludo3DS	2020-10-14	43595	github.com/supersaiyajinstackz/ludo3ds
 Luma3DS	2020-10-17		github.com/lumateam/luma3ds
@@ -211,14 +219,17 @@ Maps for Nintendo 3DS	2026-04-23	FD34B	github.com/oldhimaster1/3ds-google-maps
 Mars	2024-08-18	2321	github.com/botrandomness/mars3ds
 Mensinger 3DS	2026-09-25	F8005	github.com/gabxriel/mensinger3ds-backend
 Meteo3DS	2026-06-21	F2C5A	github.com/xpsycho999/meteo3ds
+Metroid Zero Mission 3DS	2026-12-31	1986	github.com/tinaut1986/mzm
 Minecraft3D	2026-11-27		github.com/mattvideoproductions/minecraft3d
 Minicraft3DS	2026-09-25		github.com/kalilugu/minicraft3ds
+Minish Cap 3DS	2026-12-31	5A22E	github.com/tinaut1986/zelda-tmc-3ds
 ModMoon	2020-06-28	A73A	github.com/swiftloke/modmoon
 Moonlight Streaming Client	2024-03-18	3600	github.com/zoeyjodon/moonlight-n3ds
 Multi-Pokémon Framework	2024-03-04		github.com/semaj14/multi-pokemonframework
 Multidownload	2020-06-28	1030	github.com/hax0kartik/multidownload
 N3DS Weather	2026-09-25	4E4A3	
 NFCheckRem	2024-08-18		
+NSA	2026-12-31	FB1A0	github.com/tinaut1986/nsa
 NTR Launcher	2021-06-10		github.com/apachethunder/ntr_launcher
 NTR-HR	2024-12-09	EB000	github.com/xzn/ntr-hr
 Nazi Zombies: Portable	2022-11-27		github.com/nzp-team/nzportable
@@ -302,6 +313,7 @@ Sonic 1 / 2	2021-03-13	479B|479C	github.com/jeffrulz/sonic-1-2-2013-decompilatio
 Sonic Adventure 3DS	2026-12-26	FF35E	github.com/ethanb100/sarecomp3ds
 Sonic CD	2021-02-16	72F03	github.com/voxel9/sonic-cd-11-3ds-redux
 Sonic Mania	2022-11-13	308200|3082	github.com/saturnsh2x2/rsdkv5-decompilation
+Sonic Mania 3DS	2026-12-31	5A230	github.com/tinaut1986/rsdkv5-decompilation
 Sonic Robo Blast 2	2023-11-20	F0042	github.com/mazmazz/srb2
 Space Invaders	2025-12-14		github.com/constantinzpher/space-invaders-3ds
 SpecializeMii	2020-06-28	F3D99	github.com/phijor/specializemii
@@ -311,6 +323,7 @@ StarCruiser7	2022-12-11		github.com/dotmizi/starcruiser7
 StreaMu	2026-04-12	FF3D1	github.com/imissuuuu/streamu
 Stuff	2020-06-28	7153	github.com/zoogie/stuff
 SuDokuL	2025-07-21	E3942	github.com/mode8fx/sudokul
+Super Metroid 3DS	2026-12-31	7E8E5	github.com/tinaut1986/sm-3ds
 Super Photo Studio	2023-08-13	52504	github.com/rocketrobz/superallstarphotostudio
 Super-Haxagon	2020-06-28	99AA	github.com/redtopper/super-haxagon
 SuperML	2025-12-12	3F9AD	github.com/charlesaverill/superml
@@ -351,9 +364,11 @@ VConV	2025-03-23	11A87	github.com/lxfly2000/vconv
 VN3DS	2026-12-16	F7D53	github.com/pedro8b/vn3ds
 Vapecord-ACHHD-Plugin	2026-04-26		github.com/redshyguy/vapecord-achhd-plugin
 Vapecord-ACNL-Plugin	2020-10-17		github.com/redshyguy/vapecord-acnl-plugin
+Vaporwave Rush	2026-12-31	56525	
 Video player for 3DS	2021-04-21	EC600	github.com/core-2-extreme/video_player_for_3ds
 VirtuaNES	2020-06-28	384A	github.com/bubble2k16/emus3ds
 VirtuaNES Download Play	2026-08-20		github.com/b00t3r/emus3ds-download-play
+WAWIctrl	2026-12-31	F0A01	github.com/soka575-wawa/wawictrl
 WITB_3D	2020-06-28	FAC2C	github.com/manurocker95/witb_3d
 Whats3DS	2026-12-15	F37D2	github.com/kaykcaputo/whats3ds
 WifiManager	2020-06-28	5DC9	github.com/zakary2841/wifimanager
@@ -370,6 +385,7 @@ ZeldaOLB	2020-06-28	9973	github.com/nop90/zeldaolb
 ZeldaPicross	2020-06-28	9981	github.com/nop90/zeldapicross
 ZeldaROTH	2020-06-28	9972	github.com/nop90/zeldaroth
 ZeldaROTH 1.0.3 beta	2020-12-30	9972	github.com/vargaviktor/zeldaroth
+ani3ds	2026-12-31	A3D51	github.com/affemitwaffe091/ani3ds
 aurorachat-3ds	2026-02-08	1AC2	github.com/googtendo/aurorachat-3ds
 b9s_check	2022-05-25		github.com/zoogie/b9s_check
 blargSpc	2025-12-14		github.com/discostewsm/blargspc
@@ -403,6 +419,7 @@ mario-kart-64-3ds	2026-09-25	5A270	github.com/estebanpdn/mario-kart-64-3ds
 n3v-player	2026-12-31	E3A71	github.com/kingarthurthe10th-ops/n3v-player
 ndsForwarder	2021-04-16		github.com/volkanturkut/ndsforwarder
 nesDS	2020-06-19		github.com/ds-homebrew/nesds
+netsurf-3ds	2026-12-31	FD3FF	github.com/coderman64/netsurf-3ds
 nintendo-anime-channel-revival	2026-06-06		github.com/grp-ttdu08/nintendo-anime-channel-revival
 open_agb_firm	2020-09-29		
 openbor-3ds	2020-06-28	B043D	github.com/mrhuu/openbor-3ds
@@ -415,9 +432,11 @@ r3Ddragon	2020-06-28	FE7CB	github.com/mrdanielps/r3ddragon
 ravimid	2020-06-28	A55C1	github.com/hoksy/ravimid
 red-viper	2024-03-04	FE7CB	github.com/skyfloogle/red-viper
 rehid	2021-03-25	DF10	github.com/hax0kartik/rehid
+romm3ds	2026-12-31	F17E	github.com/owenlejeune/romm3ds
 save-data-copy-tool	2022-09-25		github.com/ihaveamac/save-data-copy-tool
 screenshot-merge	2020-06-28	F0ACC	github.com/ihaveamac/screenshot-merge
 scummvm	2024-08-18	FF321	
+seance	2026-12-31	5EACE	github.com/patausx/seance
 smw3ds	2026-12-15	F53D0	github.com/vibemonkey999/smw3ds
 spotify3ds	2026-09-25	3E1BA	github.com/avncharlie/spotify3ds
 talk with okelote	2026-09-25		codeberg.org/igor360/talk-with-okelote

@@ -1,5 +1,0 @@
-notes	﻿**What's New?**\n\n- ALL CAPS messages shout in the museum\n- Rainbow names in the museum\n- See how many people are in the museum\n- Museum keyboard stays open after sending\n- Supporters screen in the museum lobby\n- Drawing of the Day in the museum lobby\n- VIP Gallery in the Grand Hall\n- Draw together on the Grand Hall mural\n- Search the museum by artist\n- Paintings load much faster\n- Bugfixes
-script	PictoRelay.cia	size	13 MiB
-step	downloadFile	file	https://github.com/ShinMikite/PictoRelay-3DS/releases/download/v1.7.12/PictoRelay.cia	output	/PictoRelay.cia
-step	installCia	file	/PictoRelay.cia
-step	deleteFile	file	/PictoRelay.cia

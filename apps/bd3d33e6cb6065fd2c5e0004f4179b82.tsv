@@ -1,0 +1,8 @@
+shot	https://db.universal-team.net/assets/images/screenshots/vaporwave-rush/game-over.png	Game over
+shot	https://db.universal-team.net/assets/images/screenshots/vaporwave-rush/gameplay.png	Gameplay
+script	vaporwave_rush.3dsx	size	23 MiB
+step	downloadFile	file	https://zadenz.com/downloads/vaporwave_rush.3dsx	output	%3DSX%/vaporwave_rush.3dsx
+script	vaporwave_rush.cia	size	21 MiB
+step	downloadFile	file	https://zadenz.com/downloads/vaporwave_rush.cia	output	/vaporwave_rush.cia
+step	installCia	file	/vaporwave_rush.cia
+step	deleteFile	file	/vaporwave_rush.cia

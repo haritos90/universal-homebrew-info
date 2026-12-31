@@ -1,0 +1,8 @@
+before	You must provide your own dump of the US version of the game at: sdmc:/3ds/Goemon64/mnsg.us.z64
+notes	Built from abb70c7 (abb70c7)\n\n### Nintendo 3DS\n\nScan with FBI (Remote Install > Scan QR Code) to install the CIA:\n\n![QR code for the 3DS CIA][0]\n\nFor the Homebrew Launcher: the zip, or Goemon64.3dsx alone (in sdmc:/3ds/Goemon64/ or sdmc:/3ds/). The README has the details.\n\n\n[0]: https://github.com/oneup03/Goemon64Recomp3D/releases/download/rolling/Goemon64Recompiled3D-3ds-QR.png
+script	Goemon64.3dsx	size	8 MiB
+step	downloadFile	file	https://github.com/oneup03/Goemon64Recomp3D/releases/download/rolling/Goemon64.3dsx	output	%3DSX%/Goemon64.3dsx
+script	Goemon64Recompiled3D-3ds.cia	size	5 MiB
+step	downloadFile	file	https://github.com/oneup03/Goemon64Recomp3D/releases/download/rolling/Goemon64Recompiled3D-3ds.cia	output	/Goemon64Recompiled3D-3ds.cia
+step	installCia	file	/Goemon64Recompiled3D-3ds.cia
+step	deleteFile	file	/Goemon64Recompiled3D-3ds.cia

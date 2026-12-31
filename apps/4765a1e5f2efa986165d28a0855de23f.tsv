@@ -1,0 +1,7 @@
+notes	**Full Changelog**: https://github.com/owenlejeune/romm3ds/compare/v0.2.0...v0.3.0
+script	romm3ds.3dsx	size	2 MiB
+step	downloadFile	file	https://github.com/owenlejeune/romm3ds/releases/download/v0.3.0/romm3ds.3dsx	output	%3DSX%/romm3ds.3dsx
+script	romm3ds.cia	size	1 MiB
+step	downloadFile	file	https://github.com/owenlejeune/romm3ds/releases/download/v0.3.0/romm3ds.cia	output	/romm3ds.cia
+step	installCia	file	/romm3ds.cia
+step	deleteFile	file	/romm3ds.cia

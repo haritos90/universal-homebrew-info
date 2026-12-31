@@ -1,0 +1,20 @@
+notes	![QR code for the v1.1.13 CIA][0]\n\n<!-- nsa-notes -->\n## What's new\n\n- System, Hardware tests, Microphone and speakers (new): see what the microphone hears, record a few seconds and listen to them, and play a tone on each speaker.\n- System, Hardware tests, LEDs (new): see each LED your console has go through its colours. The wireless and charging ones are only explained: the console drives them itself.\n- Files: a button in the title bar shows the folder as a grid of icons, and SELECT changes the size. The filter stays on L.\n- Web page: Files now works like a computer's file explorer: double click, dragging, right click, keyboard, sortable columns, shortcuts on the left and a preview on the right.\n- Web page: uploading a file that already exists asks whether to replace it, keep both or skip it; before, it was replaced without asking.\n- Web page: the menu and Files' shortcuts fold to their icons, and a folder dragged onto the shortcuts stays there.\n\n<!-- /nsa-notes -->\n\n## Downloads\n\n- [NSA-v1.1.13.cia][1]\n- [NSA-v1.1.13.3dsx][2]\n\nInstalls as its own title, next to upstream FBI. Based on [Steveice10/FBI][3] 2.6.1.\n\n## Changelog\n\n- Release notes for v1.1.13 (140ecbf)\n- Guide: the web page's Files, sending what is ticked, and the LEDs (0f8e0a4)\n- LED test: the wireless LED is only explained (326a0cd)\n- Hardware tests: microphone, speakers and LEDs (2b3e30b)\n- Web page: the shortcuts fold to their icons (652e6ef)\n- Web page: folders dragged onto the shortcuts, and arrows at the top (f1110c6)\n- Web page: the menu folds to its icons, and Files' shortcuts hide (4aa7987)\n- README: the explorer's line goes with the web page (e92fbcc)\n- Web page: Files as a computer's file explorer (b385b9d)\n- Windows zip: a second build no longer fails on the old NSA.zip (9578d78)\n- Files: a grid of icons, with each item's name (b7e227c)\n\n\n[0]: https://github.com/tinaut1986/NSA/releases/download/v1.1.13/QR-v1.1.13.png\n[1]: https://github.com/tinaut1986/NSA/releases/download/v1.1.13/NSA-v1.1.13.cia\n[2]: https://github.com/tinaut1986/NSA/releases/download/v1.1.13/NSA-v1.1.13.3dsx\n[3]: https://github.com/Steveice10/FBI
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/files.png	Files
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/receive-3ds.png	Receive 3ds
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/store.png	Store
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/theme-home.png	Theme home
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/titles-grid.png	Titles grid
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/utilities.png	Utilities
+script	NSA-v1.1.13.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.13/NSA-v1.1.13.3dsx	output	%3DSX%/NSA-v1.1.13.3dsx
+script	NSA-v1.1.13.cia	size	3 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.13/NSA-v1.1.13.cia	output	/NSA-v1.1.13.cia
+step	installCia	file	/NSA-v1.1.13.cia
+step	deleteFile	file	/NSA-v1.1.13.cia
+script	[prerelease] NSA-v1.1.15.3dsx	size	4 MiB	type	prerelease
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.15/NSA-v1.1.15.3dsx	output	%3DSX%/NSA-v1.1.15.3dsx
+script	[prerelease] NSA-v1.1.15.cia	size	3 MiB	type	prerelease
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.15/NSA-v1.1.15.cia	output	/NSA-v1.1.15.cia
+step	installCia	file	/NSA-v1.1.15.cia
+step	deleteFile	file	/NSA-v1.1.15.cia

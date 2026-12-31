@@ -1,0 +1,11 @@
+notes	**seance** — a modular sequencer and live instrument for Nintendo 3DS.\n\nfirst public alpha release.\n\n### what's inside\n- **33 modules** across four 6-slot audio chains: synthesis, sampling, microphone & live resampling, granular, spectral stretch (`PAUL`), decaying tape loops (`ROT`), generative sample notes (`RULE`), coupled oscillators (`PENT`), scratch/hold (`SCRT`) and effects\n- **8 sigils** (hand-drawn and generated LFOs / envelope followers) with tempo sync and modulation routing\n- **4-track, 64-step, 8-bank sequencer** with project scales, parameter locks, slices and flow curves\n- **live performance**: 4-channel mixer, A/B scenes, bank transitions, 16-card order, bounce and WAV export\n- **built-in demo projects** and a saved-project library\n\n### install\n- **CIA (HOME Menu):** install `seance.cia` with FBI\n- **3DSX (Homebrew Launcher):** copy `seance.3dsx` to `sdmc:/3ds/seance/seance.3dsx`\n\nrequires dumped DSP firmware (`sdmc:/3ds/dspfirm.cdc`).\n\n### notes\n- **Old 3DS has not been tested**; performance on older models is unknown.\n- dense patches can exceed the audio budget even on New 3DS.\n\nsee [GUIDE.md][0] for controls and the full module reference. licensed under [GPL-3.0-or-later][1].\n\n[0]: https://github.com/patausx/seance/blob/v0.1.0-alpha.1/GUIDE.md\n[1]: https://github.com/patausx/seance/blob/v0.1.0-alpha.1/LICENSE
+shot	https://db.universal-team.net/assets/images/screenshots/seance/patch-table.png	Patch table
+shot	https://db.universal-team.net/assets/images/screenshots/seance/performance-mixer.png	Performance mixer
+shot	https://db.universal-team.net/assets/images/screenshots/seance/sequencer.png	Sequencer
+shot	https://db.universal-team.net/assets/images/screenshots/seance/sigils.png	Sigils
+script	seance.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/patausx/seance/releases/download/v0.1.0-alpha.1/seance.3dsx	output	%3DSX%/seance.3dsx
+script	seance.cia	size	3 MiB
+step	downloadFile	file	https://github.com/patausx/seance/releases/download/v0.1.0-alpha.1/seance.cia	output	/seance.cia
+step	installCia	file	/seance.cia
+step	deleteFile	file	/seance.cia

@@ -1,0 +1,11 @@
+notes	## Changelog\nThere are a few updates in this release:\n1. **RomFS Support** - resources will now be loaded from the app's own RomFS instead of from `/share/netsurf` on your SD card, meaning no more confusing zipfile extraction!\n2. **CIA support** - NetSurf now has two CIA builds - `nsfb.cia` is the normal browser, while `nsfb_himem.cia` uses the 3DS's extended memory mode, allowing NetSurf to use 80MB of memory instead of 64MB, at the cost of longer boot times.\n\n## QR Download Link\nUse this QR code to install via FBI:\n\n<img width="220" height="220" alt="nsfb_cia_download_qr" src="https://github.com/user-attachments/assets/eb57f5ed-98b4-475a-970f-fb1e74674a49" />
+script	nsfb.3dsx	size	19 MiB
+step	downloadFile	file	https://github.com/coderman64/netsurf-3ds/releases/download/v0.03/nsfb.3dsx	output	%3DSX%/nsfb.3dsx
+script	nsfb.cia	size	18 MiB
+step	downloadFile	file	https://github.com/coderman64/netsurf-3ds/releases/download/v0.03/nsfb.cia	output	/nsfb.cia
+step	installCia	file	/nsfb.cia
+step	deleteFile	file	/nsfb.cia
+script	nsfb_himem.cia	size	18 MiB
+step	downloadFile	file	https://github.com/coderman64/netsurf-3ds/releases/download/v0.03/nsfb_himem.cia	output	/nsfb_himem.cia
+step	installCia	file	/nsfb_himem.cia
+step	deleteFile	file	/nsfb_himem.cia
