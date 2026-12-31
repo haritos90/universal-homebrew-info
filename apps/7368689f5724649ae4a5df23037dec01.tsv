@@ -1,0 +1,14 @@
+notes	![QR code for the v1.1.16 CIA][0]\n\n<!-- nsa-notes -->\n## What's new\n\n- Files: "Delete contents" and "Delete folder" are no longer in the menu that X opens, which acts on the folder you are in, not on the highlighted one. To delete a folder, hold A on it.\n- Files: before deleting a folder, the question shows its path and how many files and folders it holds.\n- Button remapping: in games that support the Circle Pad Pro (such as Luigi's Mansion or Majora's Mask 3D), rules for the C-Stick work from the start, without going to HOME first. If you already use it, open Button remapping once and restart the console.\n\n<!-- /nsa-notes -->\n\n## Downloads\n\n- [NSA-v1.1.16.cia][1]\n- [NSA-v1.1.16.3dsx][2]\n\nInstalls as its own title, next to upstream FBI. Based on [Steveice10/FBI][3] 2.6.1.\n\n## Changelog\n\n- Release notes for v1.1.16; the folder deletes tried on the console (#82) (701d033)\n- PLAN: Tomodachi Life shows that games no longer notice the clock sync (#59) (eff5be9)\n- PLAN: Animal Crossing does not tell apart the two ways of setting the clock (#59) (2578021)\n- Files: don't delete the open folder from X, and say what a delete removes (#82) (f068c3e)\n- Plan: C-Stick rules in Circle Pad Pro games (#68) (c780946)\n- Button remapping: C-Stick rules and HOME in Circle Pad Pro games (#68) (228f096)\n\n\n[0]: https://github.com/tinaut1986/NSA/releases/download/v1.1.16/QR-v1.1.16.png\n[1]: https://github.com/tinaut1986/NSA/releases/download/v1.1.16/NSA-v1.1.16.cia\n[2]: https://github.com/tinaut1986/NSA/releases/download/v1.1.16/NSA-v1.1.16.3dsx\n[3]: https://github.com/Steveice10/FBI
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/files.png	Files
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/receive-3ds.png	Receive 3ds
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/store.png	Store
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/theme-home.png	Theme home
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/titles-grid.png	Titles grid
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/utilities.png	Utilities
+script	NSA-v1.1.16.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.16/NSA-v1.1.16.3dsx	output	%3DSX%/NSA-v1.1.16.3dsx
+script	NSA-v1.1.16.cia	size	3 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.16/NSA-v1.1.16.cia	output	/NSA-v1.1.16.cia
+step	installCia	file	/NSA-v1.1.16.cia
+step	deleteFile	file	/NSA-v1.1.16.cia

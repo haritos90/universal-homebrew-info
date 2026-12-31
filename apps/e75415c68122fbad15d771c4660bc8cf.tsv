@@ -4,6 +4,8 @@ shot	https://db.universal-team.net/assets/images/screenshots/doom-64-3ds/1_lvl1.
 shot	https://db.universal-team.net/assets/images/screenshots/doom-64-3ds/2_lvl13.png	2_lvl13
 shot	https://db.universal-team.net/assets/images/screenshots/doom-64-3ds/3_lvl4_menu.png	3_lvl4_menu
 shot	https://db.universal-team.net/assets/images/screenshots/doom-64-3ds/4_lvl23_menu.png	4_lvl23_menu
+shot	https://db.universal-team.net/assets/images/screenshots/doom-64-3ds/5_lvl34.png	5_lvl34
+shot	https://db.universal-team.net/assets/images/screenshots/doom-64-3ds/6_lvl37.png	6_lvl37
 script	doom64.3dsx
 step	downloadRelease	file	doom64-3ds-v.*\\.zip	output	/doom64-3ds.zip	repo	Computer-Freak-2004/doom64-3ds
 step	extractFile	file	/doom64-3ds.zip	input	^3ds/doom64/doom64.3dsx	output	%3DSX%/doom64.3dsx
