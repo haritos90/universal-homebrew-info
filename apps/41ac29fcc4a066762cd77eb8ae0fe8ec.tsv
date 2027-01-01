@@ -1,7 +1,0 @@
-wiki	https://project-sunshine-native.github.io/website/
-before	To play your games, you must visit the preprocessor website at https://project-sunshine-native.github.io/website/patcher.html to preprocess your game assets. Then, put the 3DS folder in the zip provided on your SD root. Enjoy!
-notes	# CInnamon Launcher has been updated to v1.08!\n\n**What's changed?**\n- MASSIVE performance boost throughout all of Chapter 2 on Old and New 3DS, locked 30 on New 3DS and 27-30 FPS on o3ds (with half resolution)\n- Fix parallax in DELTARUNE Chapter 1's cliffs showing incorrect\n- Fix arrow in the bloxxer rearrange act being HUGE\n- MUCH better performance on Chapter 5, n3ds reaches 30fps in most areas while o3ds does still struggle (but it is playable start to finish and enjoyable.)\n\nHave fun!
-script	cinnamon.cia	size	5 MiB
-step	downloadFile	file	https://github.com/Project-Sunshine-Native/cinnamon-runner/releases/download/v1.08/cinnamon.cia	output	/cinnamon.cia
-step	installCia	file	/cinnamon.cia
-step	deleteFile	file	/cinnamon.cia

@@ -1,0 +1,14 @@
+notes	![QR code for the v1.1.18 CIA][0]\n\n<!-- nsa-notes -->\n## What's new\n\n- Installs from a link on an Old 3DS or 2DS are fast again: v1.1.15 to v1.1.17 had made them more than twice as slow.\n- Installing is faster on every console, most of all over FTP or from the web page: up to a third less time.\n- If another app already has the title ID of the one you are installing, NSA shows you both and asks before replacing it.\n- If the replaced app has save data, a copy is kept in /nsa/saves/ and the new app starts without it.\n\n<!-- /nsa-notes -->\n\n## Downloads\n\n- [NSA-v1.1.18.cia][1]\n- [NSA-v1.1.18.3dsx][2]\n\nInstalls as its own title, next to upstream FBI. Based on [Steveice10/FBI][3] 2.6.1.\n\n## Changelog\n\n- Release notes for v1.1.18 (024ae79b)\n- Plan: installs measured against 3DSDrop and FBI-cia-bridge (#72) (8aa69de0)\n- Installs: no CRC of every byte, which made a 2DS three times slower from links (#72) (589a6e08)\n- Install in 1 MB blocks, with a deeper queue for downloads over one connection (#72) (9f8aa40e)\n- PLAN: the title ID question is merged (#78) (99367ce4)\n- Delete a replaced app that has a save first, so the new one does not get it (#78) (65100e17)\n- Ask before installing over another app with the same title ID (#78) (dac928b5)\n\n\n[0]: https://github.com/tinaut1986/NSA/releases/download/v1.1.18/QR-v1.1.18.png\n[1]: https://github.com/tinaut1986/NSA/releases/download/v1.1.18/NSA-v1.1.18.cia\n[2]: https://github.com/tinaut1986/NSA/releases/download/v1.1.18/NSA-v1.1.18.3dsx\n[3]: https://github.com/Steveice10/FBI
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/files.png	Files
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/receive-3ds.png	Receive 3ds
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/store.png	Store
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/theme-home.png	Theme home
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/titles-grid.png	Titles grid
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/utilities.png	Utilities
+script	NSA-v1.1.18.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.18/NSA-v1.1.18.3dsx	output	%3DSX%/NSA-v1.1.18.3dsx
+script	NSA-v1.1.18.cia	size	3 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.18/NSA-v1.1.18.cia	output	/NSA-v1.1.18.cia
+step	installCia	file	/NSA-v1.1.18.cia
+step	deleteFile	file	/NSA-v1.1.18.cia

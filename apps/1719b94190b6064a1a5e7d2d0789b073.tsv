@@ -1,0 +1,5 @@
+notes	-improves framerate to 67fps\n-better chat quality, better everything!\n-improved UI, email restore password support, cool  improvements quality of lfe yeah!\n-miis are cooler now
+script	ChatNow.cia	size	61 MiB
+step	downloadFile	file	https://github.com/jamesrhg/chatnow/releases/download/v1.0.5/ChatNow.cia	output	/ChatNow.cia
+step	installCia	file	/ChatNow.cia
+step	deleteFile	file	/ChatNow.cia

@@ -1,0 +1,7 @@
+wiki	https://project-sunshine-native.github.io/website/
+before	To play your games, you must visit the preprocessor website at https://project-sunshine-native.github.io/website/patcher.html to preprocess your game assets. Then, put the 3DS folder in the zip provided on your SD root. Enjoy!
+notes	# Cinnamon Launcher has been updated to v1.09!\n\n**What's changed?**\n\n- There is now a experimental Stereoscopic 3D mode that assigns 3D depth values based off of GameMaker object depth values. \n*This may have unforseen issues with rendering, and somethings may look incorrect. It may also make your game run slower because every object is rendered twice. If it runs slower, try turning resolution to half.*\n\nHave fun!\n(Flowery fight looks great with it btw)
+script	cinnamon.cia	size	5 MiB
+step	downloadFile	file	https://github.com/Project-Sunshine-Native/cinnamon-runner/releases/download/v1.09/cinnamon.cia	output	/cinnamon.cia
+step	installCia	file	/cinnamon.cia
+step	deleteFile	file	/cinnamon.cia
