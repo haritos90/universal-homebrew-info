@@ -1,0 +1,8 @@
+notes	## What's new?\n- Now disables forced JACK redirection in app, allowing beep alarm to be played while sleep mode\n- Allow streetpass state in sleep mode\n\n## Changes\n- Disabled HOME menu button, read comment at <a href="https://github.com/FelixHomebrew/CtrAlarmo/blob/1.1.0/source/main.c#L39">main.c:39</a> to know more\n\n## Fixes\n- Exception occured sometimes on alarm shut with Power/Wireless LEDs blink enabled\n- Exception occured often on shut beep melody, due to a misuse of waveBuf
+shot	https://db.universal-team.net/assets/images/screenshots/ctr-alarmo/main.png	Main
+script	CtrAlarmo.3dsx	size	1 MiB
+step	downloadFile	file	https://codeberg.org/FelixHomebrew/CtrAlarmo/releases/download/1.1.0/CtrAlarmo.3dsx	output	%3DSX%/CtrAlarmo.3dsx
+script	CtrAlarmo.cia	size	1 MiB
+step	downloadFile	file	https://codeberg.org/FelixHomebrew/CtrAlarmo/releases/download/1.1.0/CtrAlarmo.cia	output	/CtrAlarmo.cia
+step	installCia	file	/CtrAlarmo.cia
+step	deleteFile	file	/CtrAlarmo.cia

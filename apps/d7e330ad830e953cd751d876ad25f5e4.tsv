@@ -1,0 +1,7 @@
+notes	Initial release: Browse and see content of BOSS tasks
+script	boss-tool.3dsx	size	1 MiB
+step	downloadFile	file	https://codeberg.org/Sorunome/bosstool/releases/download/v0.1.0/boss-tool.3dsx	output	%3DSX%/boss-tool.3dsx
+script	boss-tool.cia	size	1 MiB
+step	downloadFile	file	https://codeberg.org/Sorunome/bosstool/releases/download/v0.1.0/boss-tool.cia	output	/boss-tool.cia
+step	installCia	file	/boss-tool.cia
+step	deleteFile	file	/boss-tool.cia
