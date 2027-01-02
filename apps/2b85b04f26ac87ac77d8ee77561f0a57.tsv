@@ -1,0 +1,9 @@
+notes	- Read Blowfish init from ARM7 BIOS\n- Improve FIFO comunication
+script	mpr-connect.cia	size	109 KiB
+step	downloadFile	file	https://github.com/taxicat1/mpr-connect/releases/download/1.2/mpr-connect.cia	output	/mpr-connect.cia
+step	installCia	file	/mpr-connect.cia
+step	deleteFile	file	/mpr-connect.cia
+script	mpr-connect.dsi	size	95 KiB
+step	downloadFile	file	https://github.com/taxicat1/mpr-connect/releases/download/1.2/mpr-connect.dsi	output	%NDS%/mpr-connect.dsi
+script	mpr-connect.nds	size	95 KiB
+step	downloadFile	file	https://github.com/taxicat1/mpr-connect/releases/download/1.2/mpr-connect.nds	output	%NDS%/mpr-connect.nds
