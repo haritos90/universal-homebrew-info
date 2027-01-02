@@ -1,0 +1,14 @@
+notes	![QR code for the v1.1.19 CIA][0]\n\n<!-- nsa-notes -->\n## What's new\n\n- Deleting a ticket now says which one it is and what happens without it. A system ticket warns you and asks a second time.\n- "Delete unused tickets" shows how many there are before you accept.\n- With the HOME theme, sliding down the second question about a system title deleted it. Now it cancels.\n- The web page no longer deletes several system titles at once: they are deleted one by one, on the console.\n- The console's own titles and tickets show their name, not only an ID.\n- The selection no longer moves by itself while Tickets, Titles, Extra data or Mods load.\n\n<!-- /nsa-notes -->\n\n## Downloads\n\n- [NSA-v1.1.19.cia][1]\n- [NSA-v1.1.19.3dsx][2]\n\nInstalls as its own title, next to upstream FBI. Based on [Steveice10/FBI][3] 2.6.1.\n\n## Changelog\n\n- Release notes for v1.1.19 (72832a82)\n- PLAN: the focus that moved by itself while a list loaded (ed23218e)\n- Lists: the focus no longer runs on by itself while titles load (71f7bc82)\n- PLAN: the ticket questions and the system titles' names, tried on the New 3DS XL (c77b3ce7)\n- System titles whose banner says "???" take the table's name too (9ba93617)\n- The console's own titles have names: "Infrared (ir)" and not only an ID (db5ed740)\n- Web page: titles of the console's own are not deleted together with others (1ca17d94)\n- The second question before deleting something of the system is red, and pulling it down cancels (41b2eaba)\n- Tickets: say which ticket is deleted and warn about installed and system ones (a35ad6f7)\n\n\n[0]: https://github.com/tinaut1986/NSA/releases/download/v1.1.19/QR-v1.1.19.png\n[1]: https://github.com/tinaut1986/NSA/releases/download/v1.1.19/NSA-v1.1.19.cia\n[2]: https://github.com/tinaut1986/NSA/releases/download/v1.1.19/NSA-v1.1.19.3dsx\n[3]: https://github.com/Steveice10/FBI
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/files.png	Files
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/main-menu.png	Main menu
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/receive-3ds.png	Receive 3ds
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/store.png	Store
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/theme-home.png	Theme home
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/titles-grid.png	Titles grid
+shot	https://db.universal-team.net/assets/images/screenshots/nsa/utilities.png	Utilities
+script	NSA-v1.1.19.3dsx	size	4 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.19/NSA-v1.1.19.3dsx	output	%3DSX%/NSA-v1.1.19.3dsx
+script	NSA-v1.1.19.cia	size	3 MiB
+step	downloadFile	file	https://github.com/tinaut1986/NSA/releases/download/v1.1.19/NSA-v1.1.19.cia	output	/NSA-v1.1.19.cia
+step	installCia	file	/NSA-v1.1.19.cia
+step	deleteFile	file	/NSA-v1.1.19.cia

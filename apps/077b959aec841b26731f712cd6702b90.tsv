@@ -1,0 +1,3 @@
+notes	Fixed the old one the bug with the stairs in level 2
+script	toom3ds.3dsx	size	30 MiB
+step	downloadFile	file	https://github.com/NiklasSchiffers/TOOM-for-3ds/releases/download/0.1/toom3ds.3dsx	output	%3DSX%/toom3ds.3dsx

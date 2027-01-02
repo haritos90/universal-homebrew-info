@@ -1,0 +1,14 @@
+before	users need both HzMod2026.cia + HzLoad2026.cia (and optionally HzLoad2026_HIMEM.cia for 80 MB games) plus the desktop viewer (HorizonPC / HorizonMac Live) from GitHub Releases.
+notes	## What's New in v2.7.7\n\n- **README Compatibility Caution & Documentation Links:** Added a prominent red GitHub caution box in `README.md` warning users to match Standard (`64 MB`) vs. Extended HIMEM (`80 MB`) mode to each game, linking directly to [`COMPATIBILITY.md`][0], [`BENCHMARKS.md`][1], and [`FREEZES_AND_FIXES.md`][2].\n- **Hardware Stability Fixes (Verified on Old 3DS):**\n  - Sleep/wake deadlock fixed (`RunnableOnSleep: false` + ACK-free `0x106` PTM wake handling).\n  - 10-second periodic freeze fixed (`s_client_sends_keepalive` watchdog gating + 2 s `PING` keepalives across `HorizonMac Live` & `HorizonPC`).\n  - Reopening `HzLoad2026` while streaming no longer blacks out or freezes the console (zero-hold `mcu::HWC` LED & `ns:s` initialization).\n- **Polished `HzLoad2026` / `HzLoad2026_HIMEM` UI & Clean Swift 6 Concurrency:** Clean dual-screen status layout with clear mode/compatibility warnings, plus 0 Swift concurrency warnings in `HorizonMac Live`.\n\n> [!CAUTION]\n> Do **not** launch standard `64 MB` games (e.g., *MGS3D*, *Mario Kart 7*, *Ocarina of Time 3D*) while booted in `80 MB` Extended HIMEM mode, or Extended-Memory games (e.g., *Pokémon Sun/Moon/USUM*, *Smash Bros.*, *MH4U/XX*) without HIMEM. See [`COMPATIBILITY.md`][0] first.\n\n[0]: https://github.com/VinceGuyMan/old-new-hzmod/blob/main/COMPATIBILITY.md\n[1]: https://github.com/VinceGuyMan/old-new-hzmod/blob/main/BENCHMARKS.md\n[2]: https://github.com/VinceGuyMan/old-new-hzmod/blob/main/FREEZES_AND_FIXES.md
+script	HzLoad2026.cia	size	238 KiB
+step	downloadFile	file	https://github.com/VinceGuyMan/old-new-hzmod/releases/download/v2.7.7/HzLoad2026.cia	output	/HzLoad2026.cia
+step	installCia	file	/HzLoad2026.cia
+step	deleteFile	file	/HzLoad2026.cia
+script	HzLoad2026_HIMEM.cia	size	230 KiB
+step	downloadFile	file	https://github.com/VinceGuyMan/old-new-hzmod/releases/download/v2.7.7/HzLoad2026_HIMEM.cia	output	/HzLoad2026_HIMEM.cia
+step	installCia	file	/HzLoad2026_HIMEM.cia
+step	deleteFile	file	/HzLoad2026_HIMEM.cia
+script	HzMod2026.cia	size	69 KiB
+step	downloadFile	file	https://github.com/VinceGuyMan/old-new-hzmod/releases/download/v2.7.7/HzMod2026.cia	output	/HzMod2026.cia
+step	installCia	file	/HzMod2026.cia
+step	deleteFile	file	/HzMod2026.cia

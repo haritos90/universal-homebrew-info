@@ -1,0 +1,10 @@
+before	ControlMole will replace your 'default.3gx' plugin!
+notes	Friends are here, just like in the phone app!\n\n**New**\n- A Friends tab. Make your name tag (name, face and voice), add friends with a code, start groups and see who's playing the least on the group board.\n- Mole Plaza fills the top screen while you're in there: everyone's Mole walks around town in their own look, their homes change with how their week went, and you can walk your own Mole around with the Circle Pad.\n- Leave profile notes, draw little notes on the touch screen and send them to friends.\n- It's the same Friends as on the phones, so your 3DS friends and your phone friends end up in the same place. Block, report and leaving all work the way they do in the app.\n\n**Fixed**\n- The plugin made Ocarina of Time 3D (and a few other early games) crash with an ErrDisp error on start. It leaves the game's second CPU core alone now (#6, thanks bughaxx!).\n\n**Files**\n- `ControlMole.cia`: install with FBI for a HOME Menu icon (it updates an older one in place)\n- `ControlMole.3dsx`: or run it from the Homebrew Launcher (`sdmc:/3ds/`)\n- `ControlMole.3gx`: copy to `sdmc:/luma/plugins/default.3gx` and turn on the plugin loader in Rosalina (L + Down + Select)\n\nUpdate both the app and the plugin. Friends needs the 3DS to be online.
+script	ControlMole.3dsx
+step	downloadRelease	file	ControlMole.3dsx	output	%3DSX%/ControlMole.3dsx	repo	ingolemo/drider
+step	downloadRelease	file	ControlMole.3gx	output	/luma/plugins/default.3gx	repo	ingolemo/drider
+script	ControlMole.cia
+step	downloadRelease	file	ControlMole.cia	output	/ControlMole.cia	repo	ingolemo/drider
+step	downloadRelease	file	ControlMole.3gx	output	/luma/plugins/default.3gx	repo	ingolemo/drider
+step	installCia	file	/ControlMole.cia
+step	deleteFile	file	/ControlMole.cia

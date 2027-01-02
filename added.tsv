@@ -28,6 +28,8 @@ name	added	ids	repository
 3DSController	2020-06-28	F0FC2	github.com/cturt/3dscontroller
 3DSDI	2025-12-17		github.com/aeplet/3dsdi
 3DSLink	2026-09-25	F3D51	github.com/s4ammy/3dslink
+3DSMarquee	2027-01-02	FF101	github.com/forbiddenfish/3dsmarquee
+3DSRetroArcade	2027-01-02		github.com/dotmizi/3dsretroarcade
 3DS_CodEdit	2026-04-12	3DCE1	github.com/dcuevasa/3ds_codedit
 3DS_Quick_Reboot	2020-06-28	F0023	github.com/asellus/3ds_quick_reboot
 3DShell	2020-06-28	16200	github.com/joel16/3dshell
@@ -112,6 +114,7 @@ CaptureAssistant	2020-06-28	6862	github.com/itsdeidara/captureassistant
 ChatGPT3DS	2023-09-26		github.com/carsonkompon/chatgpt3ds
 ChatNow	2026-09-30	BA436	github.com/jamesrhg/chatnow
 Checkpoint	2025-04-18	BCFFF	github.com/bernardogiordano/checkpoint
+Chess3DS	2027-01-02		github.com/danixbs/chess3ds
 Cinnamon	2026-12-31	1929	github.com/project-sunshine-native/cinnamon-runner
 Cirrus	2026-09-27	D40D3	github.com/samtendonetwork/cirrus
 Citrahold-3DS	2024-08-18	FF3FE	github.com/regimensocial/citrahold-3ds
@@ -120,6 +123,7 @@ Cloudpoint	2026-05-27	FF001	github.com/dwalker109/cloudpoint
 Collab Doodle	2025-12-14	CE475	github.com/armstrongthomas/doodle
 Comet	2026-09-25	FF3AA	github.com/verypedro/comet
 Conker: 3DS Recomp	2026-12-15	E0CBF	github.com/raihwy3/conker3dsrecomp
+ControlMole	2027-01-02	C0DE5	github.com/ingolemo/drider
 Cosmic Drift	2026-05-13	F8000	github.com/lartodor/cosmicdrift-for-the-nintendo-3ds
 Craftus Reloaded	2020-06-28	FAB24	github.com/rsduck/craftus_reloaded
 Crate Dock	2026-12-16	56527	
@@ -192,6 +196,7 @@ IP-Cam Viewer	2025-10-09	FF3FF	github.com/mc-gaming-59o/homebrew-3ds-ip-webcam-v
 Icy Tower 3DS	2026-09-29	D648	github.com/breakgimme/icytower-3ds
 InPost3DS	2026-04-12	39057	github.com/tehfridge/inpost3ds
 Indigo	2026-11-24		github.com/ewanc26/indigo
+Interstice	2027-01-02	F7032	github.com/greed034/interstice-3ds
 J's Numeric Calculator	2026-12-06	F4A1C	github.com/jaludex/3ds-jnumcalc
 JKSM	2020-06-28	2C232	github.com/j-d-k/jksm
 LEGO Island	2025-11-24	76E7E	github.com/isledecomp/isle-portable
@@ -247,7 +252,9 @@ Notebook3DS	2025-12-14	ECA00	github.com/milk-cool/notebook3ds
 Notepad3DS	2020-06-28	FD3FF	github.com/maevemct/notepad3ds
 NotifyMii	2020-06-28	ED990	github.com/ryuzaki-mrl/notifymii
 OFF	2024-07-19	F0F0F	github.com/fauxfennec/off3ds
+Occie’s Nextbots	2027-01-02	F0CC5	github.com/occiedaocelot/occiesnextbots
 OceanClock	2026-08-05	F8C10|F8C20	github.com/michele-3ds/oceanclock
+Old "New" HzMod	2027-01-02	CF026|DFA26|DFA27	github.com/vinceguyman/old-new-hzmod
 Ollama3DS	2026-02-28		github.com/dzhmelyk135/ollama3ds
 Omega	2021-10-09	69420	github.com/omega-numworks/omega
 Omni10-3DS	2026-09-25	F010B	github.com/omni-3ds/omni10-3ds
@@ -291,6 +298,7 @@ Roku-Remote-3DS	2026-09-25	F8D3A	github.com/nohsaidnottoplay-blip/roku-remote-3d
 RollTheDice-3DS	2025-12-14		github.com/defeatof13/rollthedice-3ds
 RomFS Explorer	2020-06-28	A1B2C	github.com/ryuzaki-mrl/romfs-explorer
 Roseverse3DSPatcher	2026-09-25	2CA3	github.com/project-rose/roseverse3dspatcher
+Roullete	2027-01-02	F8A53	github.com/byberdev/roullete
 SCR2JPG	2026-05-09	C0D3C	github.com/adrix12team/scr2jpg
 SRAU	2020-06-28	EF101	github.com/noirscape/srau
 SafeB9SInstaller	2022-05-24		github.com/d0k3/safeb9sinstaller
@@ -302,6 +310,7 @@ SharedFontTool	2020-06-28	F0001|F0002	github.com/dnasdw/sharedfonttool
 Shut The Cam Up	2023-11-20		github.com/tehfridge/shutthecamup
 Slider3DS	2026-11-27	F51D3	github.com/randomerz/slider3ds
 SliderPong	2025-09-01	9824	github.com/cacahuetesanssel/sliderpong
+Slither3DS	2027-01-02	F5173	github.com/occiedaocelot/slither3ds
 Smash Amiibo Cheat Tool	2020-06-28	A7FC8	github.com/suolivia/smash-amiibo-cheat-tool
 SmileBASIC File Manager	2020-06-28	5BF3	github.com/trinitro21/lpp-3ds
 Snake for 3DS	2023-11-20	42690	github.com/zachary-rude/snake-for-3ds
@@ -331,6 +340,8 @@ Supertux	2020-06-28	9982	github.com/nop90/supertux-milestone1-3ds
 Supra Mayro Bross 3DS	2026-11-26		github.com/misakii-p/supra-mayro-bross-3ds
 SysMon	2026-07-27	1337	github.com/just-a-spider/sysmon
 TJAP_3DS	2020-06-28	B7655	github.com/lumarigames/tjap_3ds
+TJAPlayer for 3DS 2	2027-01-02	876C0	github.com/togetg/tjaplayer_for_3ds_2
+TOOM	2027-01-02		github.com/niklasschiffers/toom-for-3ds
 TRekt_3D	2020-06-28	FAC4C	github.com/manurocker95/trekt_3d
 TSSM Dehydrated	2026-11-29	F7553	github.com/aidp2/tssm-ports
 TWLFix-CFW	2021-01-29		github.com/mechanicaldragon0687/twlfix-cfw
@@ -391,6 +402,7 @@ b9s_check	2022-05-25		github.com/zoogie/b9s_check
 blargSpc	2025-12-14		github.com/discostewsm/blargspc
 budgieSSH	2025-08-31		github.com/maxbrick/budgiessh
 cart ridge	2026-09-25	CA271	github.com/bigtuna824/cart-ridge
+ctr64	2027-01-02	F7640	github.com/gl91306/ctr64
 ctrQuake	2020-06-28	FF123	github.com/masterfeizz/ctrquake
 ctrmus	2020-06-28	FF3CC	github.com/deltabeard/ctrmus
 ctroller	2020-06-28	F3D5C	github.com/phijor/ctroller

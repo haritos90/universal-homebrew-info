@@ -1,0 +1,7 @@
+notes	<details>\n\n<summary>v2.0.3 TJAPlayer for 3DS 2</summary>\n\n## 新機能\n- 譜面エディタを追加\n- ギミック譜面用に、太鼓さん次郎、太鼓さん次郎2の互換モードを追加\n- リプレイ機能を追加\n\n## 譜面ファイル\n- エンドレス（COURSE:EndlessDan）に対応\n- でんでん音符に対応\n- ダミー音符（#DUMMYSTART / #DUMMYEND）に対応\n- BGIMG に対応\n\n## 効果音\n- コンボボイスに対応\n- #SECTION の効果音に対応\n\n</details>\n<img src="https://raw.githubusercontent.com/togetg/TJAPlayer_for_3DS_2/master/docs/images/qr_cia.png" alt="CIA 版の QR コード" width="180">
+script	TJAPlayer_for_3DS_2.3dsx	size	3 MiB
+step	downloadFile	file	https://github.com/togetg/TJAPlayer_for_3DS_2/releases/download/v2.0.3/TJAPlayer_for_3DS_2.3dsx	output	%3DSX%/TJAPlayer_for_3DS_2.3dsx
+script	TJAPlayer_for_3DS_2.cia	size	3 MiB
+step	downloadFile	file	https://github.com/togetg/TJAPlayer_for_3DS_2/releases/download/v2.0.3/TJAPlayer_for_3DS_2.cia	output	/TJAPlayer_for_3DS_2.cia
+step	installCia	file	/TJAPlayer_for_3DS_2.cia
+step	deleteFile	file	/TJAPlayer_for_3DS_2.cia

@@ -1,0 +1,6 @@
+script	OcciesNextbots.3dsx	size	19 MiB
+step	downloadFile	file	https://github.com/occiedaocelot/OcciesNextbots/releases/download/build-13/OcciesNextbots.3dsx	output	%3DSX%/OcciesNextbots.3dsx
+script	OcciesNextbots.cia	size	17 MiB
+step	downloadFile	file	https://github.com/occiedaocelot/OcciesNextbots/releases/download/build-13/OcciesNextbots.cia	output	/OcciesNextbots.cia
+step	installCia	file	/OcciesNextbots.cia
+step	deleteFile	file	/OcciesNextbots.cia
