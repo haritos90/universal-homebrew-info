@@ -1,0 +1,5 @@
+notes	﻿**What's New?**\n\n- Mural timelapse\n- Museum keyboard Send and Clear buttons\n- Museum keys respond to touch\n- Button to reopen the announcement\n- Polls\n- Bugfixes
+script	PictoRelay.cia	size	13 MiB
+step	downloadFile	file	https://github.com/ShinMikite/PictoRelay-3DS/releases/download/v1.7.14/PictoRelay.cia	output	/PictoRelay.cia
+step	installCia	file	/PictoRelay.cia
+step	deleteFile	file	/PictoRelay.cia
